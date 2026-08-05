@@ -21,7 +21,7 @@ export const BUDGET_BANDS = ["<1k", "1-3k", "3-10k", "10k+", "unsure"] as const;
 
 export const LeadSchema = z.object({
   name: z.string().trim().min(2).max(120),
-  email: z.string().trim().email().max(200),
+  email: z.string().trim().pipe(z.email().max(200)),
   company: z.string().trim().max(160).optional().or(z.literal("")),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   service: z.enum(SERVICE_SLUGS).optional(),
