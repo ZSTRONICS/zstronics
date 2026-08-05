@@ -1,5 +1,7 @@
 import { MobileHeader } from "@/components/layout/MobileHeader";
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
+import { ChatbotMount } from "@/components/chatbot/ChatbotMount";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { LazyMotionProvider } from "@/components/motion/LazyMotionProvider";
 import { site, waLink, defaultWaPrefill } from "@/config/site";
@@ -66,6 +68,8 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
         </p>
       </footer>
       <MobileBottomBar />
+      <ChatbotMount />
+      <ConsentBanner />
     </LazyMotionProvider>
   );
 }
