@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useIsActive } from "@/components/motion/useInViewOnce";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
+
+/* ─── canvasArbiter — ≤1 canvas loop running at a time (animation law §5) ── */
+
+let activeToken: symbol | null = null;
+const waiters = new Set<() => void>();
+
+export const canvasArbiter = {
+  /** Try to become the running canvas. Returns token when acquired, null when busy. */
+  acquire(): symbol | null {
+    if (activeToken) return null;
+    activeToken = Symbol("canvas");
+    return activeToken;
+  },
+  release(token: symbol | null) {
+    if (token && activeToken === token) {
+      activeToken = null;
+      waiters.forEach((w) => w());
+    }
+  },
+  /** subscribe to "a slot freed up" — returns unsubscribe */
+  onFree(cb: () => void) {
+    waiters.add(cb);
+    return () => waiters.delete(cb);
+  },
+  /** test hook */
+  _reset() {
+    activeToken = null;
+    waiters.clear();
+  },
+};
+
+/**
+ * Hook for canvas scenes: true while THIS component may run its rAF loop
+ * (visible + foreground + arbiter slot held). Re-queues when a slot frees.
+ */
+export function useCanvasSlot<T extends Element = HTMLDivElement>(): [
+  React.RefObject<T | null>,
+  boolean,
+] {
+  const [ref, active] = useIsActive<T>();
+  const [running, setRunning] = useState(false);
+  const tokenRef = useRef<symbol | null>(null);
+
+  useEffect(() => {
+    if (!active) {
+      canvasArbiter.release(tokenRef.current);
+      tokenRef.current = null;
+      setRunning(false);
+      return;
+    }
+    const tryAcquire = () => {
+      if (tokenRef.current) return;
+      const t = canvasArbiter.acquire();
+      if (t) {
+        tokenRef.current = t;
+        setRunning(true);
+      }
+    };
+    tryAcquire();
+    const unsub = canvasArbiter.onFree(tryAcquire);
+    return () => {
+      unsub();
+      canvasArbiter.release(tokenRef.current);
+      tokenRef.current = null;
+      setRunning(false);
+    };
+  }, [active]);
+
+  return [ref, running];
+}
+
+/* ─── AnimFrame — shared panel chrome for every service demo ─────────────── */
+
+export interface AnimFrameProps {
+  /** accessible description of what the diagram shows */
+  label: string;
+  /** mono title in the panel header, e.g. "workflow · lead-routing.json" */
+  title: string;
+  children: ReactNode;
+  className?: string;
+  /** darker terminal-style body (defaults to panel tone) */
+  tone?: "panel" | "surface";
+}
+
+/**
+ * Panel chrome for service demos: mono header strip with status dot,
+ * hairline border, engineering-document look. Children are the animation.
+ */
+export function AnimFrame({
+  label,
+  title,
+  children,
+  className = "",
+  tone = "panel",
+}: AnimFrameProps) {
+  const reduced = useReducedMotionSafe();
+  return (
+    <figure
+      role="img"
+      aria-label={label}
+      className={`overflow-hidden rounded-[var(--radius-panel)] border border-line-strong ${
+        tone === "panel" ? "bg-panel" : "bg-surface"
+      } ${className}`}
+    >
+      <figcaption
+        aria-hidden
+        className="hairline-b flex items-center gap-2.5 px-4 py-2.5"
+      >
+        <span
+          className={`size-2 rounded-full ${reduced ? "bg-ok" : "bg-ok animate-pulse rm-stop"}`}
+        />
+        <span className="mono-label text-ink-muted">{title}</span>
+        <span className="mono-label ml-auto text-ink-subtle">
+          {reduced ? "static view" : "live"}
+        </span>
+      </figcaption>
+      <div aria-hidden className="relative">
+        {children}
+      </div>
+    </figure>
+  );
+}
+
+/* ─── deterministic pseudo-random (animation law §3) ─────────────────────── */
+
+/** Seeded 0..1 — stable across SSR/hydration. Never Math.random() in render. */
+export function seeded(i: number): number {
+  return ((i * 9301 + 49297) % 233280) / 233280;
+}
