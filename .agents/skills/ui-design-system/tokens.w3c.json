@@ -1,0 +1,208 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Attimo draft v0 design tokens (W3C DTCG-shaped). Brand kit overrides when present. Do not use Tier-1 in components — map via semantic/component.",
+  "color": {
+    "blue": {
+      "50": { "$value": "#eff6ff", "$type": "color" },
+      "100": { "$value": "#dbeafe", "$type": "color" },
+      "200": { "$value": "#bfdbfe", "$type": "color" },
+      "300": { "$value": "#93c5fd", "$type": "color" },
+      "400": { "$value": "#60a5fa", "$type": "color" },
+      "500": { "$value": "#3b82f6", "$type": "color" },
+      "600": { "$value": "#2563eb", "$type": "color" },
+      "700": { "$value": "#1d4ed8", "$type": "color" },
+      "800": { "$value": "#1e40af", "$type": "color" },
+      "900": { "$value": "#1e3a8a", "$type": "color" }
+    },
+    "neutral": {
+      "0": { "$value": "#ffffff", "$type": "color" },
+      "50": { "$value": "#f8fafc", "$type": "color" },
+      "100": { "$value": "#f1f5f9", "$type": "color" },
+      "200": { "$value": "#e2e8f0", "$type": "color" },
+      "300": { "$value": "#cbd5e1", "$type": "color" },
+      "400": { "$value": "#94a3b8", "$type": "color" },
+      "500": { "$value": "#64748b", "$type": "color" },
+      "600": { "$value": "#475569", "$type": "color" },
+      "700": { "$value": "#334155", "$type": "color" },
+      "800": { "$value": "#1e293b", "$type": "color" },
+      "900": { "$value": "#0f172a", "$type": "color" },
+      "1000": { "$value": "#020617", "$type": "color" }
+    },
+    "red": {
+      "50": { "$value": "#fef2f2", "$type": "color" },
+      "500": { "$value": "#ef4444", "$type": "color" },
+      "700": { "$value": "#b91c1c", "$type": "color" }
+    },
+    "green": {
+      "50": { "$value": "#f0fdf4", "$type": "color" },
+      "500": { "$value": "#22c55e", "$type": "color" },
+      "700": { "$value": "#15803d", "$type": "color" }
+    },
+    "amber": {
+      "50": { "$value": "#fffbeb", "$type": "color" },
+      "500": { "$value": "#f59e0b", "$type": "color" },
+      "700": { "$value": "#b45309", "$type": "color" }
+    }
+  },
+  "font": {
+    "size": {
+      "100": { "$value": "12px", "$type": "dimension" },
+      "200": { "$value": "14px", "$type": "dimension" },
+      "300": { "$value": "16px", "$type": "dimension" },
+      "400": { "$value": "18px", "$type": "dimension" },
+      "500": { "$value": "20px", "$type": "dimension" },
+      "600": { "$value": "24px", "$type": "dimension" },
+      "700": { "$value": "30px", "$type": "dimension" },
+      "800": { "$value": "36px", "$type": "dimension" },
+      "900": { "$value": "48px", "$type": "dimension" }
+    },
+    "weight": {
+      "regular": { "$value": 400, "$type": "fontWeight" },
+      "medium": { "$value": 500, "$type": "fontWeight" },
+      "semibold": { "$value": 600, "$type": "fontWeight" },
+      "bold": { "$value": 700, "$type": "fontWeight" }
+    }
+  },
+  "space": {
+    "0": { "$value": "0px", "$type": "dimension" },
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "5": { "$value": "20px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" },
+    "10": { "$value": "40px", "$type": "dimension" },
+    "12": { "$value": "48px", "$type": "dimension" },
+    "16": { "$value": "64px", "$type": "dimension" }
+  },
+  "radius": {
+    "none": { "$value": "0px", "$type": "dimension" },
+    "sm": { "$value": "4px", "$type": "dimension" },
+    "md": { "$value": "8px", "$type": "dimension" },
+    "lg": { "$value": "12px", "$type": "dimension" },
+    "xl": { "$value": "16px", "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension" }
+  },
+  "duration": {
+    "fast": { "$value": "100ms", "$type": "duration" },
+    "base": { "$value": "200ms", "$type": "duration" },
+    "slow": { "$value": "300ms", "$type": "duration" }
+  },
+  "zIndex": {
+    "base": { "$value": 0, "$type": "number" },
+    "dropdown": { "$value": 1000, "$type": "number" },
+    "sticky": { "$value": 1100, "$type": "number" },
+    "overlay": { "$value": 1200, "$type": "number" },
+    "modal": { "$value": 1300, "$type": "number" },
+    "toast": { "$value": 1400, "$type": "number" },
+    "max": { "$value": 9999, "$type": "number" }
+  },
+  "semantic": {
+    "light": {
+      "color": {
+        "bg": {
+          "canvas": { "$value": "{color.neutral.50}" },
+          "surface": { "$value": "{color.neutral.0}" },
+          "surface-raised": { "$value": "{color.neutral.0}" },
+          "overlay": { "$value": "#0f172a99" }
+        },
+        "fg": {
+          "default": { "$value": "{color.neutral.900}" },
+          "muted": { "$value": "{color.neutral.600}" },
+          "subtle": { "$value": "{color.neutral.500}" },
+          "on-accent": { "$value": "{color.neutral.0}" }
+        },
+        "action": {
+          "primary": { "$value": "{color.blue.600}" },
+          "primary-hover": { "$value": "{color.blue.700}" },
+          "primary-active": { "$value": "{color.blue.800}" },
+          "primary-disabled": { "$value": "{color.neutral.300}" },
+          "secondary": { "$value": "{color.neutral.200}" },
+          "danger": { "$value": "{color.red.500}" },
+          "success": { "$value": "{color.green.500}" },
+          "warning": { "$value": "{color.amber.500}" },
+          "info": { "$value": "{color.blue.500}" }
+        },
+        "border": {
+          "default": { "$value": "{color.neutral.200}" },
+          "strong": { "$value": "{color.neutral.400}" },
+          "focus": { "$value": "{color.blue.600}" }
+        },
+        "focus": {
+          "ring": { "$value": "{color.blue.600}" }
+        },
+        "status": {
+          "suggested": { "$value": "{color.blue.50}" },
+          "accepted": { "$value": "{color.green.50}" },
+          "dismissed": { "$value": "{color.neutral.100}" },
+          "sandbox-preview": { "$value": "{color.amber.50}" }
+        }
+      }
+    },
+    "dark": {
+      "color": {
+        "bg": {
+          "canvas": { "$value": "{color.neutral.1000}" },
+          "surface": { "$value": "{color.neutral.900}" },
+          "surface-raised": { "$value": "{color.neutral.800}" },
+          "overlay": { "$value": "#020617cc" }
+        },
+        "fg": {
+          "default": { "$value": "{color.neutral.50}" },
+          "muted": { "$value": "{color.neutral.400}" },
+          "subtle": { "$value": "{color.neutral.500}" },
+          "on-accent": { "$value": "{color.neutral.0}" }
+        },
+        "action": {
+          "primary": { "$value": "{color.blue.400}" },
+          "primary-hover": { "$value": "{color.blue.300}" },
+          "primary-active": { "$value": "{color.blue.200}" },
+          "primary-disabled": { "$value": "{color.neutral.700}" },
+          "secondary": { "$value": "{color.neutral.700}" },
+          "danger": { "$value": "{color.red.500}" },
+          "success": { "$value": "{color.green.500}" },
+          "warning": { "$value": "{color.amber.500}" },
+          "info": { "$value": "{color.blue.400}" }
+        },
+        "border": {
+          "default": { "$value": "{color.neutral.700}" },
+          "strong": { "$value": "{color.neutral.500}" },
+          "focus": { "$value": "{color.blue.400}" }
+        },
+        "focus": {
+          "ring": { "$value": "{color.blue.400}" }
+        },
+        "status": {
+          "suggested": { "$value": "{color.blue.900}" },
+          "accepted": { "$value": "{color.green.700}" },
+          "dismissed": { "$value": "{color.neutral.800}" },
+          "sandbox-preview": { "$value": "{color.amber.700}" }
+        }
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "bg": {
+        "default": { "$value": "{semantic.light.color.action.primary}" },
+        "hover": { "$value": "{semantic.light.color.action.primary-hover}" }
+      },
+      "radius": { "$value": "{radius.md}" }
+    },
+    "input": {
+      "border": { "$value": "{semantic.light.color.border.default}" },
+      "border-focus": { "$value": "{semantic.light.color.border.focus}" }
+    },
+    "card": {
+      "bg": { "$value": "{semantic.light.color.bg.surface}" },
+      "radius": { "$value": "{radius.lg}" }
+    }
+  },
+  "breakpoint": {
+    "sm": { "$value": "600px", "$type": "dimension" },
+    "md": { "$value": "905px", "$type": "dimension" },
+    "lg": { "$value": "1240px", "$type": "dimension" },
+    "xl": { "$value": "1440px", "$type": "dimension" }
+  }
+}
