@@ -12,15 +12,13 @@ export function useInViewOnce<T extends Element = HTMLDivElement>(
 ): [RefObject<T | null>, boolean] {
   const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
+  const ioUnsupported =
+    typeof window !== "undefined" && typeof IntersectionObserver === "undefined";
 
   useEffect(() => {
     if (inView) return;
     const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -34,7 +32,7 @@ export function useInViewOnce<T extends Element = HTMLDivElement>(
     return () => io.disconnect();
   }, [inView, threshold]);
 
-  return [ref, inView];
+  return [ref, inView || ioUnsupported];
 }
 
 /**
@@ -47,13 +45,12 @@ export function useIsActive<T extends Element = HTMLDivElement>(
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
   const [foreground, setForeground] = useState(true);
+  const ioUnsupported =
+    typeof window !== "undefined" && typeof IntersectionObserver === "undefined";
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => setVisible(entries.some((e) => e.isIntersecting)),
       { threshold },
@@ -69,5 +66,5 @@ export function useIsActive<T extends Element = HTMLDivElement>(
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
-  return [ref, visible && foreground];
+  return [ref, (ioUnsupported || visible) && foreground];
 }

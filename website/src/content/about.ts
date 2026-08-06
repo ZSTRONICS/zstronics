@@ -79,9 +79,9 @@ export const aboutStory: AboutStory = {
   paragraphs: [
     // CONFIRM: founder name renders from site.founder.name in src/config/site.ts.
     `ZSTronics is a US LLC founded in 2026 by ${site.founder.name} — ${site.founder.title.toLowerCase()}. There is no sales team. The person who takes your first call is the person who scopes, quotes, and builds your automation.`,
-    "The company exists because of a pattern we kept watching $1M–$50M businesses run into: a discovery call just to hear a price, a slide deck instead of a working demo, a logo wall instead of proof, and a finished build nobody on the client’s team can read. The industry treats opacity as a sales tactic. We think it’s the reason so many automation projects die in a drawer.",
-    "So this site inverts the rules. Prices are published. Every service has a working demo you can watch before you talk to anyone. The delivery process is public, week by week, with the deliverables named — and a 30-day guarantee we can be held to. If the audit says automation won’t pay off for you, the report says that, and you keep it.",
-    "Engineering-led means one more thing: we like boring technology. Self-hosted n8n over per-task fees. A cron job over an LLM when a cron job does it. A spreadsheet you’ll read over a platform you won’t. The clever part of good automation is knowing where the clever parts aren’t needed.",
+    "The company exists to remove hidden scope, hidden pricing, and hidden ownership from automation engagements.",
+    "Our operating model is simple: publish pricing bands, define scope in writing, and ship against named deliverables.",
+    "Engineering-led also means restraint: use the simplest reliable mechanism that solves the task.",
   ],
 };
 
@@ -163,7 +163,7 @@ export const founderCta: FounderCta = {
   kicker: "Next step",
   heading: "Talk to the founder",
   // CONFIRM: name renders from site.founder.name in src/config/site.ts.
-  body: `No SDRs, no discovery-call script, no handoff to a “delivery team” after signing. The person on the call is ${site.founder.name} — the same person who scopes, quotes, and builds your automation. Fifteen minutes; you leave knowing what’s automatable and roughly what it costs.`,
+  body: `No SDR handoff. The call is with ${site.founder.name}, who scopes and leads delivery. In 15 minutes, you leave with fit, scope direction, and budget range.`,
   primaryCta: { label: "Book 15 minutes with the founder", href: "/book" },
   secondaryCta: {
     label: "Ask a question on WhatsApp",

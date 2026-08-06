@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { TextArea, TextField } from "./fields";
@@ -15,8 +15,12 @@ export function ContactForm({ className = "" }: { className?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef<number | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,7 +41,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
       message,
       source: "contact",
       website: honeypotRef.current?.value ?? "",
-      startedAt: startedAt.current,
+      startedAt: startedAt.current ?? Date.now(),
     });
     setSubmitting(false);
     if (result.ok) router.push("/thank-you");

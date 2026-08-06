@@ -5,9 +5,9 @@ import { StatusStrip } from "@/components/ui/StatusStrip";
 
 export function Footer() {
   return (
-    <footer className="hairline-t mt-24">
-      <div className="mx-auto max-w-[1320px] px-6 py-14 3xl:max-w-[1500px]">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
+    <footer className="hairline-t mt-24 bg-surface/40">
+      <div className="mx-auto max-w-[1320px] px-6 py-12 3xl:max-w-[1500px]">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2 md:col-span-1">
             <LogoMark />
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">
@@ -17,7 +17,7 @@ export function Footer() {
           {footerGroups.map((group) => (
             <nav key={group.label} aria-label={group.label}>
               <p className="mono-label mb-4 text-ink-subtle">{group.label}</p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
 
         <StatusStrip
-          className="mt-12"
+          className="mt-10"
           items={[
             <span key="legal">{site.legalName} · Registered in the USA</span>,
             <a
@@ -53,7 +53,7 @@ export function Footer() {
             >
               WhatsApp
             </a>,
-            <span key="stack">Built on our own stack — this site’s forms run on n8n</span>,
+            <span key="stack">This site runs on the same automation stack we deliver</span>,
           ]}
         />
 

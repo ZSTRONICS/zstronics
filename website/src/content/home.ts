@@ -103,6 +103,59 @@ export interface HomePricingTeaser {
   cta: CtaLink;
 }
 
+export interface HomeTrustPillar {
+  title: string;
+  body: string;
+}
+
+export interface HomeTrustFlowStep {
+  step: string;
+  detail: string;
+}
+
+export interface HomeCompanyFact {
+  label: string;
+  value: string;
+}
+
+export interface HomeCompanyPoint {
+  title: string;
+  body: string;
+}
+
+export interface HomeCompanyProfile {
+  kicker: string;
+  heading: string;
+  intro: string;
+  facts: HomeCompanyFact[];
+  points: HomeCompanyPoint[];
+  primaryCta: CtaLink;
+  secondaryCta: CtaLink;
+}
+
+export interface HomeTrustConcept {
+  kicker: string;
+  heading: string;
+  intro: string;
+  pillars: HomeTrustPillar[];
+  flowHeading: string;
+  flowSteps: HomeTrustFlowStep[];
+  assurance: string;
+  primaryCta: CtaLink;
+  secondaryCta: CtaLink;
+}
+
+export interface HomeHonestyItem {
+  title: string;
+  body: string;
+}
+
+export interface HomeHonesty {
+  kicker: string;
+  heading: string;
+  items: HomeHonestyItem[];
+}
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -121,14 +174,14 @@ export interface HomeFinalCta {
 export const homeMeta: HomeMeta = {
   title: "AI automation with published prices — live in 30 days",
   description:
-    "ZSTronics builds n8n workflows, AI agents, voice agents, and finance automation for US businesses doing $1M–$50M. Fixed prices on the site, working demo of every service, first automation live in 30 days — or you don’t pay.",
+    "ZSTronics builds n8n workflows, AI agents, and voice systems for US businesses doing $1M–$50M. Prices are published, scope is written, and first production automation targets 30 days.",
 };
 
 export const homeHero: HomeHero = {
-  h1: "Your back office runs itself.",
+  h1: "Automations that clear your backlog.",
   qualifier: "For US businesses doing $1M–$50M",
-  sub: "We design and build the automations your ops team keeps putting off — on n8n, Claude, and the tools you already run. Prices are published on this site. Your first automation is live in 30 days, or you don’t pay.",
-  primaryCta: { label: "Book a free automation audit", href: "/audit" },
+  sub: "Built on n8n, Claude, and your current stack. You get a written quote, clear scope, and a practical 30-day go-live target.",
+  primaryCta: { label: "Get my free automation audit", href: "/audit" },
   secondaryCta: { label: "See what we build", href: "/services" },
 };
 
@@ -138,19 +191,19 @@ export const homeProblem: HomeProblem = {
   pains: [
     {
       title: "Manual work eats a day a week",
-      body: "Knowledge workers lose 6.1–7.2 hours every week to copy-paste, re-keying, and status-chasing — the median across McKinsey, Slack, and Salesforce surveys. That’s a full workday, per person, gone.",
+      body: "Most teams lose 6.1–7.2 hours a week to copy-paste and status chasing. That is roughly one workday, every week.",
       stat: "6–7 hrs",
       statLabel: "lost per worker, per week — industry median",
     },
     {
       title: "Leads go cold while nobody replies",
-      body: "The average B2B lead waits 42 hours for a first reply; 38% never hear back at all. Yet leads contacted within 5 minutes are 21× more likely to qualify, and 78% of buyers pick whoever responds first.",
+      body: "Average B2B first reply time is about 42 hours. By then, many buyers have already moved on.",
       stat: "42 hrs",
       statLabel: "average B2B first-reply time — industry data",
     },
     {
       title: "The books close a week late",
-      body: "Half of finance teams take more than 5 business days to close the month. You end up making March decisions on January numbers — and finding the $1,200 mismatch in April.",
+      body: "Half of finance teams still take 5+ business days to close. That slows decisions and hides issues until late.",
       stat: "5+ days",
       statLabel: "monthly close for 50% of finance teams",
     },
@@ -164,39 +217,39 @@ export const homeMethodology: HomeMethodology = {
     {
       index: "01",
       name: "Audit",
-      line: "We map your processes and rank every automation by payback — in dollars, on paper.",
+      line: "We map your process and rank automations by payback, in dollars.",
     },
     {
       index: "02",
       name: "Blueprint",
-      line: "You get a fixed written quote, an architecture diagram, and success metrics before any build starts.",
+      line: "Before build starts, you get a fixed quote, architecture map, and success checks.",
     },
     {
       index: "03",
       name: "Build",
-      line: "Your first automation goes live in production within 30 days — with error handling, alerting, and docs.",
+      line: "We ship your first automation with retries, alerts, and documentation.",
     },
     {
       index: "04",
       name: "Evolve",
-      line: "We monitor what we ship, patch what drifts, and queue the next build from your roadmap.",
+      line: "We monitor usage, patch drift, and queue the next build from your roadmap.",
     },
   ],
-  guaranteeLine: "First automation live in 30 days — or you don’t pay.",
+  guaranteeLine: "Delivery model: scope first, then production rollout.",
   link: { label: "Read the full process", href: "/process" },
 };
 
 export const homeServicesIntro: HomeServicesIntro = {
-  kicker: "Services",
-  heading: "14 services. One rule.",
-  intro: "Every service on this site has a working demo, a published price band, and the named tools we’d build it with — no mystery decks, no “book a call to find out what we do.”",
+  kicker: "Service-level delivery",
+  heading: "Each service has scope, stack, and handover.",
+  intro: "Every service page shows what we build, which tools we use, and what your team owns at handover.",
   link: { label: "See all 14 services", href: "/services" },
 };
 
 export const homeProofStrip: HomeProofStrip = {
   kicker: "Proof",
   heading: "Founded 2026. No logo wall — on purpose.",
-  body: "We launched this year, so you won’t see borrowed logos or invented testimonials here. Instead, every demo on this site is a working build of the thing we sell. The demo is the case study.",
+  body: "No borrowed logos. No invented testimonials. Proof lives in demos and delivery artifacts.",
   items: [
     {
       label: "DEMO 01",
@@ -226,14 +279,42 @@ export const homeProofStrip: HomeProofStrip = {
 export const homeStats: StatItem[] = [
   { value: "14", label: "services, each priced on this site" },
   { value: "100%", label: "of quotes fixed and in writing" },
-  { value: "30 days", label: "to your first live automation — or you don’t pay" },
+  { value: "30 days", label: "target to first live production automation" },
   { value: "n8n", label: "self-hosted — no per-task fees" },
 ];
+
+export const homeCompanyProfile: HomeCompanyProfile = {
+  kicker: "Company profile",
+  heading: "Company-level controls teams can audit",
+  intro: "For ops, finance, and IT reviewers: this is the operating baseline behind every engagement.",
+  facts: [
+    { label: "Legal entity", value: "ZSTronics LLC (United States)" },
+    { label: "Commercial model", value: "Fixed-scope project pricing with a written quote" },
+    { label: "Primary stack", value: "n8n (self-hosted), Claude API, Postgres, Docker" },
+    { label: "Delivery SLA", value: "First production automation live in 30 days" },
+  ],
+  points: [
+    {
+      title: "Governance before implementation",
+      body: "Scope, owners, and acceptance criteria are documented before build starts.",
+    },
+    {
+      title: "Operational risk controls included",
+      body: "Runs include retries, alerting, and approval gates for irreversible actions.",
+    },
+    {
+      title: "Ownership transfer is built in",
+      body: "Handover includes runbooks, walkthroughs, and account access so your team owns operations.",
+    },
+  ],
+  primaryCta: { label: "See how delivery works", href: "/process" },
+  secondaryCta: { label: "Review pricing", href: "/pricing" },
+};
 
 export const homePricingTeaser: HomePricingTeaser = {
   kicker: "Pricing",
   heading: "Prices on the website. Yes, really.",
-  intro: "Most agencies make you book a call to hear a number. Ours are published:",
+  intro: "Most agencies hide pricing. We publish ours:",
   bands: [
     {
       name: "Single workflow",
@@ -251,37 +332,94 @@ export const homePricingTeaser: HomePricingTeaser = {
       blurb: "Internal tools and SaaS you own outright — source code included.",
     },
   ],
-  deRisk: "Every build gets a fixed written quote after a free audit. Ongoing cost after handover = tool fees only, typically $40–$180/mo.",
+  deRisk: "Free audit first, then fixed written quote. After handover, ongoing cost is usually tool fees only.",
   cta: { label: "See full pricing", href: "/pricing" },
+};
+
+export const homeTrustConcept: HomeTrustConcept = {
+  kicker: "Data control",
+  heading: "Adopt AI without data chaos",
+  intro: "You get private workflows with clear boundaries around prompts, files, and access.",
+  pillars: [
+    {
+      title: "One approved route for AI work",
+      body: "Instead of staff pasting client data into random chat tabs, your team gets one approved path tied to process owners.",
+    },
+    {
+      title: "No silent training surprises",
+      body: "For API-based model usage, we use provider terms that do not train on your API traffic and document that boundary in your Blueprint.",
+    },
+    {
+      title: "Memory where you choose",
+      body: "If a workflow needs retrieval, we define what gets indexed, where it lives, and who can read it before go-live.",
+    },
+  ],
+  flowHeading: "How a controlled run works",
+  flowSteps: [
+    {
+      step: "01 · Trigger",
+      detail: "An approved source starts the run: form submit, inbox event, CRM stage, or schedule.",
+    },
+    {
+      step: "02 · Process",
+      detail: "n8n runs deterministic steps, then calls the model only where AI is needed.",
+    },
+    {
+      step: "03 · Guardrails",
+      detail: "Branch rules, validation, retries, and optional human approval protect irreversible actions.",
+    },
+    {
+      step: "04 · Audit",
+      detail: "Each run writes logs and output records so teams can trace what happened and why.",
+    },
+  ],
+  assurance: "If your compliance bar is higher than our current stack can satisfy, we say it in the audit before you spend.",
+  primaryCta: { label: "Get my free automation audit", href: "/audit" },
+  secondaryCta: { label: "Read our process", href: "/process" },
+};
+
+export const homeHonesty: HomeHonesty = {
+  kicker: "Before you buy",
+  heading: "What automation does not fix",
+  items: [
+    {
+      title: "No process owner",
+      body: "If nobody owns the workflow, automation just makes confusion happen faster. We require a clear owner per build.",
+    },
+    {
+      title: "Unstable source data",
+      body: "If your CRM or inbox rules change weekly, we pause and stabilize inputs first. Otherwise the runbook rots in month one.",
+    },
+    {
+      title: "No approver for irreversible actions",
+      body: "Refunds, payouts, and deletes need a named approver path. We can automate preparation, then keep the final confirm human.",
+    },
+  ],
 };
 
 export const homeFaq: FaqItem[] = [
   {
     q: "What do you actually build?",
-    a: "14 services: n8n workflows, AI agents, chatbots, voice agents, lead-gen pipelines, email triage, P&L and finance automation, SOP automation, Company Brain knowledge systems, RAG, custom software, ERP, DevOps, and business websites. Each service page shows a working demo and the tools we’d build with.",
+    a: "14 services across operations automation, customer response, knowledge systems, and custom builds. Each service page shows scope, stack, and a working demo.",
   },
   {
     q: "What does it cost?",
-    a: "A single workflow is $2k–$6k, a multi-system project $6k–$20k, custom software $15k+, and the care plan starts at $500/mo. Every build gets a fixed written quote after a free audit — the number doesn’t move unless the scope does. After handover you pay tool fees only, typically $40–$180/mo.",
+    a: "Published bands: workflow $2k–$6k, multi-system project $6k–$20k, custom software $15k+, care from $500/mo. Final quotes are fixed in writing after audit.",
   },
   {
     q: "How fast is “live”?",
-    a: "Your first automation is processing real data in your systems within 30 days of build kickoff — guaranteed, or you don’t pay for it. A typical single workflow is scoped in a week and built in 2–4 weeks.",
+    a: "Typical first production automation is live within 30 days of build kickoff. Single workflows usually land in 2–4 weeks after scope sign-off.",
   },
   {
     q: "Is our data safe?",
-    a: "Automations run on self-hosted n8n on infrastructure you control, credentials stay in your vaults, and LLM calls go through commercial APIs (Claude by default) that don’t train on API traffic. NDA on request; the Blueprint step maps every data flow before anything runs.",
-  },
-  {
-    q: "What if automation won’t pay off for us?",
-    a: "Then we tell you — it’s written into the audit terms. You hear “don’t build this yet,” you keep the roadmap, and we point you at the cheaper fix. An agency that never says no is selling builds, not results.",
+    a: "Runs are designed around infrastructure control, credential isolation, and documented data flow in Blueprint. NDA is available on request.",
   },
 ];
 
 export const homeFinalCta: HomeFinalCta = {
   kicker: "Next step",
   heading: "Find out what’s automatable — free",
-  body: "A 30-minute audit call. We tell you which three automations we’d build first, what each would cost, and the ROI math behind them. If the numbers don’t work, we say so — and you keep the notes.",
-  primaryCta: { label: "Book a free automation audit", href: "/audit" },
+  body: "In 30 minutes, we map your top candidates, budget range, and rollout order.",
+  primaryCta: { label: "Get my free automation audit", href: "/audit" },
   secondaryCta: { label: "See how we work", href: "/process" },
 };

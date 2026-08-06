@@ -48,22 +48,22 @@ const service: ServiceContent = {
   },
   process: [
     {
-      step: "Audit",
+      step: "Audit — count the manual steps",
       deliverable: "Risk map of every manual step and single point of failure, plus a fixed quote",
       week: "Week 1",
     },
     {
-      step: "Blueprint",
+      step: "Blueprint — design the pipeline",
       deliverable: "Pipeline architecture: environments, test gates, rollback strategy, alert thresholds",
       week: "Week 2",
     },
     {
-      step: "Build",
+      step: "Build — automate the first deploy",
       deliverable: "First fully automated production deploy — with rollback demonstrated live",
       week: "Weeks 3–5",
     },
     {
-      step: "Evolve",
+      step: "Evolve — watch the metrics",
       deliverable: "Monthly ops report: deploy frequency, incident count, cost trend, next fixes",
       week: "Week 6+",
     },

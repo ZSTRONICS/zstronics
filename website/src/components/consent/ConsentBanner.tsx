@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { site } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 
@@ -12,12 +12,13 @@ const KEY = "zst-consent";
  * Fixed position (zero CLS). Renders nothing when gtmId is unset.
  */
 export function ConsentBanner() {
-  const [decision, setDecision] = useState<"pending" | "granted" | "denied" | null>(null);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(KEY);
-    setDecision(stored === "granted" || stored === "denied" ? stored : "pending");
-  }, []);
+  const [decision, setDecision] = useState<"pending" | "granted" | "denied" | null>(
+    () => {
+      if (typeof window === "undefined") return null;
+      const stored = localStorage.getItem(KEY);
+      return stored === "granted" || stored === "denied" ? stored : "pending";
+    },
+  );
 
   if (!site.gtmId || decision === null) return null;
 
@@ -35,7 +36,7 @@ export function ConsentBanner() {
 
   return (
     <>
-      <Script id="consent-default" strategy="beforeInteractive">
+      <Script id="consent-default" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', {

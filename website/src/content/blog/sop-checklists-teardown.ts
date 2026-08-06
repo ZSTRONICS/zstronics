@@ -11,7 +11,7 @@ const post: BlogPost = {
   body: [
     {
       type: "p",
-      text: "Your onboarding SOP is 14 pages. It's accurate, it's well written, and nobody has opened it since March. New runs happen from memory, which means they happen the way the most recent person remembers them — and the real test of an SOP isn't whether it's written. It's whether run #47 happens exactly like run #1 when the person who wrote it is on vacation.",
+      text: "Your onboarding SOP is 14 pages. It’s accurate, it’s well written, and nobody has opened it since March. New runs happen from memory, which means they happen the way the most recent person remembers them — and the real test of an SOP isn’t whether it’s written. It’s whether run #47 happens exactly like run #1 when the person who wrote it is on vacation.",
     },
     {
       type: "p",
@@ -21,10 +21,10 @@ const post: BlogPost = {
     {
       type: "ul",
       items: [
-        "PDFs have no state. Nothing in a document knows that step 5 happened, so nothing can notice that step 6 didn't.",
-        "PDFs have no telemetry. You can't ask a document how long step 6 usually takes, which step gets skipped, or where runs stall. You find out at the client complaint.",
-        "Changes don't propagate. You update the doc; the veterans keep doing it the old way from memory, because memory is what they actually run on.",
-        "The tribal-knowledge tax. Half of what makes the process work lives in one operator's head — and teams already spend about 1.8 hours a day hunting for information that exists somewhere. When that operator leaves, the process leaves with them.",
+        "PDFs have no state. Nothing in a document knows that step 5 happened, so nothing can notice that step 6 didn’t.",
+        "PDFs have no telemetry. You can’t ask a document how long step 6 usually takes, which step gets skipped, or where runs stall. You find out at the client complaint.",
+        "Changes don’t propagate. You update the doc; the veterans keep doing it the old way from memory, because memory is what they actually run on.",
+        "The tribal-knowledge tax. Half of what makes the process work lives in one operator’s head — and teams already spend about 1.8 hours a day hunting for information that exists somewhere. When that operator leaves, the process leaves with them.",
       ],
     },
     { type: "h2", text: "The conversion: document → classified steps → workflow" },
@@ -48,7 +48,7 @@ const post: BlogPost = {
         ],
         [
           "Judgment",
-          "Needs context a machine doesn't have — pricing calls, exceptions, sign-off",
+          "Needs context a machine doesn’t have — pricing calls, exceptions, sign-off",
           "A human, with everything prepared for them",
         ],
       ],
@@ -60,11 +60,11 @@ const post: BlogPost = {
     { type: "h3", text: "The human-approves-step-8 pattern" },
     {
       type: "p",
-      text: "Every executable SOP we build follows one design rule: software does steps 1–7, a human approves step 8. “Step 8” is whichever step is irreversible or client-facing — the send, the charge, the go-live. Everything before it is preparation a machine does perfectly and never forgets; everything after it is bookkeeping a machine does instantly. The human's job compresses to the one decision that actually needed a human — made with the full context laid out in front of them, instead of assembled by hand over three days.",
+      text: "Every executable SOP we build follows one design rule: software does steps 1–7, a human approves step 8. “Step 8” is whichever step is irreversible or client-facing — the send, the charge, the go-live. Everything before it is preparation a machine does perfectly and never forgets; everything after it is bookkeeping a machine does instantly. The human’s job compresses to the one decision that actually needed a human — made with the full context laid out in front of them, instead of assembled by hand over three days.",
     },
     {
       type: "quote",
-      text: "An SOP is a program you're currently running on people. We port it.",
+      text: "An SOP is a program you’re currently running on people. We port it.",
     },
     { type: "h2", text: "Worked example: client onboarding" },
     {
@@ -91,7 +91,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Admin time per onboarding: about 4.5 hours before, about 25 minutes after — the approval plus whatever edits the brief needs. Typical for this type of automation. The bigger win is variance: run #40 is identical to run #4, on the client's first week, which is exactly when your firm is being judged hardest.",
+      text: "Admin time per onboarding: about 4.5 hours before, about 25 minutes after — the approval plus whatever edits the brief needs. Typical for this type of automation. The bigger win is variance: run #40 is identical to run #4, on the client’s first week, which is exactly when your firm is being judged hardest.",
     },
     {
       type: "p",
@@ -118,12 +118,12 @@ const post: BlogPost = {
     { type: "h2", text: "Zero drift" },
     {
       type: "p",
-      text: "When the process changes, you change the workflow once — and every run after that follows the new version. There is no “the veterans do it the old way,” because the old way no longer exists as an option. And since every run is logged, the SOP finally has telemetry: where runs stall, which drafts get heavily edited, how long onboarding actually takes versus how long everyone assumed. n8n workflows export as JSON, so the process lives in version control like the software it now is — you can diff this quarter's onboarding against last quarter's and see exactly what changed, and when.",
+      text: "When the process changes, you change the workflow once — and every run after that follows the new version. There is no “the veterans do it the old way,” because the old way no longer exists as an option. And since every run is logged, the SOP finally has telemetry: where runs stall, which drafts get heavily edited, how long onboarding actually takes versus how long everyone assumed. n8n workflows export as JSON, so the process lives in version control like the software it now is — you can diff this quarter’s onboarding against last quarter’s and see exactly what changed, and when.",
     },
     { type: "h2", text: "Ramp time, the quiet payoff" },
     {
       type: "p",
-      text: "A new hire on a PDF SOP reads 14 pages, then interrupts a veteran 20 times in week one anyway. A new hire on an executable SOP works the checklist: the system creates the folder, drafts the brief, and presents them the one decision that's theirs. New-hire ramp roughly halves when onboarding SOPs run as guided flows instead of tribal knowledge — typical for this type of deployment, and it compounds with every process you convert.",
+      text: "A new hire on a PDF SOP reads 14 pages, then interrupts a veteran 20 times in week one anyway. A new hire on an executable SOP works the checklist: the system creates the folder, drafts the brief, and presents them the one decision that’s theirs. New-hire ramp roughly halves when onboarding SOPs run as guided flows instead of tribal knowledge — typical for this type of deployment, and it compounds with every process you convert.",
     },
     { type: "h2", text: "Which SOP to convert first" },
     {
@@ -141,7 +141,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "One honest boundary: not every process should be converted. An SOP that changes shape every month isn't ready — automating it just means re-building it monthly. We mark those human-only in the roadmap and say why.",
+      text: "One honest boundary: not every process should be converted. An SOP that changes shape every month isn’t ready — automating it just means re-building it monthly. We mark those human-only in the roadmap and say why.",
     },
     {
       type: "callout",

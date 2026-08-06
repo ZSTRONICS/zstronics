@@ -2,7 +2,7 @@ import type { BlogPost } from "./index";
 
 const post: BlogPost = {
   slug: "invoice-intake-teardown",
-  title: "How we'd automate invoice intake for a 10-person contractor",
+  title: "How we’d automate invoice intake for a 10-person contractor",
   description:
     "Teardown: the 11-step manual invoice flow at a 10-person contractor, the n8n + OCR + QuickBooks build that replaces it, and honest ROI math.",
   date: "2026-08-06",
@@ -15,7 +15,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "This is a composite, not a client. But walk through invoice intake at almost any sub-$10M contractor and you'll find this exact flow — the steps vary by one or two, the shape never does. Here's the teardown, and here's what we'd build instead.",
+      text: "This is a composite, not a client. But walk through invoice intake at almost any sub-$10M contractor and you’ll find this exact flow — the steps vary by one or two, the shape never does. Here’s the teardown, and here’s what we’d build instead.",
     },
     { type: "h2", text: "The current flow: 11 steps, ~14 minutes per invoice" },
     {
@@ -24,7 +24,7 @@ const post: BlogPost = {
       rows: [
         ["1", "Invoice arrives — emailed to whoever the vendor has on file, PDF attached, sometimes a photo of a paper ticket", "—"],
         ["2", "The office manager notices it between forty other things", "2–48 hrs of latency"],
-        ["3", "Downloads the PDF, renames it vendor-date-amount (when there's time)", "1 min"],
+        ["3", "Downloads the PDF, renames it vendor-date-amount (when there’s time)", "1 min"],
         ["4", "Keys vendor, date, amount, and invoice number into the tracking spreadsheet", "2 min"],
         ["5", "Works out which job it belongs to", "2 min"],
         ["6", "Digs up the matching PO or quote — email search, folder archaeology", "3 min"],
@@ -37,12 +37,12 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Add it up: roughly 14 minutes of touch time per invoice across two people, plus days of dead air in the approval gap. At 120 invoices a month that's about 28 hours — most of an office-manager week — spent moving the same numbers between an inbox, a spreadsheet, QuickBooks, and Dropbox. The industry's own benchmarks agree the latency is normal: manual invoice approval averages 9–19 days end to end.",
+      text: "Add it up: roughly 14 minutes of touch time per invoice across two people, plus days of dead air in the approval gap. At 120 invoices a month that’s about 28 hours — most of an office-manager week — spent moving the same numbers between an inbox, a spreadsheet, QuickBooks, and Dropbox. The industry’s own benchmarks agree the latency is normal: manual invoice approval averages 9–19 days end to end.",
     },
     { type: "h2", text: "The target architecture: 5 stages, 2 human touches" },
     {
       type: "p",
-      text: "Here's what we'd build. One n8n workflow, self-hosted on a ~$20/mo VPS, wired into the tools this contractor already pays for. Nobody learns new software — the office manager's job shrinks to working an exception queue, and the PM's job shrinks to one button.",
+      text: "Here’s what we’d build. One n8n workflow, self-hosted on a ~$20/mo VPS, wired into the tools this contractor already pays for. Nobody learns new software — the office manager’s job shrinks to working an exception queue, and the PM’s job shrinks to one button.",
     },
     {
       type: "code",
@@ -52,7 +52,7 @@ const post: BlogPost = {
   → extraction: Claude reads the PDF or photo → structured JSON
   → validation: vendor table · PO match · duplicate check
   → QuickBooks Online: draft bill, coded to the job
-  → approval request → PM's Slack (Approve / Reject / Question)
+  → approval request → PM’s Slack (Approve / Reject / Question)
   → archive to Dropbox, named vendor_invoice#_date.pdf
   → log row + weekly exception digest`,
     },
@@ -96,7 +96,7 @@ const post: BlogPost = {
     { type: "h3", text: "Stage 4 — approval where the PM already lives" },
     {
       type: "p",
-      text: "The workflow creates a draft bill in QuickBooks Online, coded to the job from the PO. Then the PM gets a Slack message: vendor, amount, job, PO delta, PDF attached — with Approve, Reject, and Question buttons. No login, no forwarded email chain, no “did you see the one from Ridge?” Unanswered after 48 hours, it reminds. After 96, it escalates to the owner. The chase — step 8 of the old flow, the one that ate days — is now software's job.",
+      text: "The workflow creates a draft bill in QuickBooks Online, coded to the job from the PO. Then the PM gets a Slack message: vendor, amount, job, PO delta, PDF attached — with Approve, Reject, and Question buttons. No login, no forwarded email chain, no “did you see the one from Ridge?” Unanswered after 48 hours, it reminds. After 96, it escalates to the owner. The chase — step 8 of the old flow, the one that ate days — is now software’s job.",
     },
     { type: "h3", text: "Stage 5 — archive and audit trail" },
     {
@@ -110,7 +110,7 @@ const post: BlogPost = {
     },
     {
       type: "quote",
-      text: "The goal isn't zero humans. It's zero data entry — and an approval that takes 30 seconds instead of 5 days.",
+      text: "The goal isn’t zero humans. It’s zero data entry — and an approval that takes 30 seconds instead of 5 days.",
     },
     { type: "h2", text: "What it costs" },
     {
@@ -124,7 +124,7 @@ const post: BlogPost = {
     { type: "h2", text: "The ROI math, labeled honestly" },
     {
       type: "p",
-      text: "These are typical numbers for this type of automation — not a client result. We label every number we don't own, and we don't invent the ones we wish we had.",
+      text: "These are typical numbers for this type of automation — not a client result. We label every number we don’t own, and we don’t invent the ones we wish we had.",
     },
     {
       type: "ul",
@@ -142,7 +142,7 @@ const post: BlogPost = {
     {
       type: "ul",
       items: [
-        "The approval decision itself. Whether a $4,380 lumber bill is right for that job is PM judgment. Software prepares the decision; it doesn't make it.",
+        "The approval decision itself. Whether a $4,380 lumber bill is right for that job is PM judgment. Software prepares the decision; it doesn’t make it.",
         "Vendor disputes. When an invoice is wrong, a human calls the vendor. The system just makes sure the thread and the paper trail are one click away.",
         "The first invoice from any new vendor. A human verifies the vendor is real and the terms are right — once — before the pipeline trusts them.",
       ],
@@ -154,7 +154,7 @@ const post: BlogPost = {
     {
       type: "callout",
       title: "Does this look like your AP inbox?",
-      text: "The $950 automation audit maps this exact teardown onto your stack — your vendors, your QuickBooks or Xero, your approval chain — and prices the build in a fixed written quote. The fee is credited in full if we build. And if the math says automation won't pay off here, we'll tell you that, and you keep the roadmap.",
+      text: "The $950 automation audit maps this exact teardown onto your stack — your vendors, your QuickBooks or Xero, your approval chain — and prices the build in a fixed written quote. The fee is credited in full if we build. And if the math says automation won’t pay off here, we’ll tell you that, and you keep the roadmap.",
     },
   ],
 };

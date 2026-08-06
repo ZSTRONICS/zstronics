@@ -48,22 +48,22 @@ const service: ServiceContent = {
   },
   process: [
     {
-      step: "Audit",
+      step: "Audit — follow one lead through",
       deliverable: "Teardown of your current site and what happens to a lead after submit, plus a fixed quote",
       week: "Week 1",
     },
     {
-      step: "Blueprint",
+      step: "Blueprint — pages, copy, pipeline",
       deliverable: "Page-by-page sitemap, wireframes, and draft copy with your real numbers in it",
       week: "Week 1",
     },
     {
-      step: "Build",
+      step: "Build — wire it end to end",
       deliverable: "The live site: pages, pipeline, booking, chat, and analytics, tested end to end",
       week: "Weeks 2–3",
     },
     {
-      step: "Evolve",
+      step: "Evolve — tune what the data shows",
       deliverable: "Monthly report on leads by page, plus copy and conversion fixes as the data lands",
       week: "Week 4+",
     },

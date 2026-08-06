@@ -48,22 +48,22 @@ const service: ServiceContent = {
   },
   process: [
     {
-      step: "Audit",
+      step: "Audit — map every order and invoice",
       deliverable: "Process map of every order, invoice, and stock movement — plus a module shortlist and fixed quote",
       week: "Week 1",
     },
     {
-      step: "Blueprint",
+      step: "Blueprint — pilot with your real data",
       deliverable: "Pilot instance loaded with your real SKUs and a week of real orders",
       week: "Weeks 2–3",
     },
     {
-      step: "Build",
+      step: "Build — migrate, reconcile, cut over",
       deliverable: "Full migration, integrations, team training, and a reconciled parallel run before cutover",
       week: "Weeks 4–8",
     },
     {
-      step: "Evolve",
+      step: "Evolve — extend module by module",
       deliverable: "Monthly tuning: new reports, next modules, workflow refinements as the team settles in",
       week: "Week 9+",
     },

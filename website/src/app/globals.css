@@ -5,19 +5,19 @@
    Law: .claude/skills/zst-design-system/SKILL.md */
 @theme {
   /* surfaces */
-  --color-canvas: #0b0c0e;
-  --color-surface: #101214;
-  --color-raised: #16181b;
-  --color-panel: #0d1117;
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-raised: #eef2f6;
+  --color-panel: #e7ecf2;
 
   /* ink */
-  --color-ink: #f4f5f6;
-  --color-ink-muted: #9ba1a6;
-  --color-ink-subtle: #6a7075;
+  --color-ink: #111317;
+  --color-ink-muted: #3f4752;
+  --color-ink-subtle: #69707a;
 
   /* lines */
-  --color-line: rgba(244, 245, 246, 0.08);
-  --color-line-strong: rgba(244, 245, 246, 0.16);
+  --color-line: rgba(17, 19, 23, 0.12);
+  --color-line-strong: rgba(17, 19, 23, 0.22);
 
   /* the ONE accent + status semantics */
   --color-accent: #ff5c1a;
@@ -31,8 +31,8 @@
   --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
 
   /* radius: sharp language only */
-  --radius-sharp: 2px;
-  --radius-panel: 4px;
+  --radius-sharp: 4px;
+  --radius-panel: 8px;
 
   /* motion */
   --ease-out-industrial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -43,7 +43,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -56,7 +56,10 @@ html {
 }
 
 body {
-  background: var(--color-canvas);
+  background:
+    radial-gradient(1100px 460px at 12% -12%, rgba(255, 92, 26, 0.06), transparent 68%),
+    radial-gradient(880px 380px at 88% -18%, rgba(17, 19, 23, 0.03), transparent 72%),
+    var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -65,7 +68,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #0b0c0e;
+  color: #111317;
 }
 
 /* focus discipline: visible ring everywhere, never removed without replacement */
@@ -78,7 +81,7 @@ body {
 
 /* blueprint dot grid (≤6% white) — aria-hidden decorative layers only */
 .dot-grid {
-  background-image: radial-gradient(rgba(244, 245, 246, 0.055) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(17, 19, 23, 0.04) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -112,6 +115,97 @@ body {
   background: var(--color-panel);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-panel);
+}
+
+.blueprint-frame {
+  border: 1px solid var(--color-line-strong);
+  background: linear-gradient(180deg, rgba(17, 19, 23, 0.03), rgba(17, 19, 23, 0));
+  border-radius: var(--radius-panel);
+}
+
+.blueprint-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(17, 19, 23, 0.2) 20%,
+    rgba(17, 19, 23, 0.2) 80%,
+    transparent 100%
+  );
+}
+
+/* section rhythm system: breaks uniform, linear stacking on long pages */
+.section-band {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.72));
+}
+
+.section-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 2px;
+  width: clamp(2.5rem, 6vw, 4rem);
+  background: linear-gradient(90deg, rgba(255, 92, 26, 0.85), rgba(255, 92, 26, 0.08));
+}
+
+.section-band::after {
+  content: none;
+}
+
+.section-band--left::before {
+  left: 0;
+}
+
+.section-band--right::before {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.section-band--center::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes showcasePurposeFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes showcasePurposePop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
 }
 
 /* reduced-motion global kill-switch for CSS loops (marching ants etc.) */

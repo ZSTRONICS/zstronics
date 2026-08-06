@@ -48,22 +48,22 @@ const service: ServiceContent = {
   },
   process: [
     {
-      step: "Audit",
+      step: "Audit — price the subscription stack",
       deliverable: "Tool-by-tool cost map and a build-vs-buy call on each subscription",
       week: "Week 1",
     },
     {
-      step: "Blueprint",
+      step: "Blueprint — spec the screens",
       deliverable: "Clickable spec — screens, data model, integrations — plus a fixed-price quote",
       week: "Week 2",
     },
     {
-      step: "Build",
+      step: "Build — ship v1 in slices",
       deliverable: "Working v1 in staging by week 5, in production by week 8, demoed to you every Friday",
       week: "Weeks 3–8",
     },
     {
-      step: "Evolve",
+      step: "Evolve — iterate on real usage",
       deliverable: "Source code in your GitHub, docs, training, and a monthly iteration plan",
       week: "Week 9+",
     },

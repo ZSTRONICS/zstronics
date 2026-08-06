@@ -78,7 +78,7 @@ export const pricingMeta: PricingMeta = {
 export const pricingHero: PricingHero = {
   kicker: "Pricing",
   h1: "What automation costs — published.",
-  sub: "11 of the 13 US automation agencies we studied hide every price behind a sales call. Here are ours: five bands, a fixed written quote after a free audit, and no invoice surprises after it.",
+  sub: "Five bands, fixed written quotes, and clear handover costs.",
 };
 
 export const pricingBands: PricingBand[] = [
@@ -163,19 +163,19 @@ export const pricingDeRisk: PricingDeRisk = {
   items: [
     {
       title: "Fixed written quote",
-      body: "Every build is quoted fixed, in writing, after a free audit. If scope grows mid-build, we re-quote before work continues — never on the invoice after.",
+      body: "Every build is fixed in writing after audit. If scope changes, re-quote happens before work continues.",
     },
     {
       title: "Ongoing cost = tool fees only",
-      body: "After handover you pay your tool bills, not ours: typically $40–$180/mo total (VPS, LLM API usage, email volume). Itemized in the Blueprint before you sign. No forced retainer.",
+      body: "After handover, cost is typically tool fees ($40–$180/mo). Forecast is itemized in Blueprint before sign-off.",
     },
     {
       title: "The 30-day guarantee",
-      body: "Your first automation is live in production within 30 days of build kickoff — or you don’t pay for that build.",
+      body: "First production automation goes live within 30 days of kickoff, or the build is not billed.",
     },
     {
       title: "The walk-away clause",
-      body: "If the audit shows automation won’t pay off for you, we tell you exactly that. You keep the roadmap either way.",
+      body: "If audit economics do not work, we say so and you keep the roadmap.",
     },
   ],
 };
@@ -184,41 +184,37 @@ export const pricingComparison: PricingComparison = {
   kicker: "Context",
   heading: "Versus hiring for the same work",
   body: [
-    "A full-time ops coordinator runs $55k–$75k a year before benefits; an automation engineer, $100k+ — typical US ranges. A ZSTronics build is $2k–$20k once, plus tool fees, and it doesn’t resign, forget a step, or take the weekend off.",
-    "The honest limit: automation replaces the copy-paste between judgments, not the judgment. If the audit shows what you actually need is a person, that’s what the report will say.",
+    "Typical US hiring ranges are materially higher than a one-time automation build, especially for recurring operational tasks.",
+    "Automation removes repeatable execution work; judgment and ownership remain human.",
   ],
 };
 
 export const pricingFaq: FaqItem[] = [
   {
     q: "Why do you publish prices when nobody else does?",
-    a: "Because hiding them serves the agency, not you. 11 of the 13 US competitors we studied require a sales call to hear any number. Published bands let you rule us out in 30 seconds if the budget doesn’t fit — which saves both of us a meeting — and an agency that’s transparent about money before the contract tends to stay transparent after it.",
+    a: "Because buyers should qualify fit before booking a call. Published bands save time on both sides.",
   },
   {
     q: "Why bands instead of exact prices?",
-    a: "Because “CRM follow-up automation” at a 5-person shop and at a 50-person shop are different builds. The band tells you the neighborhood; the free audit gets you a fixed written number for your case. That number then doesn’t move unless the scope does.",
+    a: "Scope varies by systems, volume, and approval paths. Bands show range; audit produces the fixed written number.",
   },
   {
     q: "What are the ongoing costs after launch?",
-    a: "Tool fees only — typically $40–$180/mo in total: a VPS around $20–$40, LLM API usage, and email or SMS volume. We itemize the forecast in your Blueprint before you sign anything. The care plan is optional and separate.",
+    a: "Usually tool fees only (VPS, API usage, communication volume), forecasted in Blueprint. Care plan is optional.",
   },
   {
     q: "Is the $950 audit required before a build?",
-    a: "No. For a single workflow, the free audit call is usually enough to produce a fixed quote. The paid audit is for multi-system work: 1–2 weeks inside your operations, a prioritized roadmap as the deliverable, and the $950 credited in full to any build started within 60 days.",
+    a: "Not always. Single workflows often start after free audit. Multi-system engagements usually benefit from the paid deep-dive audit.",
   },
   {
     q: "What does the 30-day guarantee actually cover?",
-    a: "Your first workflow live in production — processing real data in your systems — within 30 days of build kickoff, provided we get system access in week 1. If we miss the date and the delay is ours, you don’t pay for that build. Full terms are on the process page.",
-  },
-  {
-    q: "What if we can’t afford this yet?",
-    a: "Then don’t buy it — under about $1k of budget, custom automation rarely beats an off-the-shelf Zapier or Make template, and we’ll say so. Read our teardowns, take what works, and come back when the manual work costs more than the build.",
+    a: "First workflow live in production within 30 days of kickoff, assuming timely system access and feedback. Full terms are on Process.",
   },
 ];
 
 export const pricingCta: PricingCta = {
   heading: "Get a number for your case",
-  body: "A 15-minute scoping call: you describe the manual work, we tell you the band it lands in and what we’d build first. Fixed written quote follows the free audit.",
+  body: "In 15 minutes, we map your use case to a pricing band and define the next scoping step.",
   primaryCta: { label: "Book a scoping call", href: "/book" },
   secondaryCta: { label: "Take the 60-second scoping quiz", href: "/audit" },
 };

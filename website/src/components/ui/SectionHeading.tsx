@@ -27,7 +27,7 @@ export function SectionHeading({
         ? "text-2xl md:text-3xl 3xl:text-4xl"
         : "text-xl md:text-2xl";
   return (
-    <div className={`max-w-3xl ${className}`}>
+    <div className={`max-w-2xl ${className}`}>
       {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
       <Tag
         id={id}
@@ -36,7 +36,7 @@ export function SectionHeading({
         {title}
       </Tag>
       {lede && (
-        <p className="mt-4 text-base md:text-lg leading-relaxed text-ink-muted text-pretty">
+        <p className="mt-3 text-sm md:text-base leading-relaxed text-ink-muted text-pretty">
           {lede}
         </p>
       )}

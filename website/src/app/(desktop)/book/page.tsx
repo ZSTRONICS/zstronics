@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
 import { site, waLink } from "@/config/site";
+import { AbstractScene } from "@/components/ui/AbstractScene";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { CalEmbed } from "@/components/booking/CalEmbed";
@@ -21,6 +22,10 @@ export default function BookPage() {
         title="15 minutes. Bring the task you hate most."
         lede="You'll leave with a straight answer: what we'd automate first, what it typically costs, and whether it's worth it at all. If it isn't, we say so."
       />
+
+      <section className="mt-8">
+        <AbstractScene variant="services" />
+      </section>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_1fr]">
         <CalEmbed />

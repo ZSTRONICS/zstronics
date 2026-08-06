@@ -36,6 +36,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  allowedDevOrigins: [
+    "*.trycloudflare.com",
+    "https://*.trycloudflare.com",
+    "logical-llp-psychology-forums.trycloudflare.com",
+    "https://logical-llp-psychology-forums.trycloudflare.com",
+    "localhost",
+    "127.0.0.1",
+  ],
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

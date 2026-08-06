@@ -25,7 +25,11 @@ function InlineLeadForm({ onDone }: { onDone: (ok: boolean) => void }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +49,7 @@ function InlineLeadForm({ onDone }: { onDone: (ok: boolean) => void }) {
           message,
           source: "chatbot",
           website: "",
-          startedAt: startedAt.current,
+          startedAt: startedAt.current ?? Date.now(),
         }),
       });
       const data = (await res.json()) as { ok: boolean };
@@ -124,27 +128,22 @@ export default function ChatWidget() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(false);
-  const [state, setState] = useState<ChatState | null>(null);
+  const [state, setState] = useState<ChatState>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = sessionStorage.getItem(STORE_KEY);
+        if (stored) return JSON.parse(stored) as ChatState;
+      } catch {
+        // fallback below
+      }
+    }
+    return createInitialState(pageAwareGreeting(pathname));
+  });
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [input, setInput] = useState("");
   const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
-
-  /* restore or create conversation state lazily */
-  useEffect(() => {
-    try {
-      const stored = sessionStorage.getItem(STORE_KEY);
-      if (stored) {
-        setState(JSON.parse(stored) as ChatState);
-        return;
-      }
-    } catch {
-      /* fresh state below */
-    }
-    setState(createInitialState(pageAwareGreeting(pathname)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- greeting is initial-only
-  }, []);
 
   /* persist */
   useEffect(() => {
@@ -181,7 +180,6 @@ export default function ChatWidget() {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [state?.history.length, showLeadForm, open]);
 
-  if (!state) return null;
   const node = getNode(state.nodeId);
 
   const performAction = (action: FlowAction | undefined) => {

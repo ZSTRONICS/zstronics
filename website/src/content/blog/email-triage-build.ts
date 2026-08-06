@@ -15,7 +15,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Which is why, when someone asks us where to start with automation, the answer is usually this build: one n8n workflow, one Claude prompt, and the mailbox you already have. First response in 30 seconds, not 6 hours — and a human still approves every substantive send. Here's the whole architecture, including the parts that are hard.",
+      text: "Which is why, when someone asks us where to start with automation, the answer is usually this build: one n8n workflow, one Claude prompt, and the mailbox you already have. First response in 30 seconds, not 6 hours — and a human still approves every substantive send. Here’s the whole architecture, including the parts that are hard.",
     },
     { type: "h2", text: "The shape of the build" },
     {
@@ -41,8 +41,8 @@ const post: BlogPost = {
     {
       type: "ul",
       items: [
-        "Auto-reply detection. The workflow checks Auto-Submitted and Precedence: bulk headers and known bounce patterns — otherwise your triage system and someone's out-of-office will happily talk to each other all weekend.",
-        "Thread awareness. A reply on an existing thread inherits the thread's classification and skips the acknowledgment. Nobody gets thanked twice for the same conversation.",
+        "Auto-reply detection. The workflow checks Auto-Submitted and Precedence: bulk headers and known bounce patterns — otherwise your triage system and someone’s out-of-office will happily talk to each other all weekend.",
+        "Thread awareness. A reply on an existing thread inherits the thread’s classification and skips the acknowledgment. Nobody gets thanked twice for the same conversation.",
         "Rate guard. More than 3 acknowledgments to the same address within an hour stops the pipeline and flags a human. Mailing-list storms and misconfigured senders happen; the system assumes they will.",
       ],
     },
@@ -81,15 +81,15 @@ const post: BlogPost = {
     { type: "h2", text: "Stage 3 — the 30-second first response" },
     {
       type: "p",
-      text: "The mechanism matters. The acknowledgment is not generated on the fly — it's a template with three slots (name, topic, promise) filled from the classification. Deterministic, so it can't hallucinate; instant, because there's nothing to wait for. It sends from the real mailbox, threaded, within 30 seconds:",
+      text: "The mechanism matters. The acknowledgment is not generated on the fly — it’s a template with three slots (name, topic, promise) filled from the classification. Deterministic, so it can’t hallucinate; instant, because there’s nothing to wait for. It sends from the real mailbox, threaded, within 30 seconds:",
     },
     {
       type: "quote",
-      text: "Thanks — this reached the right person. Dana will get back to you on the reroof quote before 2 pm today. If it's urgent, call (555) 014-2200.",
+      text: "Thanks — this reached the right person. Dana will get back to you on the reroof quote before 2 pm today. If it’s urgent, call (555) 014-2200.",
     },
     {
       type: "p",
-      text: "Two rules we don't break. First: the acknowledgment always names a concrete next step and a time — never “we've received your message.” Second: the substantive answer is never auto-sent. Claude drafts it, pulling from your docs, your pricing, and the thread history, and the draft lands in an approval queue. A human reads, edits, sends. The customer gets a reply in 30 seconds and a considered answer with a real person's name on it inside the hour.",
+      text: "Two rules we don’t break. First: the acknowledgment always names a concrete next step and a time — never “we’ve received your message.” Second: the substantive answer is never auto-sent. Claude drafts it, pulling from your docs, your pricing, and the thread history, and the draft lands in an approval queue. A human reads, edits, sends. The customer gets a reply in 30 seconds and a considered answer with a real person’s name on it inside the hour.",
     },
     { type: "h2", text: "Stage 4 — approval where your team already is" },
     {
@@ -104,7 +104,7 @@ const post: BlogPost = {
         "Anger and legal language. Negative sentiment or trigger terms — refund, chargeback, lawyer, attorney, cancel everything — skip the queue and escalate straight to a named human. No template answers a furious email.",
         "Attachments. Invoices are detected and handed to the AP workflow; contracts get flagged for review rather than filed silently.",
         "Wrong-label recovery. Every acknowledgment is written to read correctly even when the classification missed — nobody asking about a job posting gets “regarding your support ticket.”",
-        "The 3 am problem. Overnight mail still gets the 30-second acknowledgment, with an honest promise — “first thing tomorrow morning, before 9 am” — not a fake “we're on it.”",
+        "The 3 am problem. Overnight mail still gets the 30-second acknowledgment, with an honest promise — “first thing tomorrow morning, before 9 am” — not a fake “we’re on it.”",
       ],
     },
     { type: "h2", text: "What stays human, permanently" },
@@ -118,14 +118,14 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "That boundary is not a limitation we apologize for — it's the design. The build's job is to make the humans faster and the first response instant, not to impersonate judgment.",
+      text: "That boundary is not a limitation we apologize for — it’s the design. The build’s job is to make the humans faster and the first response instant, not to impersonate judgment.",
     },
     { type: "h2", text: "What it costs" },
     {
       type: "ul",
       items: [
-        "Build: $2,500–4,500 fixed, inside our published single-workflow band ($2k–6k). The spread depends on Gmail vs Outlook, which CRM we're writing to, and how much approval routing you want. Quoted in writing before we start.",
-        "Running cost: ~$20/mo for the self-hosted n8n VPS, $5–15/mo of Claude at 2,000–3,000 emails. No per-task fees — volume doubling doesn't double the bill.",
+        "Build: $2,500–4,500 fixed, inside our published single-workflow band ($2k–6k). The spread depends on Gmail vs Outlook, which CRM we’re writing to, and how much approval routing you want. Quoted in writing before we start.",
+        "Running cost: ~$20/mo for the self-hosted n8n VPS, $5–15/mo of Claude at 2,000–3,000 emails. No per-task fees — volume doubling doesn’t double the bill.",
         "Timeline: live in 2–3 weeks, with the first week running in shadow mode — classifying and drafting but sending nothing — so you can audit its judgment before it touches a customer.",
       ],
     },
@@ -145,7 +145,7 @@ const post: BlogPost = {
     {
       type: "callout",
       title: "If this looks like your inbox",
-      text: "The $950 automation audit maps this build onto your stack — Gmail or Outlook, your CRM, your team's actual approval habits — and returns a fixed written quote plus the label taxonomy we'd start with. Credited in full if we build. If your volume doesn't justify the build, the roadmap will say so.",
+      text: "The $950 automation audit maps this build onto your stack — Gmail or Outlook, your CRM, your team’s actual approval habits — and returns a fixed written quote plus the label taxonomy we’d start with. Credited in full if we build. If your volume doesn’t justify the build, the roadmap will say so.",
     },
   ],
 };

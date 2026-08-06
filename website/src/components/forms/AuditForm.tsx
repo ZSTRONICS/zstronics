@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { m, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/Button";
@@ -68,9 +68,13 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef<number | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const stepTopRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const toggle = (setter: React.Dispatch<React.SetStateAction<string[]>>) => (v: string) =>
     setter((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]));
@@ -107,7 +111,7 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
       timeline,
       source,
       website: honeypotRef.current?.value ?? "",
-      startedAt: startedAt.current,
+      startedAt: startedAt.current ?? Date.now(),
     });
     setSubmitting(false);
     if (result.ok) {

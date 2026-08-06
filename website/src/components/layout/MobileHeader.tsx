@@ -15,8 +15,6 @@ export function MobileHeader() {
   const [open, setOpen] = useState(false);
   const sheetId = useId();
 
-  useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -29,7 +27,7 @@ export function MobileHeader() {
   }, [open]);
 
   return (
-    <header className="hairline-b sticky top-0 z-50 bg-canvas/[0.98]">
+    <header className="hairline-b sticky top-0 z-50 bg-canvas">
       <div className="flex h-14 items-center justify-between px-4">
         <Link
           href="/"
@@ -63,7 +61,7 @@ export function MobileHeader() {
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto overscroll-contain bg-canvas px-4 pb-28 pt-4"
+        className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto overscroll-contain bg-surface px-4 pb-28 pt-4"
       >
         <nav aria-label="Mobile main">
           <ul className="space-y-1">
@@ -73,6 +71,7 @@ export function MobileHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    onClick={() => setOpen(false)}
                     className={`block rounded-[var(--radius-sharp)] px-2 py-3 text-lg font-medium focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
                       pathname.startsWith(item.href) ? "text-accent" : "text-ink"
                     }`}
@@ -100,6 +99,7 @@ export function MobileHeader() {
                     <li key={s.slug}>
                       <Link
                         href={`/services/${s.slug}`}
+                        onClick={() => setOpen(false)}
                         className="block rounded-[var(--radius-sharp)] py-2 text-[0.9375rem] text-ink-muted focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
                       >
                         {s.label}

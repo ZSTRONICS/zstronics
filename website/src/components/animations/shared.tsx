@@ -50,7 +50,7 @@ export function useCanvasSlot<T extends Element = HTMLDivElement>(): [
     if (!active) {
       canvasArbiter.release(tokenRef.current);
       tokenRef.current = null;
-      setRunning(false);
+      queueMicrotask(() => setRunning(false));
       return;
     }
     const tryAcquire = () => {
@@ -58,7 +58,7 @@ export function useCanvasSlot<T extends Element = HTMLDivElement>(): [
       const t = canvasArbiter.acquire();
       if (t) {
         tokenRef.current = t;
-        setRunning(true);
+        queueMicrotask(() => setRunning(true));
       }
     };
     tryAcquire();
@@ -67,7 +67,7 @@ export function useCanvasSlot<T extends Element = HTMLDivElement>(): [
       unsub();
       canvasArbiter.release(tokenRef.current);
       tokenRef.current = null;
-      setRunning(false);
+      queueMicrotask(() => setRunning(false));
     };
   }, [active]);
 
