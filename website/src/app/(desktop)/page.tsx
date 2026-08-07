@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* ── close: the brand pack's full-bleed Signal Blue band ──────────── */}
-      <section className="brand-band rule-t mt-4">
+      <section className="brand-band rule-t">
         <div className={`${BAND} flex flex-col gap-10 py-16 lg:flex-row lg:items-end lg:justify-between`}>
           <div className="max-w-2xl">
             <Eyebrow tone="on-brand">{homeFinalCta.kicker}</Eyebrow>

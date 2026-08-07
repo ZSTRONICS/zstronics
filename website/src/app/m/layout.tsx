@@ -17,7 +17,10 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
     <LazyMotionProvider>
       <SkipLink />
       <MobileHeader />
-      <main id="main" className="flex-1 pb-24">
+      {/* no bottom padding on <main>: the footer's own pb-28 clears the fixed
+          bar, and a 96px ground gap under a full-bleed close band reads as a
+          mistake */}
+      <main id="main" className="flex-1">
         {children}
       </main>
       <footer className="hairline-t px-4 pb-28 pt-10">

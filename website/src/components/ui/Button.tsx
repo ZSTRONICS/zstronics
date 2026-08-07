@@ -26,9 +26,9 @@ const variants: Record<Variant, string> = {
     "label border-line bg-transparent text-ink-soft hover:border-ink hover:text-ink " +
     "active:bg-ground-alt px-3.5 py-2",
   /* the close band's button: white field, Signal Blue label (brand pack §2).
-     ground on brand is 6.84:1; brand on ground is 6.84:1 the other way. The
-     focus ring switches to brand-light inside `.brand-band` (globals.css) —
-     Signal Blue on Signal Blue would be invisible. */
+     brand on ground measures 6.85:1. The focus ring switches to `ground`
+     inside `.brand-band` (globals.css) — Signal Blue on Signal Blue is
+     invisible and brand-light there is only 2.24:1. */
   "on-brand":
     "border-ground bg-ground text-brand hover:text-brand-deep " +
     "active:text-brand-deep px-5 py-2.5 text-[0.9375rem]",

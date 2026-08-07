@@ -21,7 +21,10 @@ import { StatusStrip } from "@/components/ui/StatusStrip";
  */
 export function Footer() {
   return (
-    <footer className="ink-band rule-t mt-24">
+    /* No top margin: pages carry their own closing rhythm in their bottom
+       padding, and the landing page's Signal Blue close band has to butt
+       straight onto this colophon the way the brand pack stacks them. */
+    <footer className="ink-band rule-t">
       <div className="mx-auto max-w-[1320px] px-6 py-12 3xl:max-w-[1500px]">
         <div className="pb-8">
           <LogoMark tone="on-dark" />
