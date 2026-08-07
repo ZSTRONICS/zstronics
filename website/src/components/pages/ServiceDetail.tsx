@@ -125,10 +125,12 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="mt-12 margin-note">
+      <section className="section-band section-band--left mt-12 pt-6">
         <p className="mono-label inline-flex items-center gap-1.5 text-accent"><Glyph name="chart" className="size-4" /> ROI math</p>
-        <p className="mt-2 font-medium tnum text-ink">{service.roiMath.line}</p>
-        <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{service.roiMath.note}</p>
+        <div className="margin-note mt-3">
+          <p className="font-medium tnum text-ink">{service.roiMath.line}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{service.roiMath.note}</p>
+        </div>
       </section>
 
       <section className="section-band section-band--left mt-12 pt-6">
