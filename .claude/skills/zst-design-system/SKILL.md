@@ -26,7 +26,9 @@ The look: rules, not boxes. Ink and Signal Blue on a warm-grey ground. Everythin
 
 **Colour discipline.** Signal Blue is the primary action and appears once per screen. `alert` red marks negative values, overdue items, and failures — never a decorative accent, never a fill larger than a chip. There is no green: a favourable delta is Signal Blue, a flat one is `ink-soft`. `brand-light` appears only on ink or blue grounds.
 
-**Typography — Archivo only.** There is no second family and **no monospace face**. Weights 400/500/600/700/800.
+**Typography — Archivo.** It is the family for all chrome and content. Weights 400/500/600/700/800.
+
+**The one monospace exception.** `--font-tool-mono` (system stack, zero network cost) is permitted *only* inside `.screen-frame` and the demo canvases that imitate real tools — terminal output, code blocks, the n8n canvas. A terminal is monospace in life; rendering it in Archivo is the same category of lie as rendering a Grafana board on white, which is why the dark-surface exception exists. This is the narrow twin of that rule, not a second brand face. Monospace anywhere in page chrome, headings, labels, body copy, or UI is still a defect.
 
 | Style | Size / weight | Tracking |
 |---|---|---|
@@ -89,7 +91,7 @@ Every interactive element ships **6 designed states**: default / hover / focus-v
 - [ ] Raw hex/px where a token exists → reject
 - [ ] Any blacklist pattern present → reject
 - [ ] Any `shadow-*`, or any non-zero border radius → reject
-- [ ] Monospace type anywhere → reject (Archivo only)
+- [ ] Monospace outside `.screen-frame` / a tool-authentic canvas → reject
 - [ ] A second Signal Blue primary action in the same viewport → reject
 - [ ] Green used for success, or red used for anything but negative/overdue/failure → reject
 - [ ] A card containing no interaction → convert to a row or an `.ink-grid` cell

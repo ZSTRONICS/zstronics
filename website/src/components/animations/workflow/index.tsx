@@ -216,7 +216,7 @@ export default function WorkflowAnimation({
   const trigNode = data.nodes[0];
   const pillData = data.edges.find((e) => e.pill)?.pill;
   const st = data.sticky;
-  const mono = "var(--font-sans)";
+  const mono = "var(--font-tool-mono)";
   const haloProps = {
     stroke: "var(--color-ground-alt)",
     strokeWidth: 4,

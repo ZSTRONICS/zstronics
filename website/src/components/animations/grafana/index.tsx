@@ -368,7 +368,7 @@ export default function GrafanaMonitor({
         <svg
           viewBox={`0 0 ${L.vbW} ${L.vbH}`}
           className="block h-auto w-full"
-          style={{ fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums" }}
+          style={{ fontFamily: "var(--font-tool-mono)", fontVariantNumeric: "tabular-nums" }}
         >
           <defs>
             <clipPath id={clipId}>

@@ -30,8 +30,19 @@
   /* the only red on the site: negative, overdue, failure. Nothing else. */
   --color-alert: #ec3013;
 
-  /* type — Archivo only, no second family, no monospace */
+  /* type — Archivo is the brand family for ALL chrome and content */
   --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  /**
+   * Tool-authentic monospace. Permitted ONLY inside `.screen-frame` and the
+   * demo canvases that imitate real tools — a terminal, a code block, and an
+   * n8n canvas are monospace in life, and rendering them in Archivo is the
+   * same category of lie as rendering a Grafana board on white. This is the
+   * narrow twin of the dark-surface exception, not a second brand face.
+   * System stack deliberately: zero network cost against the LCP budget.
+   */
+  --font-tool-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
 
   --text-display: 3.75rem; /* 60 / 800 / -0.035em */
   --text-display--line-height: 0.98;
@@ -185,6 +196,13 @@ body {
   background: var(--color-ink);
   border: var(--rule) solid var(--color-ink);
   color: var(--color-ground);
+}
+
+/* code and terminal output inside a screen render in the tool's own face */
+.screen-frame pre,
+.screen-frame code,
+.tool-mono {
+  font-family: var(--font-tool-mono);
 }
 
 /* below-fold rendering hint */

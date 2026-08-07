@@ -226,7 +226,7 @@ export default function Terminal({
   const bodyPad = compact ? "1.5rem" : "2rem";
   const bodyCls = `${
     compact ? "px-3 py-3 text-xs" : "px-4 py-4 text-[13px]"
-  } font-sans leading-[1.7] whitespace-pre-wrap text-ink-soft`;
+  } tool-mono leading-[1.7] whitespace-pre-wrap text-ink-soft`;
 
   const cur = script[snap.line];
   const label = `Terminal session showing automation commands executing: ${script
