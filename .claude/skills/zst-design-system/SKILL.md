@@ -70,7 +70,7 @@ Photography is **black and white only** (`.bw-photo` / pre-processed). No tintin
 
 ## The blacklist (any TWO together = build-stopping defect; each alone = fix before merge)
 
-Any `shadow-*` or `drop-shadow` · any border radius · gradients · glassmorphism · glow · a second accent colour · green as "success" · red used decoratively · purple/indigo/cyan · emoji as icons · centered layouts or centered hero + 3 uniform cards · `divide-x`/`divide-y` for card grids · monospace type · `transition: all` · transforms on hover · scroll-triggered fade-ins · spinners · colour photography · stock photos / 3D robots / glowing brains · "AI-Powered" ✨ badge pills · fake logo walls.
+Any `shadow-*` or `drop-shadow` · any border radius · gradients · glassmorphism · glow · a second accent colour · green as "success" · red used decoratively · purple/indigo/cyan · emoji as icons · centered layouts or centered hero + 3 uniform cards · `divide-x`/`divide-y` for card grids · monospace outside `.screen-frame` or a tool-authentic canvas (see the typography exception) · `transition: all` · transforms on hover · scroll-triggered fade-ins · spinners · colour photography · stock photos / 3D robots / glowing brains · "AI-Powered" ✨ badge pills · fake logo walls.
 
 Cards ONLY when they contain a user interaction. If removing the frame would not hurt an interaction, it is a row — use `.spec-row` or an `.ink-grid` cell.
 

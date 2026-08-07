@@ -133,7 +133,7 @@ const NAMES = ["INBOX", "CLASSIFY", "DRAFT", "SENT"] as const;
 const TIMESTAMPS = ["t+0s", "t+4s", "t+9s", "t+30s"] as const;
 const CHIPS = ["quote request", "support", "invoice"] as const;
 
-const MONO = "var(--font-sans)";
+const LABEL_FONT = "var(--font-sans)"; /* diagram chrome, not tool output */
 
 /* ─── glyphs (invented, stroke 1.5, no real product icons) ───────────────── */
 
@@ -475,7 +475,7 @@ export default function EmailPipeline({
                 x={L.namePos[i].x}
                 y={L.namePos[i].y}
                 textAnchor={L.labelAnchor}
-                fontFamily={MONO}
+                fontFamily={LABEL_FONT}
                 fontSize={10}
                 letterSpacing="0.08em"
                 fill="var(--color-ink-soft)"
@@ -486,7 +486,7 @@ export default function EmailPipeline({
                 x={L.tsPos[i].x}
                 y={L.tsPos[i].y}
                 textAnchor={L.labelAnchor}
-                fontFamily={MONO}
+                fontFamily={LABEL_FONT}
                 fontSize={10}
                 fill="var(--color-muted)"
               >
@@ -498,7 +498,7 @@ export default function EmailPipeline({
                   x={L.tsPos[3].x}
                   y={L.tsPos[3].y}
                   textAnchor={L.labelAnchor}
-                  fontFamily={MONO}
+                  fontFamily={LABEL_FONT}
                   fontSize={10}
                   fill="var(--color-brand)"
                 >
@@ -550,7 +550,7 @@ export default function EmailPipeline({
                 x={L.chip.textX}
                 y={L.chip.ys[i] + L.chip.h / 2 + 3}
                 textAnchor="middle"
-                fontFamily={MONO}
+                fontFamily={LABEL_FONT}
                 fontSize={L.chip.fs}
                 fill={i === 0 ? "var(--color-ink)" : "var(--color-ink-soft)"}
               >

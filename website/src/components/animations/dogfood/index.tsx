@@ -402,7 +402,7 @@ export default function DogfoodPipeline({
               x={L.fallback.lx}
               y={L.fallback.ly}
               textAnchor="middle"
-              fontFamily="var(--font-sans)"
+              fontFamily="var(--font-tool-mono)"
               fontSize={L.fontSmall}
               fill="var(--color-muted)"
             >
@@ -424,7 +424,7 @@ export default function DogfoodPipeline({
               x={L.form.x}
               y={labelY(L.form)}
               textAnchor="middle"
-              fontFamily="var(--font-sans)"
+              fontFamily="var(--font-tool-mono)"
               fontSize={L.fontLabel}
               fill="var(--color-ink-soft)"
             >
@@ -450,7 +450,7 @@ export default function DogfoodPipeline({
               x={L.hook.x}
               y={labelY(L.hook)}
               textAnchor="middle"
-              fontFamily="var(--font-sans)"
+              fontFamily="var(--font-tool-mono)"
               fontSize={L.fontLabel}
               fill="var(--color-ink-soft)"
             >
@@ -471,7 +471,7 @@ export default function DogfoodPipeline({
               y={badgeY + L.badge.h / 2}
               textAnchor="middle"
               dominantBaseline="central"
-              fontFamily="var(--font-sans)"
+              fontFamily="var(--font-tool-mono)"
               fontSize={L.badge.font}
               letterSpacing="0.05em"
               fill="var(--color-ink-soft)"
@@ -503,7 +503,7 @@ export default function DogfoodPipeline({
                     x={d.pos.x}
                     y={labelY(d.pos)}
                     textAnchor="middle"
-                    fontFamily="var(--font-sans)"
+                    fontFamily="var(--font-tool-mono)"
                     fontSize={L.fontLabel}
                     fill="var(--color-ink-soft)"
                   >
@@ -562,7 +562,7 @@ export default function DogfoodPipeline({
         <div className="hairline-t flex items-center gap-2 px-4 py-2">
           <span className="size-1.5 rounded-full bg-brand" aria-hidden />
           <span className="label text-muted">median delivery</span>
-          <span className="tnum font-sans text-xs text-ink-soft">1.9s</span>
+          <span className="tnum font-tool-mono text-xs text-ink-soft">1.9s</span>
         </div>
       </div>
     </AnimFrame>

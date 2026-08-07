@@ -570,7 +570,7 @@ export default function DevopsPipeline({
             <span className="size-2 rounded-full bg-brand opacity-70" />
             <span className="label ml-2 text-muted">deploy.log</span>
           </div>
-          <div className="tnum min-h-36 px-4 py-3 font-sans text-xs leading-5">
+          <div className="tnum min-h-36 px-4 py-3 font-tool-mono text-xs leading-5">
             <div className="log-line">
               <span className="text-brand">$ </span>
               <span className="text-ink">git push origin main</span>

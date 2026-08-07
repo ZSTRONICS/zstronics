@@ -198,10 +198,16 @@ body {
   color: var(--color-ground);
 }
 
-/* code and terminal output inside a screen render in the tool's own face */
+/**
+ * Bare <pre>/<code> inside a screen render in the tool's own face. Tailwind
+ * Preflight sets these elements to monospace directly, which an inherited
+ * body font can never override — so this rule states the intent explicitly
+ * rather than leaving it to a default. Everywhere else, apply the
+ * `font-tool-mono` utility that `--font-tool-mono` generates; do not add a
+ * second hand-written class for the same job.
+ */
 .screen-frame pre,
-.screen-frame code,
-.tool-mono {
+.screen-frame code {
   font-family: var(--font-tool-mono);
 }
 
