@@ -21,12 +21,18 @@ export default function MobileContactPage() {
       />
       <section className="mt-5">
         <AbstractScene variant="services" compact />
+        <p className="fig-label mt-2">
+          FIG. <b>01</b> — services · service topology
+        </p>
       </section>
       <div className="mt-5 border border-ink bg-ground-alt p-4">
         <ContactForm />
       </div>
       <div className="mt-5">
         <ServiceAnimation animation="dogfood" variant="compact" className="w-full" />
+        <p className="fig-label mt-2">
+          FIG. <b>02</b> — pipeline · lead capture fail-safe
+        </p>
       </div>
     </div>
   );

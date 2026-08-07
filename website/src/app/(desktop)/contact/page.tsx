@@ -25,6 +25,9 @@ export default function ContactPage() {
 
       <section className="mt-8">
         <AbstractScene variant="services" />
+        <p className="fig-label mt-2.5">
+          FIG. <b>01</b> — services · service topology
+        </p>
       </section>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
@@ -32,15 +35,22 @@ export default function ContactPage() {
           <ContactForm />
         </div>
 
-        <aside className="space-y-4">
-          <div className="border border-line bg-ground p-4">
+        <aside className="space-y-6">
+          <div>
             <p className="label text-muted">Pipeline proof</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              This form submits through the same dogfooded n8n flow we sell: capture,
-              notify, and fail-safe fallback so no lead gets dropped.
+            <div className="margin-note mt-2">
+              <p className="text-sm leading-relaxed text-ink-soft">
+                This form submits through the same dogfooded n8n flow we sell: capture,
+                notify, and fail-safe fallback so no lead gets dropped.
+              </p>
+            </div>
+          </div>
+          <div>
+            <ServiceAnimation animation="dogfood" className="w-full" />
+            <p className="fig-label mt-2.5">
+              FIG. <b>02</b> — pipeline · lead capture fail-safe
             </p>
           </div>
-          <ServiceAnimation animation="dogfood" className="w-full" />
           <p className="text-xs leading-relaxed text-muted">
             Prefer email? <a className="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>
           </p>

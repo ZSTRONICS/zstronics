@@ -61,15 +61,16 @@ export default function ServicesPage() {
         />
       </section>
 
-      <section className="rule-t  mt-10 p-6">
+      <section className="rule-t mt-10 p-6">
         <SectionHeading
           eyebrow="How builds are wired"
           title="Core runtime + common execution patterns"
           lede="This is the reusable backbone behind most projects."
         />
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+
+        <div className="ink-grid mt-6 md:grid-cols-2">
           {aiToolchain.slice(0, 4).map((item) => (
-            <article key={item.title} className="border border-line bg-ground p-4">
+            <article key={item.title} className="p-4">
               <p className="label inline-flex items-center gap-1.5 text-brand">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
@@ -80,9 +81,9 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="ink-grid mt-6 md:grid-cols-3">
           {agenticPatterns.slice(0, 3).map((item) => (
-            <article key={item.title} className="border border-line bg-ground p-4">
+            <article key={item.title} className="p-4">
               <p className="label inline-flex items-center gap-1.5 text-brand">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
@@ -94,17 +95,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="mt-12 grid gap-x-10 gap-y-12 lg:grid-cols-2">
         {serviceClusters.map((cluster, idx) => {
           const items = servicesByCluster(cluster.id);
           const meta = clusterMeta[cluster.id];
 
           return (
-            <section
-              key={cluster.id}
-              className={`border border-ink bg-ground p-5 ${idx % 2 === 1 ? "lg:translate-y-4" : ""}`}
-            >
-              <div className="grid gap-4 lg:grid-cols-[1fr_180px] lg:items-start">
+            <section key={cluster.id} className="rule-t pt-6">
+              <div className="grid gap-4 lg:grid-cols-[1fr_150px] lg:items-start">
                 <div>
                   <p className="label inline-flex items-center gap-1.5 text-brand">
                     <Glyph name={meta.glyph} className="size-4" />
@@ -113,24 +111,23 @@ export default function ServicesPage() {
                   <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">{cluster.label}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{meta.purpose}</p>
                 </div>
-                <ClusterAbstract cluster={cluster.id} className="hidden lg:block" />
+                <div className="hidden lg:block">
+                  <ClusterAbstract cluster={cluster.id} />
+                  <p className="fig-label mt-2.5">
+                    FIG. <b>{String(idx + 1).padStart(2, "0")}</b> — {cluster.label} · capability map
+                  </p>
+                </div>
               </div>
 
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 border-t border-line">
                 {items.map((service) => (
-                  <li key={service.slug}>
+                  <li key={service.slug} className="spec-row">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="group block border border-line px-3 py-2 transition-colors hover:border-ink"
+                      className="flex items-center gap-2.5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-[var(--ease-brand)] hover:text-brand active:text-brand-deep"
                     >
-                      <div className="flex items-start gap-2">
-                        <span className="mt-0.5 inline-flex border border-line bg-ground-alt p-1.5 text-brand">
-                          <Glyph name={meta.glyph} className="size-3.5" />
-                        </span>
-                        <div>
-                          <p className="text-sm font-medium text-ink group-hover:text-brand">{service.name}</p>
-                        </div>
-                      </div>
+                      <Glyph name={meta.glyph} className="size-3.5 shrink-0 text-brand" />
+                      {service.name}
                     </Link>
                   </li>
                 ))}

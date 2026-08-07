@@ -22,6 +22,9 @@ export default function AuditPage() {
       />
       <section className="mt-8">
         <AbstractScene variant="services" compact />
+        <p className="fig-label mt-2.5">
+          FIG. <b>01</b> — services · service topology
+        </p>
       </section>
       <div className="mt-8 border border-ink bg-ground-alt p-5 sm:p-6">
         <AuditForm source="audit" />
