@@ -1,29 +1,21 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-start justify-center px-6 mx-auto max-w-[1320px] w-full">
+    <div className="mx-auto flex min-h-[70vh] w-full max-w-[1320px] flex-col items-start justify-center px-6 py-16">
       <p className="label text-alert">ERR 404 · ROUTE NOT FOUND</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-[-0.02em]">
+      <h1 className="mt-5 max-w-2xl text-h1 font-extrabold tracking-h1 text-ink">
         This page doesn’t exist — your busywork still does.
       </h1>
-      <p className="mt-4 max-w-xl text-ink-soft">
+      <p className="mt-5 max-w-xl leading-relaxed text-ink-soft">
         The link is broken or the page moved. Either way, the fastest route back to
         useful: see what we automate, or get your free automation audit.
       </p>
-      <div className="mt-8 flex gap-3">
-        <Link
-          href="/audit"
-          className="inline-flex items-center bg-brand px-5 py-2.5 font-medium text-[#0B0C0E] transition-colors duration-200 hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
-        >
-          Free automation audit
-        </Link>
-        <Link
-          href="/"
-          className="inline-flex items-center border border-ink px-5 py-2.5 text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
-        >
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Button href="/audit">Free automation audit</Button>
+        <Button href="/" variant="ghost">
           Home
-        </Link>
+        </Button>
       </div>
     </div>
   );

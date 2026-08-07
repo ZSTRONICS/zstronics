@@ -26,7 +26,7 @@ export default function MobileContactPage() {
         </p>
       </section>
       <div className="mt-5 border-t border-line">
-        <div className="border border-ink bg-ground-alt p-4">
+        <div className="rule-frame bg-ground p-6">
           <ContactForm />
         </div>
       </div>

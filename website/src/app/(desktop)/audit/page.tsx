@@ -27,7 +27,7 @@ export default function AuditPage() {
         </p>
       </section>
       <div className="mt-8 border-t border-line">
-        <div className="border border-ink bg-ground-alt p-5 sm:p-6">
+        <div className="rule-frame bg-ground p-6 sm:p-10">
           <AuditForm source="audit" />
         </div>
       </div>

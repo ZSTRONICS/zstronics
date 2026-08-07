@@ -10,6 +10,7 @@ import {
   type ChatState,
 } from "./engine";
 import { pageAwareGreeting, type FlowAction } from "./flow";
+import { Button } from "@/components/ui/Button";
 import { waLink, defaultWaPrefill } from "@/config/site";
 import { trackEvent } from "@/components/consent/analytics";
 import { DUR, EASE } from "@/components/motion/tokens";
@@ -110,13 +111,9 @@ function InlineLeadForm({ onDone }: { onDone: (ok: boolean) => void }) {
           {err}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={busy}
-        className="w-full cursor-pointer bg-brand px-4 py-2 text-sm font-medium text-[#0B0C0E] transition-colors duration-150 hover:bg-brand-deep disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
-      >
+      <Button type="submit" loading={busy} className="w-full">
         {busy ? "Sending…" : "Get my automation plan"}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -389,13 +386,9 @@ export default function ChatWidget() {
                 autoComplete="off"
                 className="min-w-0 flex-1 border border-ink bg-ground px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
               />
-              <button
-                type="submit"
-                aria-label="Send"
-                className="cursor-pointer bg-brand px-4 py-2.5 text-sm font-medium text-[#0B0C0E] transition-colors duration-150 hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
-              >
+              <Button type="submit" aria-label="Send" className="shrink-0 px-4 py-2.5">
                 →
-              </button>
+              </Button>
             </form>
           </m.div>
         )}

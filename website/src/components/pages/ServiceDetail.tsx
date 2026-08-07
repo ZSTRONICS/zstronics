@@ -157,7 +157,7 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="mt-12 border border-ink bg-ground-alt p-5">
+      <section className="rule-frame mt-12 bg-ground p-6 sm:p-10">
         <h2 className="text-xl font-semibold text-ink">{service.cta.primary}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           Fill this quick form and we’ll send a fixed written quote for this exact build.

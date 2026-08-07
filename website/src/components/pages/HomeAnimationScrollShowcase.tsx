@@ -28,6 +28,16 @@ const SHOWCASE: ShowcaseItem[] = [
 const SWIPE_THRESHOLD_PX = 42;
 const SWITCH_COOLDOWN_MS = 420;
 
+/**
+ * How long the "Use case" panel stays over the canvas after a switch. This
+ * used to be a CSS `animation` naming `showcasePurposePop`, a keyframe that
+ * was deleted in the brand rebaseline — with no keyframe the animation was a
+ * no-op and the panel never reached opacity 0, so it sat permanently over the
+ * demo. It is a timer now, not a keyframe: the old one animated `scale()`,
+ * which the design law bans.
+ */
+const PURPOSE_HOLD_MS = { compact: 1600, full: 2000 } as const;
+
 function wrapIndex(next: number, len: number): number {
   return ((next % len) + len) % len;
 }
@@ -39,12 +49,15 @@ export function HomeAnimationScrollShowcase({
 }) {
   const [index, setIndex] = useState(0);
   const [isSwitching, setIsSwitching] = useState(false);
+  /** the index whose "Use case" panel has already had its turn — see below */
+  const [purposeRetiredFor, setPurposeRetiredFor] = useState<number | null>(null);
   const regionRef = useRef<HTMLDivElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const cooldownRef = useRef<number | null>(null);
 
   const active = SHOWCASE[index];
   const compact = variant === "compact";
+  const purposeVisible = purposeRetiredFor !== index;
 
   const startCooldown = useCallback(() => {
     setIsSwitching(true);
@@ -85,6 +98,17 @@ export function HomeAnimationScrollShowcase({
     },
     [],
   );
+
+  /* The "Use case" panel shows on mount and on every switch, then retires on a
+     timer. Visibility is derived from "which index has already been retired"
+     rather than reset with a setState in the effect body — a fresh index is
+     visible by definition, so nothing has to be flipped back on. Unmounted
+     rather than faded: nothing on this site fades. */
+  useEffect(() => {
+    const hold = compact ? PURPOSE_HOLD_MS.compact : PURPOSE_HOLD_MS.full;
+    const timer = window.setTimeout(() => setPurposeRetiredFor(index), hold);
+    return () => window.clearTimeout(timer);
+  }, [index, compact]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -136,15 +160,22 @@ export function HomeAnimationScrollShowcase({
     if (dx > 0) step(-1);
   };
 
+  const stepButton =
+    "min-h-9 cursor-pointer border border-line px-2.5 py-1 text-xs text-ink-soft " +
+    "transition-colors duration-150 hover:border-ink hover:text-ink active:bg-ground-alt " +
+    "disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line";
+
+  /* No frame here on purpose: every ServiceAnimation renders its own bordered
+     AnimFrame, so a wrapper border would be a frame inside a frame. Rules and
+     whitespace do the dividing instead. */
   return (
-    <section
-      className="border border-ink bg-ground-alt"
-      aria-label="Interactive animation showcase"
-    >
-      <div className={`hairline-b flex items-center justify-between gap-3 ${compact ? "px-3 py-2.5" : "px-4 py-3 sm:px-5"}`}>
+    <section aria-label="Interactive animation showcase">
+      <div className="hairline-b flex flex-wrap items-end justify-between gap-4 pb-4">
         <div>
           <p className="label text-muted">Demo Showcase</p>
-          <p className={`${compact ? "mt-0.5 text-xs" : "mt-1 text-sm"} text-ink-soft`}>{active.note}</p>
+          <p className={`${compact ? "mt-1 text-xs" : "mt-1.5 text-sm"} text-ink-soft`}>
+            {active.note}
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -152,11 +183,11 @@ export function HomeAnimationScrollShowcase({
             onClick={() => step(-1)}
             aria-label="Previous animation"
             disabled={isSwitching}
-            className="border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className={stepButton}
           >
             Prev
           </button>
-          <div className="tnum font-sans text-xs text-muted">
+          <div className="tnum text-xs text-muted">
             {String(index + 1).padStart(2, "0")} / {String(SHOWCASE.length).padStart(2, "0")}
           </div>
           <button
@@ -164,38 +195,15 @@ export function HomeAnimationScrollShowcase({
             onClick={() => step(1)}
             aria-label="Next animation"
             disabled={isSwitching}
-            className="border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className={stepButton}
           >
             Next
           </button>
         </div>
       </div>
 
-      <div
-        ref={regionRef}
-        role="region"
-        tabIndex={0}
-        aria-label="Animation showcase"
-        aria-busy={isSwitching}
-        onKeyDown={onKeyDown}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-        className={`relative overflow-hidden outline-none ${compact ? "min-h-[16.5rem]" : "min-h-[20rem] sm:min-h-[24rem]"}`}
-      >
-        <div
-          key={`purpose-${index}`}
-          className={`pointer-events-none absolute top-12 right-3 z-[120] w-auto max-w-[min(82%,26rem)] border border-brand bg-ground px-3 py-2 sm:top-3 sm:max-w-[min(86%,30rem)] ${compact ? "animate-[showcasePurposePop_1600ms_var(--ease-brand)_forwards]" : "animate-[showcasePurposePop_2000ms_var(--ease-brand)_forwards]"}`}
-          aria-live="polite"
-        >
-          <p className="label text-brand">Use case</p>
-          <p className="mt-0.5 text-xs sm:text-sm font-medium text-ink">{active.label}: {active.note}</p>
-        </div>
-        <div
-          className={`${compact ? "p-3" : "p-4 pt-14 sm:p-5 sm:pt-14"} transition-opacity duration-300 ease-[var(--ease-brand)] ${isSwitching ? "opacity-80" : "opacity-100"}`}
-        >
-          <ServiceAnimation key={active.key} animation={active.key} variant={compact ? "compact" : "full"} className="w-full" />
-        </div>
-        <div className={`absolute left-3 right-3 top-3 z-[110] hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap pr-28 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${compact ? "" : "sm:flex"}`}>
+      {!compact && (
+        <div className="hidden flex-wrap items-center gap-1.5 pt-4 sm:flex">
           {SHOWCASE.map((item, i) => (
             <button
               key={item.key}
@@ -206,18 +214,55 @@ export function HomeAnimationScrollShowcase({
               disabled={isSwitching}
               className={
                 i === index
-                  ? "label border border-brand bg-brand/15 px-2 py-1 text-brand disabled:opacity-55"
-                  : "label border border-line bg-ground/75 px-2 py-1 text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+                  ? "label cursor-pointer border border-brand bg-brand/10 px-2.5 py-1.5 text-brand disabled:opacity-55"
+                  : "label cursor-pointer border border-line px-2.5 py-1.5 text-ink-soft transition-colors duration-150 hover:border-ink hover:text-ink active:bg-ground-alt disabled:cursor-not-allowed disabled:opacity-45"
               }
             >
               {item.label}
             </button>
           ))}
         </div>
-        <div className={`pointer-events-none absolute ${compact ? "right-3 bottom-3 px-2 py-0.5" : "right-4 bottom-4 px-2.5 py-1"} border border-line bg-ground-alt`}>
-          <p className="label text-muted">Swipe left/right or use Prev/Next · {active.label}</p>
+      )}
+
+      <div
+        ref={regionRef}
+        role="region"
+        tabIndex={0}
+        aria-label="Animation showcase"
+        aria-busy={isSwitching}
+        onKeyDown={onKeyDown}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className={compact ? "pt-4" : "pt-5"}
+      >
+        <div
+          className={`relative transition-opacity duration-150 ease-[var(--ease-brand)] ${
+            isSwitching ? "opacity-80" : "opacity-100"
+          }`}
+        >
+          {purposeVisible && (
+            <div
+              className="pointer-events-none absolute right-0 top-0 z-20 max-w-[min(86%,30rem)] border border-brand bg-ground px-3 py-2"
+              aria-live="polite"
+            >
+              <p className="label text-brand">Use case</p>
+              <p className="mt-1 text-xs font-medium text-ink sm:text-sm">
+                {active.label}: {active.note}
+              </p>
+            </div>
+          )}
+          <ServiceAnimation
+            key={active.key}
+            animation={active.key}
+            variant={compact ? "compact" : "full"}
+            className="w-full"
+          />
         </div>
       </div>
+
+      <p className="label mt-3 text-muted">
+        Swipe left/right or use Prev/Next · {active.label}
+      </p>
     </section>
   );
 }

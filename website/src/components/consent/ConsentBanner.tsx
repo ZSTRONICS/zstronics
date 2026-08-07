@@ -54,7 +54,7 @@ j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNo
         <div
           role="region"
           aria-label="Cookie consent"
-          className="fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-xl border border-ink bg-ground-alt p-5 md:inset-x-auto md:right-6"
+          className="rule-frame fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-xl bg-ground p-6 md:inset-x-auto md:right-6"
         >
           <p className="text-sm leading-relaxed text-ink-soft">
             We use one analytics cookie set to measure what content helps — nothing is

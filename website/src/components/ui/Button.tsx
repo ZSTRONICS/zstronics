@@ -3,8 +3,12 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "ghost" | "mono";
 
+/* Labels are flush left, including inside a full-width button — the brand pack
+   states it explicitly ("Labels always flush left, 13–14px/600"). On an
+   auto-width button this is a no-op; on `w-full` it is the difference between
+   this system and a generic centred SaaS button. */
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium " +
+  "inline-flex items-center justify-start gap-2 text-left font-medium " +
   "border transition-[background-color,border-color,color] duration-200 ease-[var(--ease-brand)] " +
   "cursor-pointer select-none " +
   "focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 " +

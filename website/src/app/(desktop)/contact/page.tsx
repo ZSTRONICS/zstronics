@@ -31,7 +31,7 @@ export default function ContactPage() {
       </section>
 
       <div className="mt-10 border-t border-line grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-        <div className="border border-ink bg-ground-alt p-5 sm:p-6">
+        <div className="rule-frame bg-ground p-6 sm:p-10">
           <ContactForm />
         </div>
 

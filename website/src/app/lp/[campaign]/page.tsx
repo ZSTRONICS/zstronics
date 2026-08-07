@@ -26,7 +26,7 @@ export default function CampaignPage({ params }: { params: { campaign: string } 
       />
 
       <div className="mt-10 border-t border-line pt-8">
-        <div className="border border-ink bg-ground-alt p-5 sm:p-6">
+        <div className="rule-frame bg-ground p-6 sm:p-10">
           <AuditForm source="lp" />
         </div>
       </div>

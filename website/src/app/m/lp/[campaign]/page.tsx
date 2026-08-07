@@ -22,7 +22,7 @@ export default function MobileCampaignPage({ params }: { params: { campaign: str
         lede="Fastest route to a fixed-quote direction and build sequence."
       />
       <div className="mt-8 border-t border-line pt-6">
-        <div className="border border-ink bg-ground-alt p-4">
+        <div className="rule-frame bg-ground p-6">
           <AuditForm source="lp" />
         </div>
       </div>
