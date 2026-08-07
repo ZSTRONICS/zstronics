@@ -25,8 +25,10 @@ export default function MobileContactPage() {
           FIG. <b>01</b> — services · service topology
         </p>
       </section>
-      <div className="mt-5 border border-ink bg-ground-alt p-4">
-        <ContactForm />
+      <div className="mt-5 border-t border-line">
+        <div className="border border-ink bg-ground-alt p-4">
+          <ContactForm />
+        </div>
       </div>
       <div className="mt-5">
         <ServiceAnimation animation="dogfood" variant="compact" className="w-full" />

@@ -30,7 +30,7 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div className="mt-10 border-t border-line grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className="border border-ink bg-ground-alt p-5 sm:p-6">
           <ContactForm />
         </div>
