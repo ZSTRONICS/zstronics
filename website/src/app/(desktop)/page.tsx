@@ -52,28 +52,30 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              <article className="rounded-[var(--radius-panel)] border border-line-strong bg-surface px-4 py-3">
+            <div className="mt-7 grid divide-line border-y border-line-strong sm:grid-cols-3 sm:divide-x sm:divide-y-0 divide-y">
+              <div className="py-3 sm:pr-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="mono-label text-ink-subtle">Delivery model</p>
                   <Glyph name="shield" className="size-4 text-accent" />
                 </div>
                 <p className="mt-1 text-sm font-medium text-ink">Fixed quote before build</p>
-              </article>
-              <article className="rounded-[var(--radius-panel)] border border-line-strong bg-surface px-4 py-3">
+              </div>
+              <div className="py-3 sm:px-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="mono-label text-ink-subtle">Execution window</p>
                   <Glyph name="clock" className="size-4 text-accent" />
                 </div>
-                <p className="mt-1 text-sm font-medium text-ink">First production run in 30 days</p>
-              </article>
-              <article className="rounded-[var(--radius-panel)] border border-line-strong bg-surface px-4 py-3">
+                <p className="mt-1 text-sm font-medium text-ink">
+                  First production run in <span className="tnum">30</span> days
+                </p>
+              </div>
+              <div className="py-3 sm:pl-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="mono-label text-ink-subtle">Core stack</p>
                   <Glyph name="flow" className="size-4 text-accent" />
                 </div>
                 <p className="mt-1 text-sm font-medium text-ink">n8n + Claude + your systems</p>
-              </article>
+              </div>
             </div>
           </div>
 
@@ -85,14 +87,12 @@ export default function Home() {
                   Commercial clarity + execution visibility from day one.
                 </p>
               </div>
-              <div className="rounded-[var(--radius-sharp)] border border-line-strong bg-surface px-2.5 py-1">
-                <p className="mono-label text-ink-subtle">Live view</p>
-              </div>
+              <p className="mono-label shrink-0 text-ink-subtle">Live view</p>
             </div>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
+            <div className="mt-4 grid grid-cols-2 divide-x divide-y divide-line border-y border-line [&>*:nth-child(-n+2)]:border-t-0">
               {homeStats.map((stat, idx) => (
-                <div key={stat.label} className="rounded-[var(--radius-panel)] border border-line bg-surface/80 px-3 py-3">
+                <div key={stat.label} className="px-3 py-3">
                   <div className="flex items-center justify-between gap-2">
                     <p className="tnum text-xl font-semibold text-accent">{stat.value}</p>
                     <Glyph name={trustIcons[idx] ?? "check"} className="size-4 text-accent" />
@@ -102,27 +102,25 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="rule-strong mt-4" />
-
-            <div className="mt-4 rounded-[var(--radius-panel)] border border-line bg-surface/72 p-3.5">
+            <div className="mt-4">
               <div className="flex items-center justify-between gap-2">
                 <p className="mono-label text-ink-subtle">Execution signal</p>
                 <Glyph name="chart" className="size-4 text-accent" />
               </div>
-              <div className="mt-3 grid gap-2.5 lg:grid-cols-3">
+              <div className="mt-2 border-t border-line">
                 {executionSignals.map((item) => (
-                  <div key={item.step} className="rounded-[var(--radius-panel)] border border-line bg-surface p-2.5">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={[
-                          "block size-2 rounded-full",
-                          item.status === "ok" ? "bg-ok" : item.status === "live" ? "bg-accent" : "bg-ink-subtle",
-                        ].join(" ")}
-                        aria-hidden
-                      />
+                  <div key={item.step} className="spec-row flex items-start gap-1.5 py-2.5">
+                    <span
+                      className={[
+                        "mt-1.5 block size-2 shrink-0 rounded-full",
+                        item.status === "ok" ? "bg-ok" : item.status === "live" ? "bg-accent" : "bg-ink-subtle",
+                      ].join(" ")}
+                      aria-hidden
+                    />
+                    <div>
                       <p className="text-sm font-medium text-ink">{item.step}</p>
+                      <p className="mt-0.5 text-xs text-ink-muted">{item.detail}</p>
                     </div>
-                    <p className="mt-1 text-xs text-ink-muted">{item.detail}</p>
                   </div>
                 ))}
               </div>
@@ -131,22 +129,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-4 max-w-[1320px] px-6 3xl:max-w-[1500px]">
-        <div className="rounded-[var(--radius-panel)] border border-line bg-surface/75 p-4">
-          <p className="mono-label text-ink-subtle">What your team gets before build starts</p>
-          <div className="mt-3 grid gap-3 md:grid-cols-3">
-            <article className="rounded-[var(--radius-panel)] border border-line bg-raised p-3.5">
-              <p className="text-sm font-medium text-ink">Fixed quote + acceptance criteria</p>
-              <p className="mt-1 text-xs text-ink-muted">Scope, outputs, and success checks are written before build starts.</p>
-            </article>
-            <article className="rounded-[var(--radius-panel)] border border-line bg-raised p-3.5">
-              <p className="text-sm font-medium text-ink">Change control + approval gates</p>
-              <p className="mt-1 text-xs text-ink-muted">Refunds, deletes, and payouts require named approvers by design.</p>
-            </article>
-            <article className="rounded-[var(--radius-panel)] border border-line bg-raised p-3.5">
-              <p className="text-sm font-medium text-ink">Handover runbook</p>
-              <p className="mt-1 text-xs text-ink-muted">Your team gets docs, walkthrough, and account ownership at go-live.</p>
-            </article>
+      <section className="hairline-t mx-auto mt-8 max-w-[1320px] px-6 pt-6 3xl:max-w-[1500px]">
+        <p className="mono-label text-ink-subtle">What your team gets before build starts</p>
+        <div className="mt-3 grid divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0 divide-y">
+          <div className="py-3.5 md:pr-4">
+            <p className="text-sm font-medium text-ink">Fixed quote + acceptance criteria</p>
+            <p className="mt-1 text-xs text-ink-muted">Scope, outputs, and success checks are written before build starts.</p>
+          </div>
+          <div className="py-3.5 md:px-4">
+            <p className="text-sm font-medium text-ink">Change control + approval gates</p>
+            <p className="mt-1 text-xs text-ink-muted">Refunds, deletes, and payouts require named approvers by design.</p>
+          </div>
+          <div className="py-3.5 md:pl-4">
+            <p className="text-sm font-medium text-ink">Handover runbook</p>
+            <p className="mt-1 text-xs text-ink-muted">Your team gets docs, walkthrough, and account ownership at go-live.</p>
           </div>
         </div>
       </section>
@@ -186,9 +182,12 @@ export default function Home() {
           title="See the systems execute"
           lede="Swipe through live demos. No fake screenshots, no mock outcomes."
         />
-        <div className="mt-6">
+        <figure className="mt-6">
           <HomeAnimationScrollShowcase />
-        </div>
+          <figcaption className="fig-label mt-2.5">
+            FIG. <b>01</b> — live demo showcase · systems executing
+          </figcaption>
+        </figure>
       </section>
 
       <section className="section-band section-band--left mx-auto mt-8 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">

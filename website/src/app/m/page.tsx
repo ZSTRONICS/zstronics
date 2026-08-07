@@ -42,7 +42,7 @@ export default function MobileHome() {
             </p>
           ))}
         </div>
-        <div className="mt-4 rounded-[var(--radius-panel)] border border-line bg-surface p-3">
+        <div className="mt-4 border-t border-line pt-3">
           <p className="mono-label text-ink-subtle">Before build starts</p>
           <ul className="mt-2 space-y-1.5 text-sm text-ink-muted">
             <li>• fixed quote + acceptance checks</li>
@@ -96,9 +96,12 @@ export default function MobileHome() {
           title="See each build execute"
           lede="Swipe through live demos — no fake screenshots."
         />
-        <div className="mt-4">
+        <figure className="mt-4">
           <HomeAnimationScrollShowcase variant="compact" />
-        </div>
+          <figcaption className="fig-label mt-2.5">
+            FIG. <b>01</b> — live demo showcase · systems executing
+          </figcaption>
+        </figure>
       </section>
 
       <section className="section-band section-band--center mt-12 p-4">
