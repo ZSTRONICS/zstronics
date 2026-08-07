@@ -11,7 +11,14 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** Left-aligned document heading block (never centered — design law). */
+/**
+ * Left-aligned document heading block (never centered — design law).
+ *
+ * Sizes come off the brand type scale, not ad-hoc Tailwind steps: hero
+ * display 60/800 at −0.035em, heading 26/700 at −0.01em. The 34px mobile step
+ * is the handoff's own mobile hero size, so `/m` gets the specified figure
+ * rather than a shrunken desktop one.
+ */
 export function SectionHeading({
   eyebrow,
   title,
@@ -20,23 +27,23 @@ export function SectionHeading({
   as: Tag = "h2",
   id,
 }: SectionHeadingProps) {
-  const size =
-    Tag === "h1"
-      ? "text-4xl md:text-5xl 3xl:text-6xl"
-      : Tag === "h2"
-        ? "text-2xl md:text-3xl 3xl:text-4xl"
-        : "text-xl md:text-2xl";
+  const isHero = Tag === "h1";
+  const size = isHero
+    ? "text-[2.125rem] md:text-h1 lg:text-display font-extrabold tracking-display"
+    : "text-h2 font-bold tracking-h2";
+
   return (
-    <div className={`max-w-2xl ${className}`}>
-      {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
-      <Tag
-        id={id}
-        className={`${size} font-semibold tracking-display text-balance text-ink`}
-      >
+    <div className={`${isHero ? "max-w-3xl" : "max-w-2xl"} ${className}`}>
+      {eyebrow && <Eyebrow className={isHero ? "mb-5" : "mb-4"}>{eyebrow}</Eyebrow>}
+      <Tag id={id} className={`${size} text-balance text-ink`}>
         {title}
       </Tag>
       {lede && (
-        <p className="mt-3 text-sm md:text-base leading-relaxed text-ink-soft text-pretty">
+        <p
+          className={`${
+            isHero ? "mt-6 max-w-[46ch] text-[1.0625rem]" : "mt-4 text-base"
+          } leading-relaxed text-ink-soft text-pretty`}
+        >
           {lede}
         </p>
       )}

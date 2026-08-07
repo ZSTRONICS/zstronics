@@ -115,7 +115,7 @@ export function Header() {
                   onMouseLeave={scheduleCloseMega}
                   onClick={() => setMegaOpen(false)}
                 >
-                  <div className="border border-ink bg-ground p-6">
+                  <div className="rule-frame bg-ground p-6">
                     <div className="max-h-[min(70vh,34rem)] overflow-auto pr-1">
                       <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                         {serviceClusters.map((cluster) => (

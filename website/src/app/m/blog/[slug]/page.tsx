@@ -62,7 +62,7 @@ export default async function MobileBlogPostPage({
         title={post.title}
         lede={post.description}
       />
-      <div className="mt-8">
+      <div className="mt-10">
         <BlogBlocks blocks={post.body} />
       </div>
     </article>

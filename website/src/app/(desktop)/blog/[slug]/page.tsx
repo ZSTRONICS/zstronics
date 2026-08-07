@@ -43,7 +43,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-16">
+    <article className="mx-auto max-w-3xl px-6 py-16 lg:px-10 lg:py-20">
       <JsonLd
         data={blogPostingGraph({
           slug: post.slug,
@@ -62,7 +62,7 @@ export default async function BlogPostPage({
         title={post.title}
         lede={post.description}
       />
-      <div className="mt-10">
+      <div className="mt-14">
         <BlogBlocks blocks={post.body} />
       </div>
     </article>

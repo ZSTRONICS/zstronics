@@ -17,10 +17,18 @@ export function ContactForm({ className = "" }: { className?: string }) {
   const [formError, setFormError] = useState<string | null>(null);
   const startedAt = useRef<number | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+
+  /* same defect as AuditForm: focus stayed on the submit button after a
+     failed validation. Send it to the first control marked invalid. */
+  useEffect(() => {
+    if (Object.keys(errors).length === 0) return;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,7 +61,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className={`space-y-6 ${className}`}>
+    <form ref={formRef} onSubmit={onSubmit} noValidate className={`space-y-6 ${className}`}>
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="hp-contact">Website</label>
         <input

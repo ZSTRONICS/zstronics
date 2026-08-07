@@ -14,17 +14,17 @@ export default function MobileBlogPage() {
   return (
     <div className="px-4 py-10">
       <SectionHeading as="h1" eyebrow="Blog" title="Teardowns with real numbers" />
-      <ul className="mt-6 border-t border-ink">
+      <ul className="mt-10 border-t border-ink">
         {posts.map((post) => (
           <li key={post.slug} className="spec-row">
             <Link
               href={`/blog/${post.slug}`}
-              className="group flex min-h-11 flex-col gap-1.5 py-5"
+              className="group flex min-h-11 flex-col gap-2.5 py-7"
             >
               <p className="label tnum text-muted">
                 {post.date} · {post.readMinutes} min
               </p>
-              <h2 className="text-base font-semibold text-ink transition-colors duration-150 ease-[var(--ease-brand)] group-active:text-brand-deep">
+              <h2 className="text-h2 font-bold tracking-h2 text-ink transition-colors duration-150 ease-[var(--ease-brand)] group-active:text-brand-deep">
                 {post.title}
               </h2>
               <p className="text-sm leading-relaxed text-ink-soft">{post.description}</p>

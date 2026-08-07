@@ -16,7 +16,7 @@ export function ServiceDetail({
   service: ServiceContent;
   compact?: boolean;
 }) {
-  const wrap = compact ? "px-4 py-12" : "px-6 py-16";
+  const wrap = compact ? "px-4 py-10" : "px-6 py-16 lg:px-10 lg:py-20";
   const max = compact ? "max-w-5xl" : "max-w-[1320px] 3xl:max-w-[1500px]";
 
   return (
@@ -28,18 +28,18 @@ export function ServiceDetail({
         lede={service.heroSub}
       />
 
-      <figure className="mt-8">
+      <figure className="mt-12">
         <ServiceAnimation
           animation={service.animation}
           variant={compact ? "compact" : "full"}
           className="w-full"
         />
-        <figcaption className="fig-label mt-2.5">
+        <figcaption className="fig-label mt-4">
           FIG. <b>01</b> — {service.name} · live demo
         </figcaption>
       </figure>
 
-      <section className="mt-8">
+      <section className="mt-12">
         <InfographicRail
           compact={compact}
           items={[
@@ -51,15 +51,15 @@ export function ServiceDetail({
         />
       </section>
 
-      <section className="mt-8">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-          <Glyph name="spark" className="size-5 text-brand" />
+      <section className="mt-12">
+        <h2 className="flex items-center gap-2.5 text-h2 font-bold tracking-h2 text-ink">
+          <Glyph name="spark" className="size-5 text-muted" />
           Delivery blueprint
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft">
           Visual summary of what this build includes from quote to handover.
         </p>
-        <div className="mt-4">
+        <div className="mt-6">
           <InfographicRail
             compact={compact}
             emphasis="feature"
@@ -93,9 +93,9 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-          <Glyph name="chart" className="size-5 text-brand" />
+      <section className="rule-t mt-16 pt-10">
+        <h2 className="flex items-center gap-2.5 text-h2 font-bold tracking-h2 text-ink">
+          <Glyph name="chart" className="size-5 text-muted" />
           {service.problem.heading}
         </h2>
         <div className="mt-4 space-y-4">
@@ -107,9 +107,9 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-          <Glyph name="flow" className="size-5 text-brand" />
+      <section className="rule-t mt-16 pt-10">
+        <h2 className="flex items-center gap-2.5 text-h2 font-bold tracking-h2 text-ink">
+          <Glyph name="flow" className="size-5 text-muted" />
           {service.build.heading}
         </h2>
         <div className="mt-6 border-t border-line">
@@ -125,16 +125,16 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <p className="label inline-flex items-center gap-1.5 text-brand"><Glyph name="chart" className="size-4" /> ROI math</p>
+      <section className="rule-t mt-16 pt-10">
+        <p className="label inline-flex items-center gap-2 text-muted"><Glyph name="chart" className="size-4" /> ROI math</p>
         <div className="margin-note mt-3">
           <p className="font-medium tnum text-ink">{service.roiMath.line}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{service.roiMath.note}</p>
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="spark" className="size-5 text-brand" /> How this ships</h2>
+      <section className="rule-t mt-16 pt-10">
+        <h2 className="flex items-center gap-2.5 text-h2 font-bold tracking-h2 text-ink"><Glyph name="spark" className="size-5 text-muted" /> How this ships</h2>
         <div className="mt-6 border-t border-line">
           {service.process.slice(0, 3).map((step) => (
             <article key={step.step} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
@@ -148,8 +148,8 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="check" className="size-5 text-brand" /> FAQ</h2>
+      <section className="rule-t mt-16 pt-10">
+        <h2 className="flex items-center gap-2.5 text-h2 font-bold tracking-h2 text-ink"><Glyph name="check" className="size-5 text-muted" /> FAQ</h2>
         <div className="mt-3 border-t border-line">
           {service.faq.slice(0, 4).map((item) => (
             <FaqItem key={item.q} q={item.q} a={item.a} />
@@ -157,8 +157,8 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="rule-frame mt-12 bg-ground p-6 sm:p-10">
-        <h2 className="text-xl font-semibold text-ink">{service.cta.primary}</h2>
+      <section className="rule-frame mt-16 bg-ground p-6 sm:p-10">
+        <h2 className="text-h2 font-bold tracking-h2 text-ink">{service.cta.primary}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           Fill this quick form and we’ll send a fixed written quote for this exact build.
         </p>

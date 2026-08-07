@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-[1320px] px-6 py-16 3xl:max-w-[1500px]">
+    <div className="mx-auto max-w-[1320px] px-6 py-16 lg:px-10 lg:py-20 3xl:max-w-[1500px]">
       <SectionHeading
         as="h1"
         eyebrow="Contact"
@@ -23,34 +23,35 @@ export default function ContactPage() {
         lede="Name the tools, name the pain, and we’ll tell you whether automation pays off in your case."
       />
 
-      <section className="mt-8">
-        <AbstractScene variant="services" />
-        <p className="fig-label mt-2.5">
-          FIG. <b>01</b> — services · service topology
-        </p>
+      <section className="mt-12">
+        <AbstractScene
+          variant="services"
+          figNumber="01"
+          figLabel="contact · the service map we route your message into"
+        />
       </section>
 
-      <div className="mt-10 border-t border-line grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div className="mt-12 grid gap-10 border-t border-line pt-10 lg:grid-cols-[1.2fr_1fr]">
         <div className="rule-frame bg-ground p-6 sm:p-10">
           <ContactForm />
         </div>
 
-        <aside className="space-y-6">
+        <aside className="space-y-10">
           <div>
             <p className="label text-muted">Pipeline proof</p>
-            <div className="margin-note mt-2">
+            <div className="margin-note mt-4">
               <p className="text-sm leading-relaxed text-ink-soft">
                 This form submits through the same dogfooded n8n flow we sell: capture,
                 notify, and fail-safe fallback so no lead gets dropped.
               </p>
             </div>
           </div>
-          <div>
+          <figure>
             <ServiceAnimation animation="dogfood" className="w-full" />
-            <p className="fig-label mt-2.5">
+            <figcaption className="fig-label mt-4">
               FIG. <b>02</b> — pipeline · lead capture fail-safe
-            </p>
-          </div>
+            </figcaption>
+          </figure>
           <p className="text-xs leading-relaxed text-muted">
             Prefer email? <a className="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>
           </p>

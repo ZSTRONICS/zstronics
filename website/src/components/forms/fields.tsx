@@ -132,20 +132,37 @@ export function SelectField({
   const fieldId = id ?? autoId;
   return (
     <FieldShell label={label} required={required} error={error} hint={hint} htmlFor={fieldId}>
-      <select
-        id={fieldId}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
-        className={`${inputBase} bg-ground text-ink appearance-none`}
-        {...rest}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      {/* `appearance-none` strips the platform chevron, so the control has to
+          draw its own — without one these read as text inputs and nobody
+          discovers they open. 2px stroke, square caps, per the icon rule. */}
+      <div className="relative">
+        <select
+          id={fieldId}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
+          className={`${inputBase} appearance-none bg-ground pr-10 text-ink`}
+          {...rest}
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          className="pointer-events-none absolute right-3.5 top-1/2 size-3.5 -translate-y-1/2 text-muted"
+        >
+          <path d="M3 6l5 5 5-5" />
+        </svg>
+      </div>
     </FieldShell>
   );
 }

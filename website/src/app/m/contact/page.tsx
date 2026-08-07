@@ -19,23 +19,25 @@ export default function MobileContactPage() {
         eyebrow="Contact"
         title="Send the problem. We’ll send the plan."
       />
-      <section className="mt-5">
-        <AbstractScene variant="services" compact />
-        <p className="fig-label mt-2">
-          FIG. <b>01</b> — services · service topology
-        </p>
+      <section className="mt-8">
+        <AbstractScene
+          variant="services"
+          compact
+          figNumber="01"
+          figLabel="contact · the service map we route your message into"
+        />
       </section>
-      <div className="mt-5 border-t border-line">
+      <div className="mt-8 border-t border-line pt-8">
         <div className="rule-frame bg-ground p-6">
           <ContactForm />
         </div>
       </div>
-      <div className="mt-5">
+      <figure className="mt-10">
         <ServiceAnimation animation="dogfood" variant="compact" className="w-full" />
-        <p className="fig-label mt-2">
+        <figcaption className="fig-label mt-4">
           FIG. <b>02</b> — pipeline · lead capture fail-safe
-        </p>
-      </div>
+        </figcaption>
+      </figure>
     </div>
   );
 }

@@ -26,21 +26,22 @@ export default function MobileBookPage() {
         <CalEmbed />
       </div>
 
-      <section className="mt-8 space-y-4">
-        <div className="rule-frame p-4">
+      {/* two routes, one enclosure: the ink grid's 2px gap is the divider */}
+      <section className="ink-grid mt-10">
+        <div className="p-6">
           <p className="label text-muted">Prefer async?</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
             The 3-step audit form takes about 60 seconds and gets you a written
             automation plan — no call required.
           </p>
-          <Button href="/audit" variant="ghost" className="mt-4 min-h-11 w-full">
+          <Button href="/audit" variant="ghost" className="mt-6 min-h-11 w-full">
             Start the free audit
           </Button>
         </div>
 
-        <div className="rule-frame p-4">
+        <div className="p-6">
           <p className="label text-muted">Fastest route</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
             WhatsApp usually gets a same-day reply from an engineer, not a scheduling
             assistant.
           </p>
@@ -49,14 +50,14 @@ export default function MobileBookPage() {
             variant="ghost"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 min-h-11 w-full"
+            className="mt-6 min-h-11 w-full"
           >
             Message on WhatsApp
           </Button>
         </div>
       </section>
 
-      <p className="mt-6 text-xs leading-relaxed text-muted">
+      <p className="mt-8 text-xs leading-relaxed text-muted">
         Email works too:{" "}
         <a className="underline underline-offset-2" href={`mailto:${site.email}`}>
           {site.email}

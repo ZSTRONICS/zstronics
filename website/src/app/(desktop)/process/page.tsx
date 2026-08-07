@@ -10,6 +10,7 @@ import {
   processCta,
 } from "@/content/process";
 import { AbstractScene } from "@/components/ui/AbstractScene";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { InfographicRail } from "@/components/ui/InfographicRail";
@@ -22,20 +23,15 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ProcessPage() {
   return (
-    <div className="mx-auto max-w-[1320px] px-6 py-16 3xl:max-w-[1500px]">
+    <div className="mx-auto max-w-[1320px] px-6 py-16 lg:px-10 lg:py-20 3xl:max-w-[1500px]">
       <SectionHeading as="h1" eyebrow={processHero.kicker} title={processHero.h1} lede={processHero.sub} />
 
-      <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <AbstractScene variant="process" figNumber="01" figLabel="process · execution lifecycle" />
         <div>
-          <AbstractScene variant="process" />
-          <p className="fig-label mt-2.5">
-            FIG. <b>01</b> — process · execution lifecycle
-          </p>
-        </div>
-        <div>
-          <p className="label text-brand">Process control map</p>
-          <h2 className="mt-2 text-lg font-semibold text-ink">Execution visibility by phase</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
+          <p className="label text-muted">Process control map</p>
+          <h2 className="mt-3 text-lg font-bold text-ink">Execution visibility by phase</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">
             <li>phase-by-phase deliverable checkpoints</li>
             <li>owner assignment and approval path clarity</li>
             <li>rollback and go-live criteria defined up front</li>
@@ -43,7 +39,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-12">
         <InfographicRail
           items={[
             { label: "Phase 1", value: "Audit", detail: "map and prioritize", icon: "chart" },
@@ -54,18 +50,18 @@ export default function ProcessPage() {
         />
       </section>
 
-      <div className="mt-10 border-t border-ink">
+      <div className="mt-14 border-t border-ink">
         {processSteps.map((step) => (
-          <article key={step.id} className="spec-row grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8">
+          <article key={step.id} className="spec-row grid gap-4 py-10 md:grid-cols-[16rem_1fr] md:gap-10">
             <div>
-              <p className="label tnum text-brand">{step.index}</p>
-              <p className="label tnum mt-1.5 text-muted">{step.week}</p>
+              <p className="label tnum text-ink">{step.index}</p>
+              <p className="label tnum mt-2 text-muted">{step.week}</p>
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-ink">{step.name}</h2>
-              <p className="mt-1 font-medium text-ink">{step.headline}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{step.description}</p>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
+              <h2 className="text-h2 font-bold tracking-h2 text-ink">{step.name}</h2>
+              <p className="mt-2 font-medium text-ink">{step.headline}</p>
+              <p className="mt-4 leading-relaxed text-ink-soft">{step.description}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">
                 {step.deliverables.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -76,11 +72,11 @@ export default function ProcessPage() {
         ))}
       </div>
 
-      <section className="rule-t  mt-12 pt-6">
-        <p className="label text-brand">{processGuarantee.kicker}</p>
-        <div className="margin-note mt-3">
-          <h2 className="text-xl font-semibold text-ink">{processGuarantee.heading}</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">
+      <section className="rule-t mt-16 pt-10">
+        <Eyebrow>{processGuarantee.kicker}</Eyebrow>
+        <div className="margin-note mt-5">
+          <h2 className="text-h2 font-bold tracking-h2 text-ink">{processGuarantee.heading}</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">
             {processGuarantee.terms.map((term) => (
               <li key={term}>{term}</li>
             ))}
@@ -88,9 +84,9 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
+      <section className="rule-t mt-16 pt-10">
         <SectionHeading eyebrow={processCannotFix.kicker} title={processCannotFix.heading} lede={processCannotFix.intro} />
-        <div className="margin-note mt-5 space-y-4">
+        <div className="margin-note mt-8 space-y-5">
           {processCannotFix.items.map((item) => (
             <div key={item.title}>
               <p className="font-medium text-ink">{item.title}</p>
@@ -100,11 +96,11 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <p className="label text-brand">{carePlan.kicker}</p>
-        <div className="margin-note mt-3">
-          <h2 className="text-xl font-semibold text-ink">{carePlan.heading}</h2>
-          <div className="mt-3 space-y-3">
+      <section className="rule-t mt-16 pt-10">
+        <Eyebrow>{carePlan.kicker}</Eyebrow>
+        <div className="margin-note mt-5">
+          <h2 className="text-h2 font-bold tracking-h2 text-ink">{carePlan.heading}</h2>
+          <div className="mt-4 space-y-3">
             {carePlan.body.map((line) => (
               <p key={line} className="text-sm leading-relaxed text-ink-soft">
                 {line}
@@ -115,11 +111,11 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="rule-t  mt-12 pt-6">
-        <div className="border border-ink bg-ground-alt p-5">
-          <h2 className="text-xl font-semibold text-ink">{processCta.heading}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{processCta.body}</p>
-          <div className="mt-4 flex flex-wrap gap-3">
+      <section className="rule-t mt-16 pt-10">
+        <div className="rule-frame bg-ground p-6 sm:p-10">
+          <h2 className="text-h2 font-bold tracking-h2 text-ink">{processCta.heading}</h2>
+          <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-soft">{processCta.body}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Button href={processCta.primaryCta.href}>{processCta.primaryCta.label}</Button>
             <Button href={processCta.secondaryCta.href} variant="ghost">
               {processCta.secondaryCta.label}

@@ -71,10 +71,22 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
   const startedAt = useRef<number | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const stepTopRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+
+  /**
+   * Failed validation used to leave focus on the submit button, so a keyboard
+   * or screen-reader user was told "there are errors" and then had to hunt
+   * for them. Move focus to the first control the DOM marks invalid — that
+   * covers both the client checks and the field errors the server returns.
+   */
+  useEffect(() => {
+    if (Object.keys(errors).length === 0) return;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   const toggle = (setter: React.Dispatch<React.SetStateAction<string[]>>) => (v: string) =>
     setter((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]));
@@ -132,7 +144,7 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
   const steps = ["The project", "The fit", "Where to send the plan"];
 
   return (
-    <form onSubmit={onSubmit} noValidate className={className}>
+    <form ref={formRef} onSubmit={onSubmit} noValidate className={className}>
       {/* progress — step indicator with back navigation */}
       <div className="mb-8 flex items-center gap-3" aria-label={`Step ${step + 1} of 3`}>
         {steps.map((label, i) => (

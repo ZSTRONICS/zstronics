@@ -10,7 +10,9 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={
-        compact ? "px-4 py-10" : "mx-auto max-w-[1320px] px-6 py-16 3xl:max-w-[1500px]"
+        compact
+          ? "px-4 py-10"
+          : "mx-auto max-w-[1320px] px-6 py-16 lg:px-10 lg:py-20 3xl:max-w-[1500px]"
       }
     >
       <SectionHeading
@@ -20,35 +22,31 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
         lede={industriesHero.sub}
       />
 
-      <div className={compact ? "mt-8 space-y-10" : "mt-12 space-y-16"}>
+      <div className={compact ? "mt-10 space-y-12" : "mt-16 space-y-20"}>
         {industries.map((industry, idx) => (
           <section
             key={industry.id}
             id={industry.id}
-            className="rule-t  scroll-mt-24 pt-6"
+            className="rule-t scroll-mt-28 pt-10"
           >
             <div
               className={
-                compact ? "" : "grid gap-8 lg:grid-cols-[22rem_1fr] lg:items-start"
+                compact ? "" : "grid gap-12 lg:grid-cols-[22rem_1fr] lg:items-start"
               }
             >
               <div>
                 <p className="label flex items-center gap-2 text-muted">
-                  <Glyph name={industry.icon} className="size-4 text-brand" />
+                  <Glyph name={industry.icon} className="size-4" />
                   Sector {String(idx + 1).padStart(2, "0")}
                 </p>
-                <h2
-                  className={`mt-2 font-semibold tracking-display text-ink ${
-                    compact ? "text-xl" : "text-2xl 3xl:text-3xl"
-                  }`}
-                >
+                <h2 className="mt-3 text-h2 font-bold tracking-h2 text-ink">
                   {industry.name}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                   {industry.who}
                 </p>
 
-                <div className="margin-note mt-5">
+                <div className="margin-note mt-8">
                   <p className="label text-muted">Reference figure</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
                     {industry.metric}
@@ -56,11 +54,11 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
                 </div>
               </div>
 
-              <div className={compact ? "mt-6" : ""}>
+              <div className={compact ? "mt-10" : ""}>
                 <p className="leading-relaxed text-ink-soft">{industry.pain}</p>
 
-                <p className="label mt-6 text-muted">What we ship first</p>
-                <div className="mt-3 border-t border-line">
+                <p className="label mt-8 text-muted">What we ship first</p>
+                <div className="mt-4 border-t border-line">
                   {industry.builds.map((build) => (
                     <article key={build.title} className="spec-row py-4">
                       <h3 className="text-base font-semibold text-ink">{build.title}</h3>
@@ -74,8 +72,8 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
                   ))}
                 </div>
 
-                <p className="label mt-6 text-muted">Services in play</p>
-                <ul className="mt-2.5 flex flex-wrap gap-2">
+                <p className="label mt-8 text-muted">Services in play</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {industry.services.map((slug) => {
                     const service = getService(slug);
                     if (!service) return null;
@@ -97,16 +95,12 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
         ))}
       </div>
 
-      <section className="rule-t  mt-14 pt-6">
-        <h2
-          className={`font-semibold tracking-display text-ink ${compact ? "text-xl" : "text-2xl"}`}
-        >
-          {industriesCta.heading}
-        </h2>
-        <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
+      <section className="rule-t mt-16 pt-10">
+        <h2 className="text-h2 font-bold tracking-h2 text-ink">{industriesCta.heading}</h2>
+        <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-soft">
           {industriesCta.body}
         </p>
-        <div className={`mt-6 flex gap-3 ${compact ? "flex-col" : "flex-wrap"}`}>
+        <div className={`mt-8 flex gap-3 ${compact ? "flex-col" : "flex-wrap"}`}>
           <Button
             href={industriesCta.primaryCta.href}
             className={compact ? "min-h-11 w-full" : ""}

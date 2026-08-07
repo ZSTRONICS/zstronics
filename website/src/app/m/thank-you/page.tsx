@@ -49,11 +49,11 @@ export default async function MobileThankYou({
         </div>
       )}
 
-      <div className="rule-frame mt-8 p-4">
+      <div className="margin-note mt-10">
         <p className="label text-muted">While you wait — one worth reading</p>
         <Link
           href="/blog/invoice-intake-teardown"
-          className="mt-3 block text-base font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+          className="mt-4 block min-h-11 text-base font-bold text-ink underline-offset-4 transition-colors duration-150 hover:text-brand hover:underline active:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
         >
           How we’d automate invoice intake for a 10-person contractor →
         </Link>

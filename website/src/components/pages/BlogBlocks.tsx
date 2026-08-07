@@ -41,7 +41,7 @@ export function BlogBlocks({ blocks }: { blocks: BlogBlock[] }) {
           return (
             <h2
               key={idx}
-              className={`${idx === 0 ? "" : "rule-t mt-12 pt-6"} text-2xl font-semibold tracking-[-0.02em] text-ink`}
+              className={`${idx === 0 ? "" : "rule-t mt-14 pt-8"} text-h2 font-bold tracking-h2 text-ink`}
             >
               {block.text}
             </h2>
@@ -52,7 +52,7 @@ export function BlogBlocks({ blocks }: { blocks: BlogBlock[] }) {
           return (
             <h3
               key={idx}
-              className={`${idx === 0 ? "" : "mt-8"} text-xl font-semibold tracking-[-0.01em] text-ink`}
+              className={`${idx === 0 ? "" : "mt-10"} text-lg font-bold text-ink`}
             >
               {block.text}
             </h3>

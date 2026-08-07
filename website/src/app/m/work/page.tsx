@@ -16,41 +16,44 @@ export default function MobileWorkPage() {
   return (
     <div className="px-4 py-10">
       <SectionHeading as="h1" eyebrow={workIntro.kicker} title={workIntro.h1} lede={workIntro.body} />
-      <section className="mt-5">
-        <AbstractScene variant="work" compact />
-        <p className="fig-label mt-2">
-          FIG. <b>01</b> — work · proof system
-        </p>
+      <section className="mt-8">
+        <AbstractScene
+          variant="work"
+          compact
+          figNumber="01"
+          figLabel="work · proof system"
+        />
       </section>
-      <div className="empty-state mt-5">
+      <div className="empty-state mt-8">
         <p>{workEmptyState}</p>
       </div>
-      <div className="mt-6 space-y-4">
+      {/* the demo draws its own frame — no card around it */}
+      <div className="mt-10 space-y-12">
         {workDemoCards.map((card, index) => (
-          <article key={card.id} className="border border-ink bg-ground p-4">
-            <p className="label text-brand">{card.label}</p>
-            <h2 className="mt-2 text-base font-semibold text-ink">{card.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
-            <figure className="mt-3">
+          <article key={card.id}>
+            <p className="label text-muted">{card.label}</p>
+            <h2 className="mt-3 text-base font-bold text-ink">{card.title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+            <figure className="mt-5">
               <ServiceAnimation animation={card.id} variant="compact" className="w-full" />
-              <figcaption className="fig-label mt-2">
+              <figcaption className="fig-label mt-4">
                 FIG. <b>{String(index + 2).padStart(2, "0")}</b> — {card.title}
               </figcaption>
             </figure>
-            <Button href={card.href} variant="ghost" className="mt-3 w-full min-h-11">
+            <Button href={card.href} variant="ghost" className="mt-5 min-h-11 w-full">
               {card.linkLabel}
             </Button>
           </article>
         ))}
       </div>
 
-      <section className="rule-t mt-8 pt-5">
+      <section className="rule-t mt-10 pt-8">
         <SectionHeading
           eyebrow={workDeliverables.kicker}
           title={workDeliverables.heading}
           lede={workDeliverables.intro}
         />
-        <div className="mt-4 border-t border-line">
+        <div className="mt-6 border-t border-line">
           {workDeliverables.items.map((item) => (
             <article key={item.title} className="spec-row py-4">
               <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
@@ -60,11 +63,11 @@ export default function MobileWorkPage() {
         </div>
       </section>
 
-      <section className="rule-t mt-8 pt-5">
-        <div className="border border-ink bg-ground-alt p-4">
-          <h2 className="text-lg font-semibold text-ink">{workCta.heading}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
-          <div className="mt-4 flex flex-col gap-2">
+      <section className="rule-t mt-10 pt-8">
+        <div className="rule-frame bg-ground p-6">
+          <h2 className="text-h2 font-bold tracking-h2 text-ink">{workCta.heading}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
+          <div className="mt-6 flex flex-col gap-2.5">
             <Button href={workCta.primaryCta.href} className="min-h-11 w-full">
               {workCta.primaryCta.label}
             </Button>

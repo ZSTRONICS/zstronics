@@ -124,9 +124,10 @@ export function AnimFrame({
           screen ? "border-b border-ground/20" : "hairline-b"
         }`}
       >
-        <span
-          className={`size-2 rounded-full ${reduced ? "bg-brand" : "bg-brand animate-pulse rm-stop"}`}
-        />
+        {/* square, and pulsing on the brand's own 1.2s curve — the header
+            strip is our chrome, not the imitated tool's, so radius 0 and
+            `.mark-pulse` apply here rather than a round LED. */}
+        <span className={`size-2 bg-brand ${reduced ? "" : "mark-pulse"}`} />
         <span className={`label ${screen ? "text-ground" : "text-ink-soft"}`}>
           {title}
         </span>

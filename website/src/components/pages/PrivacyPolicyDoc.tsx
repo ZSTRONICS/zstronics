@@ -11,9 +11,9 @@ export const PRIVACY_EFFECTIVE = "August 6, 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10">
-      <h2 className="text-xl font-semibold tracking-display">{title}</h2>
-      <div className="mt-3 space-y-3 leading-relaxed text-ink-soft">{children}</div>
+    <section className="mt-12">
+      <h2 className="text-h2 font-bold tracking-h2 text-ink">{title}</h2>
+      <div className="mt-4 space-y-3 leading-relaxed text-ink-soft">{children}</div>
     </section>
   );
 }

@@ -27,7 +27,7 @@ export default function MobileServicesPage() {
     <div className="px-4 py-10">
       <SectionHeading as="h1" eyebrow="Services" title="15 automation services" lede="Tap a service to see how it works, what it costs, and what happens next." />
 
-      <section className="mt-7">
+      <section className="mt-10">
         <InfographicRail
           compact
           emphasis="feature"
@@ -40,73 +40,72 @@ export default function MobileServicesPage() {
         />
       </section>
 
-      <section className="rule-t mt-8 p-4">
+      <section className="rule-t mt-10 pt-8">
         <SectionHeading
           eyebrow="How builds are wired"
           title="Runtime + common patterns"
           lede="The backbone we reuse across projects."
         />
-        <div className="ink-grid mt-4">
+        <div className="mt-6 border-t border-line">
           {aiToolchain.slice(0, 4).map((item) => (
-            <article key={item.title} className="p-4">
-              <p className="label inline-flex items-center gap-1.5 text-brand">
+            <article key={item.title} className="spec-row py-5">
+              <p className="label inline-flex items-center gap-2 text-muted">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
               </p>
-              <h2 className="mt-1.5 text-base font-semibold text-ink">{item.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
+              <h2 className="mt-2.5 text-base font-bold text-ink">{item.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="rule-t mt-9 p-4">
+      <section className="rule-t mt-10 pt-8">
         <SectionHeading eyebrow="Common patterns" title="Pre-scoped AI workflows" />
-        <div className="ink-grid mt-4">
+        <div className="mt-6 border-t border-line">
           {agenticPatterns.slice(0, 3).map((item) => (
-            <article key={item.title} className="p-4">
-              <p className="label inline-flex items-center gap-1.5 text-brand">
+            <article key={item.title} className="spec-row py-5">
+              <p className="label inline-flex items-center gap-2 text-muted">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
               </p>
-              <h2 className="mt-1.5 text-base font-semibold text-ink">{item.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
+              <h2 className="mt-2.5 text-base font-bold text-ink">{item.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <div className="mt-9 space-y-10">
+      <div className="mt-10 space-y-12">
         {serviceClusters.map((cluster, idx) => {
           const items = servicesByCluster(cluster.id);
           const meta = clusterMeta[cluster.id];
 
           return (
-            <section key={cluster.id} className="rule-t pt-6">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="label inline-flex items-center gap-1.5 text-brand">
-                    <Glyph name={meta.glyph} className="size-4" />
-                    {meta.label}
-                  </p>
-                  <h2 className="mt-2 text-xl font-semibold text-ink">{cluster.label}</h2>
-                </div>
-                <div className="w-20 shrink-0">
-                  <ClusterAbstract cluster={cluster.id} />
-                </div>
-              </div>
-              <p className="fig-label mt-2">
-                FIG. <b>{String(idx + 1).padStart(2, "0")}</b> — {cluster.label} · capability map
+            /* the id is the anchor `/m` links each cluster row to */
+            <section key={cluster.id} id={cluster.id} className="rule-t scroll-mt-20 pt-8">
+              <p className="label inline-flex items-center gap-2 text-muted">
+                <Glyph name={meta.glyph} className="size-4" />
+                {meta.label}
               </p>
+              <h2 className="mt-3 text-h2 font-bold tracking-h2 text-ink">{cluster.label}</h2>
+              <figure className="mt-5 flex items-center gap-4">
+                <span className="block w-20 shrink-0">
+                  <ClusterAbstract cluster={cluster.id} />
+                </span>
+                <figcaption className="fig-label">
+                  FIG. <b>{String(idx + 1).padStart(2, "0")}</b> — {cluster.label} · capability map
+                </figcaption>
+              </figure>
 
-              <ul className="mt-4 border-t border-line">
+              <ul className="mt-6 border-t border-line">
                 {items.map((service) => (
                   <li key={service.slug} className="spec-row">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="flex min-h-11 items-center gap-2.5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-[var(--ease-brand)] hover:text-brand active:text-brand-deep"
+                      className="flex min-h-11 items-center gap-2.5 py-3 text-sm font-medium text-ink transition-colors duration-150 ease-[var(--ease-brand)] hover:text-brand active:text-brand-deep"
                     >
-                      <Glyph name={meta.glyph} className="size-3.5 shrink-0 text-brand" />
+                      <Glyph name={meta.glyph} className="size-3.5 shrink-0 text-muted" />
                       {service.name}
                     </Link>
                   </li>

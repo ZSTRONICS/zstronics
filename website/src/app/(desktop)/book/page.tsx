@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function BookPage() {
   return (
-    <div className="mx-auto max-w-[1320px] px-6 py-20 3xl:max-w-[1500px]">
+    <div className="mx-auto max-w-[1320px] px-6 py-16 lg:px-10 lg:py-20 3xl:max-w-[1500px]">
       <SectionHeading
         as="h1"
         eyebrow="Book a call"
@@ -23,39 +23,46 @@ export default function BookPage() {
         lede="You'll leave with a straight answer: what we'd automate first, what it typically costs, and whether it's worth it at all. If it isn't, we say so."
       />
 
-      <section className="mt-8">
-        <AbstractScene variant="services" />
+      <section className="mt-12">
+        <AbstractScene
+          variant="services"
+          figNumber="01"
+          figLabel="book · the service map a 15-minute call covers"
+        />
       </section>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_1fr]">
+      <div className="mt-14 grid gap-10 lg:grid-cols-[2fr_1fr]">
         <CalEmbed />
 
-        <aside className="space-y-6">
-          <div className="border border-line p-6">
-            <p className="label text-muted">Prefer async?</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              The 3-step audit form takes about 60 seconds and gets you a written
-              automation plan — no call required.
-            </p>
-            <Button href="/audit" variant="ghost" className="mt-4">
-              Start the free audit
-            </Button>
-          </div>
-          <div className="border border-line p-6">
-            <p className="label text-muted">Fastest route</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              WhatsApp usually gets a same-day reply from an engineer, not a
-              scheduling assistant.
-            </p>
-            <Button
-              href={waLink("Hi ZSTronics — I’d like to talk before booking a call.")}
-              variant="ghost"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4"
-            >
-              Message on WhatsApp
-            </Button>
+        {/* two routes, one enclosure: the ink grid's 2px gap is the divider */}
+        <aside className="space-y-8">
+          <div className="ink-grid">
+            <div className="p-6">
+              <p className="label text-muted">Prefer async?</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                The 3-step audit form takes about 60 seconds and gets you a written
+                automation plan — no call required.
+              </p>
+              <Button href="/audit" variant="ghost" className="mt-6">
+                Start the free audit
+              </Button>
+            </div>
+            <div className="p-6">
+              <p className="label text-muted">Fastest route</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                WhatsApp usually gets a same-day reply from an engineer, not a
+                scheduling assistant.
+              </p>
+              <Button
+                href={waLink("Hi ZSTronics — I’d like to talk before booking a call.")}
+                variant="ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6"
+              >
+                Message on WhatsApp
+              </Button>
+            </div>
           </div>
           <p className="text-xs leading-relaxed text-muted">
             Email works too:{" "}

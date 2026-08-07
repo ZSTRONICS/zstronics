@@ -231,7 +231,7 @@ export default function ChatWidget() {
               type="button"
               onClick={() => setTeaser(false)}
               aria-label="Dismiss"
-              className="absolute -right-2 -top-2 flex size-6 cursor-pointer items-center justify-center rounded-full border border-ink bg-ground text-xs text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+              className="absolute -right-2 -top-2 flex size-6 cursor-pointer items-center justify-center border border-ink bg-ground text-xs text-ink-soft transition-colors duration-150 hover:text-ink active:bg-ground-alt focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
             >
               ✕
             </button>
@@ -289,7 +289,7 @@ export default function ChatWidget() {
           >
             {/* header */}
             <div className="hairline-b flex items-center gap-2.5 px-4 py-3">
-              <span className="size-2 rounded-full bg-brand" aria-hidden />
+              <span className="size-2 bg-brand" aria-hidden />
               <p className="text-sm font-medium text-ink">ZS Assistant</p>
               <p className="label text-muted">instant · no hallucinations</p>
               <div className="ml-auto flex items-center gap-1">

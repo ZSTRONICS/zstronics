@@ -13,20 +13,22 @@ export const metadata: Metadata = buildMetadata({
 
 export default function AuditPage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
+    <div className="mx-auto max-w-4xl px-6 py-16 lg:px-10 lg:py-20">
       <SectionHeading
         as="h1"
         eyebrow="Free automation audit"
         title="Get your first 3 automation moves"
         lede="This takes about 60 seconds. You’ll get a human reply with fixed-quote direction, not a drip campaign."
       />
-      <section className="mt-8">
-        <AbstractScene variant="services" compact />
-        <p className="fig-label mt-2.5">
-          FIG. <b>01</b> — services · service topology
-        </p>
+      <section className="mt-12">
+        <AbstractScene
+          variant="services"
+          compact
+          figNumber="01"
+          figLabel="audit · the service map we scope your answers against"
+        />
       </section>
-      <div className="mt-8 border-t border-line">
+      <div className="mt-12 border-t border-line pt-10">
         <div className="rule-frame bg-ground p-6 sm:p-10">
           <AuditForm source="audit" />
         </div>
