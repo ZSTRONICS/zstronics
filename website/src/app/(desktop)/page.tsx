@@ -90,7 +90,7 @@ export default function Home() {
               <p className="mono-label shrink-0 text-ink-subtle">Live view</p>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 divide-x divide-y divide-line border-y border-line [&>*:nth-child(-n+2)]:border-t-0">
+            <div className="mt-4 grid grid-cols-2 divide-x divide-y divide-line border-y border-line [&>*:nth-child(-n+2)]:border-t-0 [&>*:nth-child(2n)]:border-r-0">
               {homeStats.map((stat, idx) => (
                 <div key={stat.label} className="px-3 py-3">
                   <div className="flex items-center justify-between gap-2">
@@ -156,7 +156,7 @@ export default function Home() {
               lede="Choose by team, then open the service page to see the mechanism and pricing band."
             />
           </div>
-          <div className="grid divide-line divide-y border-y border-line-strong sm:grid-cols-2 sm:divide-x sm:[&>*:nth-child(-n+2)]:border-t-0">
+          <div className="grid divide-line divide-y border-y border-line-strong sm:grid-cols-2 sm:divide-x sm:[&>*:nth-child(-n+2)]:border-t-0 sm:[&>*:nth-child(2n)]:border-r-0">
             {serviceClusters.map((cluster) => (
               <div key={cluster.id} className="py-4 sm:px-4">
                 <p className="mono-label text-accent">{cluster.label}</p>

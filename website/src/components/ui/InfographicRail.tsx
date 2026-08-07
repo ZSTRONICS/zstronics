@@ -26,7 +26,7 @@ export function InfographicRail({
     <div
       className={`grid divide-line border-y border-line ${
         compact
-          ? "grid-cols-2 divide-x divide-y [&>*:nth-child(-n+2)]:border-t-0"
+          ? "grid-cols-2 divide-x divide-y [&>*:nth-child(-n+2)]:border-t-0 [&>*:nth-child(2n)]:border-r-0"
           : "divide-y md:grid-cols-4 md:divide-x md:divide-y-0"
       }`}
     >
