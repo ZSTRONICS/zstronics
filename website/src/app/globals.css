@@ -67,8 +67,17 @@
   --tracking-h2: -0.01em;
   --tracking-label: 0.22em;
 
-  /* structure — radius 0 EVERYWHERE, no exceptions */
-  --radius-none: 0px;
+  /**
+   * Structure.
+   *
+   * DEVIATION 3 from the delivered brand: the handoff says "border radius: 0
+   * everywhere. No exceptions." Owner-approved change — at radius 0 the
+   * composition read as harsh and boxy. 4px is the smallest value that takes
+   * the edge off while keeping the pack's engineered character; it is not a
+   * licence to drift toward a soft, generic SaaS look. Report to the brand
+   * author alongside the two AA colour deviations.
+   */
+  --radius-panel: 4px; /* frames, panels, inputs, buttons, chips */
   --rule: 2px; /* section + component borders */
   --hairline: 1px; /* rows inside a card */
 
@@ -141,6 +150,7 @@ body {
 }
 .rule-frame {
   border: var(--rule) solid var(--color-ink);
+  border-radius: var(--radius-panel);
 }
 
 /* 1px hairline: rows INSIDE a card only */
@@ -161,6 +171,8 @@ body {
   gap: var(--rule);
   background: var(--color-ink);
   border: var(--rule) solid var(--color-ink);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
 }
 .ink-grid > * {
   background: var(--color-ground);
@@ -213,6 +225,8 @@ body {
 .screen-frame {
   background: var(--color-ink);
   border: var(--rule) solid var(--color-ink);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
   color: var(--color-ground);
 }
 

@@ -45,8 +45,19 @@ Numbers in tables and KPIs always carry `.tnum` and are right-aligned in tables.
 
 ## Structure
 
-- **Border radius: 0 everywhere.** No exceptions — inputs, buttons, avatars, images, chips. There is no radius token to reach for.
+- **Border radius: `radius-panel` = 4px.** *(Deviation 3 from the handoff, which says 0. Owner-approved: at 0 the composition read as harsh. 4px is the ceiling — it is not licence to drift toward a soft, generic SaaS look, and nothing goes higher.)*
 - **Rules:** 2px `ink` between major sections and around framed regions (`.rule-t`, `.rule-b`, `.rule-frame`). 1px `line` between rows inside a card (`.hairline-t`, `.hairline-b`, `.spec-row`).
+
+### Frames enclose sparingly — this is the rule most easily got wrong
+
+A rule **divides**; a frame **encloses**. Default to dividing. The failure mode this system fell into once already: drawing a border around a section, then around each block inside it, then around each cell inside those — three levels of enclosure, which reads as cramped and boxy no matter how correct the tokens are.
+
+- **Never nest a frame inside a frame.** One level of enclosure per region, maximum. If a `.rule-frame` contains an `.ink-grid`, remove one of them.
+- A group of stats, facts, or labels is **bare cells separated by rules or whitespace**, not a boxed grid of boxed cells.
+- Frames earn their place around a *form*, a *demo canvas*, or a *single call to action* — not around ordinary content.
+- **Use the padding scale generously.** Hero and major sections take `--pad-lg` (40px) or `--pad-xl` (64px); 16px is for the inside of a row, not the inside of a page section. Cramped padding is most of what makes a layout feel boxy.
+- **Use the type scale.** `text-display` (60/800), `text-h1` (44/800), `text-h2` (26/700), `text-kpi` (30/700). A hero set at 48/600 is not this brand. Big type is what buys the airiness that removing frames opens up.
+- `.brand-band` (full-bleed Signal Blue statement) and `.bw-photo` are part of the composition, not decoration — the handoff's own page spec closes on a brand band and opens with a photograph.
 - **The grid idiom:** cards sit in a CSS grid with `gap: 2px` over an ink background, so the ink shows through **as** the rule — use `.ink-grid`. Never use margins for this, and never `divide-x`/`divide-y` (they misfire on wrapped rows; the gap is the divider).
 - **Padding scale: 16 / 24 / 40 / 64px** only.
 - **No shadows.** Elevation is expressed by rules and ground contrast.
@@ -90,7 +101,10 @@ Every interactive element ships **6 designed states**: default / hover / focus-v
 
 - [ ] Raw hex/px where a token exists → reject
 - [ ] Any blacklist pattern present → reject
-- [ ] Any `shadow-*`, or any non-zero border radius → reject
+- [ ] Any `shadow-*`, or a radius above 4px → reject
+- [ ] A frame nested inside another frame → remove one level
+- [ ] A page section padded at 16px where 40/64px belongs → reject
+- [ ] A heading using a raw `text-2xl font-semibold` instead of the type scale → reject
 - [ ] Monospace outside `.screen-frame` / a tool-authentic canvas → reject
 - [ ] A second Signal Blue primary action in the same viewport → reject
 - [ ] Green used for success, or red used for anything but negative/overdue/failure → reject
