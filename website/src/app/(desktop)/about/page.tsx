@@ -25,7 +25,12 @@ export default function AboutPage() {
       <SectionHeading as="h1" eyebrow={aboutStory.kicker} title={aboutStory.h1} />
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <AbstractScene variant="about" />
+        <div>
+          <AbstractScene variant="about" />
+          <p className="fig-label mt-2.5">
+            FIG. <b>01</b> — about · engineering posture
+          </p>
+        </div>
         <div>
           <p className="label text-brand">Company model</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Engineering-led delivery, transparent commercials</h2>

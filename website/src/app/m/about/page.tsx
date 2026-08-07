@@ -17,6 +17,9 @@ export default function MobileAboutPage() {
       <SectionHeading as="h1" eyebrow={aboutStory.kicker} title={aboutStory.h1} />
       <section className="mt-5">
         <AbstractScene variant="about" compact />
+        <p className="fig-label mt-2">
+          FIG. <b>01</b> — about · engineering posture
+        </p>
       </section>
       <div className="mt-5 space-y-3">
         {aboutStory.paragraphs.slice(0, 2).map((line) => (

@@ -18,6 +18,9 @@ export default function MobileWorkPage() {
       <SectionHeading as="h1" eyebrow={workIntro.kicker} title={workIntro.h1} lede={workIntro.body} />
       <section className="mt-5">
         <AbstractScene variant="work" compact />
+        <p className="fig-label mt-2">
+          FIG. <b>01</b> — work · proof system
+        </p>
       </section>
       <div className="empty-state mt-5">
         <p>{workEmptyState}</p>
@@ -31,7 +34,7 @@ export default function MobileWorkPage() {
             <figure className="mt-3">
               <ServiceAnimation animation={card.id} variant="compact" className="w-full" />
               <figcaption className="fig-label mt-2">
-                FIG. <b>{String(index + 1).padStart(2, "0")}</b> — {card.title}
+                FIG. <b>{String(index + 2).padStart(2, "0")}</b> — {card.title}
               </figcaption>
             </figure>
             <Button href={card.href} variant="ghost" className="mt-3 w-full min-h-11">

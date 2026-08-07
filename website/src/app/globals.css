@@ -18,7 +18,11 @@
   /* ink */
   --color-ink: #201e1d; /* text, 2px rules, dark ground */
   --color-ink-soft: #4a4744; /* body copy */
-  --color-muted: #8a8681; /* labels, meta, secondary */
+  /* AA fix round 1: handoff specifies #8A8681 (3.24:1 on ground — fails WCAG
+     AA 4.5:1 for the 11-13px text that uses it). Owner-approved deviation:
+     #6f6c68 measures 4.67:1 on --color-ground #F3F2F2. Same warm-grey family
+     as the delivered token — do not "correct" this back to #8A8681. */
+  --color-muted: #6f6c68; /* labels, meta, secondary */
 
   /* rules */
   --color-line: #d6d4d2; /* 1px hairline BETWEEN ROWS INSIDE a card */

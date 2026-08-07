@@ -26,7 +26,12 @@ export default function WorkPage() {
       <SectionHeading as="h1" eyebrow={workIntro.kicker} title={workIntro.h1} lede={workIntro.body} />
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <AbstractScene variant="work" />
+        <div>
+          <AbstractScene variant="work" />
+          <p className="fig-label mt-2.5">
+            FIG. <b>01</b> — work · proof system
+          </p>
+        </div>
         <div>
           <p className="label text-brand">Proof framework</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Operational evidence over marketing claims</h2>
@@ -51,7 +56,7 @@ export default function WorkPage() {
             <figure className="mt-4">
               <ServiceAnimation animation={card.id} className="w-full" />
               <figcaption className="fig-label mt-2.5">
-                FIG. <b>{String(index + 1).padStart(2, "0")}</b> — {card.title}
+                FIG. <b>{String(index + 2).padStart(2, "0")}</b> — {card.title}
               </figcaption>
             </figure>
             <Button href={card.href} variant="ghost" className="mt-4">
