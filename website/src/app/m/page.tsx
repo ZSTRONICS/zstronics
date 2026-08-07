@@ -58,16 +58,17 @@ export default function MobileHome() {
           title="Pick your first workflow"
           lede="Choose by team, then open a service page for mechanism + pricing."
         />
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 border-t border-line">
           {serviceClusters.map((cluster) => (
-            <article key={cluster.id} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
+            <div key={cluster.id} className="spec-row py-4">
               <p className="mono-label text-accent">{cluster.label}</p>
-              <ul className="mt-3 space-y-1">
-                {servicesByCluster(cluster.id).slice(0, 3).map((service) => (
-                  <li key={service.slug} className="text-sm text-ink-muted">{service.name}</li>
-                ))}
-              </ul>
-            </article>
+              <p className="mono-label mt-2.5 text-ink-subtle">
+                {servicesByCluster(cluster.id)
+                  .slice(0, 3)
+                  .map((service) => service.name)
+                  .join(" · ")}
+              </p>
+            </div>
           ))}
         </div>
       </section>

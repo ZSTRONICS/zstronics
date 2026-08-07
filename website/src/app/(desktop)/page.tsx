@@ -156,20 +156,16 @@ export default function Home() {
               lede="Choose by team, then open the service page to see the mechanism and pricing band."
             />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {serviceClusters.map((cluster, idx) => (
-              <div
-                key={cluster.id}
-                className={`rounded-[var(--radius-panel)] border border-line-strong bg-surface p-4 ${idx % 2 === 1 ? "sm:translate-y-4" : ""}`}
-              >
+          <div className="grid divide-line divide-y border-y border-line-strong sm:grid-cols-2 sm:divide-x sm:[&>*:nth-child(-n+2)]:border-t-0">
+            {serviceClusters.map((cluster) => (
+              <div key={cluster.id} className="py-4 sm:px-4">
                 <p className="mono-label text-accent">{cluster.label}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {servicesByCluster(cluster.id).slice(0, 3).map((service) => (
-                    <span key={service.slug} className="rounded-[var(--radius-sharp)] border border-line bg-raised px-2.5 py-1 text-xs text-ink-muted">
-                      {service.name}
-                    </span>
-                  ))}
-                </div>
+                <p className="mono-label mt-2.5 text-ink-subtle">
+                  {servicesByCluster(cluster.id)
+                    .slice(0, 3)
+                    .map((service) => service.name)
+                    .join(" · ")}
+                </p>
               </div>
             ))}
           </div>
