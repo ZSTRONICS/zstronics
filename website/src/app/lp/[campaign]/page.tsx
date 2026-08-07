@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
 import { AuditForm } from "@/components/forms/AuditForm";
 import { Button } from "@/components/ui/Button";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 
 export function generateMetadata({ params }: { params: { campaign: string } }): Metadata {
@@ -17,17 +18,17 @@ export function generateMetadata({ params }: { params: { campaign: string } }): 
 export default function CampaignPage({ params }: { params: { campaign: string } }) {
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="label text-brand">Campaign · {params.campaign}</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-[-0.02em] text-ink">
-        Get your first automation scoped in 60 seconds
-      </h1>
-      <p className="mt-3 text-base leading-relaxed text-ink-soft">
-        No deck, no gatekeeping. Fill this form and get a fixed-quote direction with
-        ROI math and implementation order.
-      </p>
+      <SectionHeading
+        as="h1"
+        eyebrow={`Campaign · ${params.campaign}`}
+        title="Get your first automation scoped in 60 seconds"
+        lede="No deck, no gatekeeping. Fill this form and get a fixed-quote direction with ROI math and implementation order."
+      />
 
-      <div className="mt-8 border border-ink bg-ground-alt p-5">
-        <AuditForm source="lp" />
+      <div className="mt-10 border-t border-line pt-8">
+        <div className="border border-ink bg-ground-alt p-5 sm:p-6">
+          <AuditForm source="lp" />
+        </div>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">

@@ -21,20 +21,27 @@ export default function BlogIndexPage() {
         lede="Every post names the mechanism, the trade-offs, and the economics in plain numbers."
       />
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <ul className="mt-10 border-t border-ink">
         {posts.map((post) => (
-          <article key={post.slug} className="border border-ink bg-ground p-5">
-            <p className="label text-muted">{post.date} · {post.readMinutes} min</p>
-            <h2 className="mt-2 text-xl font-semibold text-ink">
-              <Link href={`/blog/${post.slug}`} className="hover:text-brand">
-                {post.title}
-              </Link>
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{post.description}</p>
-            <p className="label mt-3 text-muted">{post.tags.join(" · ")}</p>
-          </article>
+          <li key={post.slug} className="spec-row">
+            <Link
+              href={`/blog/${post.slug}`}
+              className="group grid gap-1.5 py-6 transition-colors duration-150 ease-[var(--ease-brand)] md:grid-cols-[10rem_1fr] md:gap-8"
+            >
+              <p className="label tnum text-muted">
+                {post.date} · {post.readMinutes} min
+              </p>
+              <div>
+                <h2 className="text-xl font-semibold text-ink transition-colors duration-150 ease-[var(--ease-brand)] group-hover:text-brand group-active:text-brand-deep">
+                  {post.title}
+                </h2>
+                <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-soft">{post.description}</p>
+                <p className="label mt-3 text-muted">{post.tags.join(" · ")}</p>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

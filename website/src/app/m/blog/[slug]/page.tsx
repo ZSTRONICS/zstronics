@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo/meta";
 import { blogPostingGraph, JsonLd } from "@/lib/seo/jsonld";
 import { getPost, posts } from "@/content/blog";
 import { BlogBlocks } from "@/components/pages/BlogBlocks";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -51,10 +52,17 @@ export default async function MobileBlogPostPage({
           date: post.date,
         })}
       />
-      <p className="label text-muted">{post.date} · {post.readMinutes} min</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">{post.title}</h1>
-      <p className="mt-3 text-base leading-relaxed text-ink-soft">{post.description}</p>
-      <div className="mt-6">
+      <SectionHeading
+        as="h1"
+        eyebrow={
+          <span className="tnum">
+            {post.date} · {post.readMinutes} min
+          </span>
+        }
+        title={post.title}
+        lede={post.description}
+      />
+      <div className="mt-8">
         <BlogBlocks blocks={post.body} />
       </div>
     </article>
