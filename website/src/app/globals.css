@@ -117,6 +117,19 @@ body {
   outline-offset: 2px;
 }
 
+/**
+ * On a dark ground the Signal Blue ring is invisible: brand on ink measures
+ * 2.17:1, under WCAG 1.4.11's 3:1 floor for a focus indicator. brand-light
+ * measures 4.87:1 there. Scoped at the source so any future component that
+ * adopts .ink-band or .brand-band inherits a compliant ring instead of
+ * re-discovering this the hard way.
+ */
+.ink-band :focus-visible,
+.brand-band :focus-visible,
+.screen-frame :focus-visible {
+  outline-color: var(--color-brand-light);
+}
+
 /* ─── structural primitives ─────────────────────────────────────────────── */
 
 /* 2px ink rules: between major sections and around framed regions */
