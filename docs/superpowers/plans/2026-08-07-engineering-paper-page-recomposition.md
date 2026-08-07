@@ -13,9 +13,14 @@
 Every task's requirements implicitly include this section. Values are copied verbatim from `.claude/skills/zst-design-system/SKILL.md` — read that file before writing any JSX.
 
 - **Read first, every task:** `.claude/skills/zst-design-system/SKILL.md` (the design law) and `.claude/skills/zst-copy/SKILL.md` (only to avoid breaking copy rules — you are not writing copy).
-- **Tokens only, never raw hex or px.** Paper stack `bg-canvas` `#F5F3ED` · `bg-surface` `#FCFBF8` · `bg-raised` `#EDEAE1` · `bg-panel` `#E4E0D5`. Ink `text-ink` `#14161A` · `text-ink-muted` `#4A4E56` · `text-ink-subtle` `#6E7178`. Rules `border-line` · `border-line-strong`. Accent `accent` `#C2410C`, hover `accent-hover` `#9A3412`. Radius `radius-sharp` **0px** · `radius-panel` **2px**.
-- **Banned, each alone a defect:** any `shadow-*` or `drop-shadow` · gradients as decoration · purple/indigo/cyan · glassmorphism · glow · `rounded-full` on anything but a status dot or spinner · radius > 2px · a dark surface outside `.screen-frame` · emoji as icons · centered hero + 3 uniform cards · `transition: all` · stock imagery · fake logo walls.
-- **Cards ONLY when they contain a user interaction.** If removing the border does not hurt an interaction, it is not a card — make it a `.spec-row` or a rule-divided grid cell. On paper, most "cards" are rows.
+- **The brand system is final and client-delivered:** `website/design_handoff_zstronics_brand/` (README.md + tokens.css), 2C Pinwheel direction. Never invent or substitute a value.
+- **Tokens only, never raw hex or px.** `brand` `#1B4DB1` Signal Blue (**one primary action per screen**) · `brand-deep` `#143A86` · `brand-light` `#5B8AE0` (dark grounds only) · `ground` `#F3F2F2` · `ground-alt` `#E6E4E2` · `ink` `#201E1D` · `ink-soft` `#4A4744` · `muted` `#8A8681` · `line` `#D6D4D2` · `alert` `#EC3013` (negative/overdue/failure ONLY).
+- **Archivo only. There is no monospace face.** Labels use `.label` (11px/700, +0.22em, uppercase). Numbers carry `.tnum`.
+- **Radius 0 everywhere** — inputs, buttons, avatars, images, chips. No exceptions.
+- **Rules:** 2px `ink` between sections and around framed regions (`.rule-t`, `.rule-b`, `.rule-frame`); 1px `line` between rows inside a card (`.hairline-*`, `.spec-row`). Card grids use `.ink-grid` (2px gap over ink, so the ink IS the rule) — **never `divide-x`/`divide-y`**, which misfire on wrapped rows.
+- **Padding scale 16 / 24 / 40 / 64px.** Everything flush left, including button labels. Nothing centered.
+- **Banned, each alone a defect:** any `shadow-*` · any border radius · gradients · glassmorphism · glow · a second accent · green as success · red used decoratively · purple/indigo/cyan · monospace type · emoji as icons · centered layouts · `divide-x`/`divide-y` for card grids · `transition: all` · transforms on hover · scroll-triggered fade-ins · spinners (loading is `.mark-pulse`) · colour photography (B&W only, `.bw-photo`) · stock imagery · fake logo walls.
+- **Cards ONLY when they contain a user interaction.** If removing the frame does not hurt an interaction, it is a row — `.spec-row` or an `.ink-grid` cell.
 - **6 designed states on every interactive element:** default / hover / focus-visible / active / disabled / loading. Focus = 2px accent ring at 2px offset. Never `outline-none` without a replacement.
 - **Hit targets:** ≥44px on `/m` pages (`min-h-11`), ≥24px desktop.
 - **DO NOT CHANGE ANY USER-FACING COPY.** All strings come from `src/content/**`, which is the single source of truth. This is a layout task. If a string looks wrong, report it — do not edit it.
@@ -29,8 +34,8 @@ Every task's requirements implicitly include this section. Values are copied ver
 
 These are the mechanical transformation this plan applies. Every task uses them.
 
-1. **Card → row.** `rounded-[var(--radius-panel)] border border-line bg-surface p-4` wrapping non-interactive content becomes a `.spec-row` inside a `border-t border-line` list, or a cell in a `divide-x divide-line` grid. Keep the card only when the whole block is a link or contains a control.
-2. **Gap → rule.** A section separated from its neighbour only by `mt-12` gains `.section-band section-band--left` (top rule + 3px accent tick) or a plain `hairline-t`. Rules divide sections; whitespace alone does not.
+1. **Card → row.** A `border border-line bg-ground p-4` block wrapping non-interactive content becomes a `.spec-row` inside a `border-t border-line` list, or a cell in an `.ink-grid`. Keep the card only when the whole block is a link or contains a control.
+2. **Gap → rule.** A section separated from its neighbour only by `mt-12` gains `.rule-t` (2px ink). Rules divide sections; whitespace alone does not.
 3. **Figure numbering.** Every diagram, animation, or `AbstractScene` gets a `.fig-label` caption directly beneath it: `FIG. <b>04</b> — LEAD PIPELINE`. Number sequentially per page, starting at 01.
 4. **Margin column.** Asides, caveats, honesty copy, reference figures, and "what this does not fix" content become `.margin-note` (2px accent left rule).
 5. **Tabular data.** Label+value pairs — stats, deliverables, pricing bands, process weeks — become ruled rows with `tnum` on every numeral. Right-align numeric columns where there is more than one.
