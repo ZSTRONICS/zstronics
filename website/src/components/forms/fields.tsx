@@ -14,7 +14,7 @@ const inputBase =
   "placeholder:text-muted transition-colors duration-150 " +
   "hover:border-ink focus:border-brand focus:outline-none active:border-brand " +
   "focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 " +
-  "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-line " +
+  "disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-line " +
   "aria-[invalid=true]:border-alert";
 
 export function FieldShell({

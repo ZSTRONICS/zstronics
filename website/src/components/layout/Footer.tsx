@@ -43,7 +43,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-ground transition-colors duration-150 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+                      className="text-sm text-ground transition-colors duration-150 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-light focus-visible:outline-offset-2"
                     >
                       {link.label}
                     </Link>
@@ -63,7 +63,7 @@ export function Footer() {
             <a
               key="email"
               href={`mailto:${site.email}`}
-              className="text-ground transition-colors duration-150 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+              className="text-ground transition-colors duration-150 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-light focus-visible:outline-offset-2"
             >
               {site.email}
             </a>,
@@ -72,7 +72,7 @@ export function Footer() {
               href={waLink(defaultWaPrefill)}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ground transition-colors duration-150 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+              className="text-ground transition-colors duration-150 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-light focus-visible:outline-offset-2"
             >
               WhatsApp
             </a>,

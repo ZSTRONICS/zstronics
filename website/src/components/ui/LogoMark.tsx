@@ -98,7 +98,9 @@ export function LogoMark({
               ZSTRONICS
             </span>
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.14em] leading-none text-muted"
+              className={`text-[11px] font-bold uppercase tracking-[0.14em] leading-none ${
+                onLight ? "text-muted" : "text-brand-light"
+              }`}
               translate="no"
             >
               LLC
