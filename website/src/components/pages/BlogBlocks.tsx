@@ -3,7 +3,12 @@ import type { BlogBlock } from "@/content/blog";
 /** A cell reads as numeric if it's a bare number/currency/percent, or the
  * placeholder dash used for "no value" in a figures column. Free-text cells
  * that merely contain a digit ("1 min", "days") stay left-aligned prose —
- * only genuinely tabular columns get pulled right. */
+ * only genuinely tabular columns get pulled right.
+ * Known edge case (accepted, not a bug): a column of ALL placeholder dashes
+ * (no real number anywhere in it) reads as numeric and gets pulled right,
+ * even though it's conceptually a status/prose column that just happens to
+ * be empty in every row. None of the 4 live posts hit this; a future post
+ * author adding an all-dash column should expect it to right-align. */
 function isNumericToken(value: string): boolean {
   const v = value.trim();
   if (v === "—" || v === "–" || v === "-" || v === "") return true;
@@ -56,7 +61,11 @@ export function BlogBlocks({ blocks }: { blocks: BlogBlock[] }) {
 
         if (block.type === "ul") {
           return (
-            <ul key={idx} className={`${gap} max-w-[68ch] list-none space-y-2 leading-relaxed text-ink-soft`}>
+            <ul
+              key={idx}
+              role="list"
+              className={`${gap} max-w-[68ch] list-none space-y-2 leading-relaxed text-ink-soft`}
+            >
               {block.items.map((item, i) => (
                 <li key={i} className="flex gap-2.5">
                   <span aria-hidden className="shrink-0 text-brand">
