@@ -26,11 +26,11 @@ export default function MobileAboutPage() {
         ))}
       </div>
 
-      <section className="mt-8">
+      <section className="rule-t mt-8 pt-5">
         <SectionHeading eyebrow={aboutRefusals.kicker} title={aboutRefusals.heading} />
-        <div className="mt-3 space-y-2.5">
+        <div className="mt-4 border-t border-line">
           {aboutRefusals.items.slice(0, 3).map((item) => (
-            <article key={item.title} className="border border-line bg-ground p-4">
+            <article key={item.title} className="spec-row py-4">
               <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
@@ -41,17 +41,19 @@ export default function MobileAboutPage() {
         </Button>
       </section>
 
-      <section className="mt-8 border border-ink bg-ground-alt p-4">
-        <p className="label text-brand">{founderCta.kicker}</p>
-        <h2 className="mt-2 text-lg font-semibold text-ink">{founderCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{founderCta.body}</p>
-        <div className="mt-4 flex flex-col gap-2">
-          <Button href={founderCta.primaryCta.href} className="min-h-11 w-full">
-            {founderCta.primaryCta.label}
-          </Button>
-          <Button href={founderCta.secondaryCta.href} variant="ghost" className="min-h-11 w-full">
-            {founderCta.secondaryCta.label}
-          </Button>
+      <section className="rule-t mt-8 pt-5">
+        <div className="border border-ink bg-ground-alt p-4">
+          <p className="label text-brand">{founderCta.kicker}</p>
+          <h2 className="mt-2 text-lg font-semibold text-ink">{founderCta.heading}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{founderCta.body}</p>
+          <div className="mt-4 flex flex-col gap-2">
+            <Button href={founderCta.primaryCta.href} className="min-h-11 w-full">
+              {founderCta.primaryCta.label}
+            </Button>
+            <Button href={founderCta.secondaryCta.href} variant="ghost" className="min-h-11 w-full">
+              {founderCta.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </div>

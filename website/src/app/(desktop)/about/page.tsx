@@ -26,7 +26,7 @@ export default function AboutPage() {
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <AbstractScene variant="about" />
-        <div className="border border-line bg-ground p-5">
+        <div>
           <p className="label text-brand">Company model</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Engineering-led delivery, transparent commercials</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
@@ -45,46 +45,48 @@ export default function AboutPage() {
             </p>
           ))}
         </div>
-        <aside className="border border-ink bg-ground p-5">
+        <aside className="margin-note">
           <AbstractScene variant="about" compact className="border-line bg-ground-alt p-3" />
           <p className="label mt-3 text-muted">{aboutMedia.caption}</p>
           <p className="mt-2 text-xs leading-relaxed text-muted">{aboutRegistration}</p>
         </aside>
       </div>
 
-      <section className="mt-12">
+      <section className="rule-t mt-12 pt-6">
         <SectionHeading eyebrow={aboutRefusals.kicker} title={aboutRefusals.heading} lede={aboutRefusals.intro} />
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 border-t border-line">
           {aboutRefusals.items.map((item) => (
-            <article key={item.title} className="border border-line bg-ground p-4">
-              <h2 className="text-base font-semibold text-ink">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+            <article key={item.title} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
+              <h3 className="text-base font-semibold text-ink">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12">
+      <section className="rule-t mt-12 pt-6">
         <SectionHeading eyebrow={aboutStack.kicker} title={aboutStack.heading} lede={aboutStack.intro} />
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 border-t border-line">
           {aboutStack.items.map((item) => (
-            <article key={item.name} className="border border-line bg-ground p-4">
+            <article key={item.name} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
               <h3 className="text-base font-semibold text-ink">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.why}</p>
+              <p className="text-sm leading-relaxed text-ink-soft">{item.why}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 border border-ink bg-ground-alt p-5">
-        <p className="label text-brand">{founderCta.kicker}</p>
-        <h2 className="mt-2 text-xl font-semibold text-ink">{founderCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{founderCta.body}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button href={founderCta.primaryCta.href}>{founderCta.primaryCta.label}</Button>
-          <Button href={founderCta.secondaryCta.href} variant="ghost">
-            {founderCta.secondaryCta.label}
-          </Button>
+      <section className="rule-t mt-12 pt-6">
+        <div className="border border-ink bg-ground-alt p-5">
+          <p className="label text-brand">{founderCta.kicker}</p>
+          <h2 className="mt-2 text-xl font-semibold text-ink">{founderCta.heading}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{founderCta.body}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button href={founderCta.primaryCta.href}>{founderCta.primaryCta.label}</Button>
+            <Button href={founderCta.secondaryCta.href} variant="ghost">
+              {founderCta.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </div>

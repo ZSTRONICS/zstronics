@@ -19,18 +19,21 @@ export default function MobileWorkPage() {
       <section className="mt-5">
         <AbstractScene variant="work" compact />
       </section>
-      <p className="mt-5 border border-ink/40 bg-ground-alt/10 px-4 py-3 text-sm leading-relaxed text-ink">
-        {workEmptyState}
-      </p>
+      <div className="empty-state mt-5">
+        <p>{workEmptyState}</p>
+      </div>
       <div className="mt-6 space-y-4">
-        {workDemoCards.map((card) => (
+        {workDemoCards.map((card, index) => (
           <article key={card.id} className="border border-ink bg-ground p-4">
             <p className="label text-brand">{card.label}</p>
             <h2 className="mt-2 text-base font-semibold text-ink">{card.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
-            <div className="mt-3">
+            <figure className="mt-3">
               <ServiceAnimation animation={card.id} variant="compact" className="w-full" />
-            </div>
+              <figcaption className="fig-label mt-2">
+                FIG. <b>{String(index + 1).padStart(2, "0")}</b> — {card.title}
+              </figcaption>
+            </figure>
             <Button href={card.href} variant="ghost" className="mt-3 w-full min-h-11">
               {card.linkLabel}
             </Button>
@@ -38,15 +41,15 @@ export default function MobileWorkPage() {
         ))}
       </div>
 
-      <section className="mt-8">
+      <section className="rule-t mt-8 pt-5">
         <SectionHeading
           eyebrow={workDeliverables.kicker}
           title={workDeliverables.heading}
           lede={workDeliverables.intro}
         />
-        <div className="mt-3 space-y-2.5">
+        <div className="mt-4 border-t border-line">
           {workDeliverables.items.map((item) => (
-            <article key={item.title} className="border border-line bg-ground p-4">
+            <article key={item.title} className="spec-row py-4">
               <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
@@ -54,16 +57,18 @@ export default function MobileWorkPage() {
         </div>
       </section>
 
-      <section className="mt-8 border border-ink bg-ground-alt p-4">
-        <h2 className="text-lg font-semibold text-ink">{workCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
-        <div className="mt-4 flex flex-col gap-2">
-          <Button href={workCta.primaryCta.href} className="min-h-11 w-full">
-            {workCta.primaryCta.label}
-          </Button>
-          <Button href={workCta.secondaryCta.href} variant="ghost" className="min-h-11 w-full">
-            {workCta.secondaryCta.label}
-          </Button>
+      <section className="rule-t mt-8 pt-5">
+        <div className="border border-ink bg-ground-alt p-4">
+          <h2 className="text-lg font-semibold text-ink">{workCta.heading}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
+          <div className="mt-4 flex flex-col gap-2">
+            <Button href={workCta.primaryCta.href} className="min-h-11 w-full">
+              {workCta.primaryCta.label}
+            </Button>
+            <Button href={workCta.secondaryCta.href} variant="ghost" className="min-h-11 w-full">
+              {workCta.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </div>

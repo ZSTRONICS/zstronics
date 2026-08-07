@@ -27,7 +27,7 @@ export default function WorkPage() {
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <AbstractScene variant="work" />
-        <div className="border border-line bg-ground p-5">
+        <div>
           <p className="label text-brand">Proof framework</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Operational evidence over marketing claims</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
@@ -38,19 +38,22 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <p className="mt-8 border border-ink/40 bg-ground-alt/10 px-4 py-3 text-sm leading-relaxed text-ink">
-        {workEmptyState}
-      </p>
+      <div className="empty-state mt-8">
+        <p>{workEmptyState}</p>
+      </div>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        {workDemoCards.map((card) => (
+        {workDemoCards.map((card, index) => (
           <article key={card.id} className="border border-ink bg-ground p-4">
             <p className="label text-brand">{card.label}</p>
             <h2 className="mt-2 text-lg font-semibold text-ink">{card.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
-            <div className="mt-4">
+            <figure className="mt-4">
               <ServiceAnimation animation={card.id} className="w-full" />
-            </div>
+              <figcaption className="fig-label mt-2.5">
+                FIG. <b>{String(index + 1).padStart(2, "0")}</b> — {card.title}
+              </figcaption>
+            </figure>
             <Button href={card.href} variant="ghost" className="mt-4">
               {card.linkLabel}
             </Button>
@@ -58,45 +61,49 @@ export default function WorkPage() {
         ))}
       </div>
 
-      <section className="mt-12">
+      <section className="rule-t mt-12 pt-6">
         <SectionHeading
           eyebrow={workDeliverables.kicker}
           title={workDeliverables.heading}
           lede={workDeliverables.intro}
         />
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 border-t border-line">
           {workDeliverables.items.map((item) => (
-            <article key={item.title} className="border border-line bg-ground p-4">
+            <article key={item.title} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
               <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+              <p className="text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 border border-ink bg-ground-alt p-5">
-        <p className="label text-brand">{designPartnerOffer.kicker}</p>
-        <h2 className="mt-2 text-xl font-semibold text-ink">{designPartnerOffer.heading}</h2>
-        <div className="mt-3 space-y-3">
-          {designPartnerOffer.body.map((line) => (
-            <p key={line} className="text-sm leading-relaxed text-ink-soft">
-              {line}
-            </p>
-          ))}
+      <section className="rule-t mt-12 pt-6">
+        <div className="border border-ink bg-ground-alt p-5">
+          <p className="label text-brand">{designPartnerOffer.kicker}</p>
+          <h2 className="mt-2 text-xl font-semibold text-ink">{designPartnerOffer.heading}</h2>
+          <div className="mt-3 space-y-3">
+            {designPartnerOffer.body.map((line) => (
+              <p key={line} className="text-sm leading-relaxed text-ink-soft">
+                {line}
+              </p>
+            ))}
+          </div>
+          <Button href={designPartnerOffer.cta.href} className="mt-4">
+            {designPartnerOffer.cta.label}
+          </Button>
         </div>
-        <Button href={designPartnerOffer.cta.href} className="mt-4">
-          {designPartnerOffer.cta.label}
-        </Button>
       </section>
 
-      <section className="mt-12 border border-ink bg-ground-alt p-5">
-        <h2 className="text-xl font-semibold text-ink">{workCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button href={workCta.primaryCta.href}>{workCta.primaryCta.label}</Button>
-          <Button href={workCta.secondaryCta.href} variant="ghost">
-            {workCta.secondaryCta.label}
-          </Button>
+      <section className="rule-t mt-12 pt-6">
+        <div className="border border-ink bg-ground-alt p-5">
+          <h2 className="text-xl font-semibold text-ink">{workCta.heading}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button href={workCta.primaryCta.href}>{workCta.primaryCta.label}</Button>
+            <Button href={workCta.secondaryCta.href} variant="ghost">
+              {workCta.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </div>
