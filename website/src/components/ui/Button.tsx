@@ -4,23 +4,23 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 type Variant = "primary" | "ghost" | "mono";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium rounded-[var(--radius-sharp)] " +
-  "border transition-[background-color,border-color,color] duration-200 ease-[var(--ease-out-industrial)] " +
+  "inline-flex items-center justify-center gap-2 font-medium " +
+  "border transition-[background-color,border-color,color] duration-200 ease-[var(--ease-brand)] " +
   "cursor-pointer select-none " +
-  "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 " +
+  "focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 " +
   "disabled:opacity-50 disabled:cursor-not-allowed";
 
 /* 6 states each: default / hover / focus-visible / active / disabled / loading */
 const variants: Record<Variant, string> = {
   primary:
-    "border-accent bg-accent text-surface hover:border-accent-hover hover:bg-accent-hover " +
-    "active:border-accent-hover active:bg-accent-hover px-5 py-2.5 text-[0.9375rem]",
+    "border-brand bg-brand text-ground hover:border-brand-deep hover:bg-brand-deep " +
+    "active:border-brand-deep active:bg-brand-deep px-5 py-2.5 text-[0.9375rem]",
   ghost:
-    "border-line bg-transparent text-ink hover:border-line-strong hover:bg-raised " +
-    "active:bg-panel px-5 py-2.5 text-[0.9375rem]",
+    "border-line bg-transparent text-ink hover:border-ink hover:bg-ground-alt " +
+    "active:bg-ground-alt px-5 py-2.5 text-[0.9375rem]",
   mono:
-    "mono-label border-line bg-transparent text-ink-muted hover:border-line-strong hover:text-ink " +
-    "active:bg-raised px-3.5 py-2",
+    "label border-line bg-transparent text-ink-soft hover:border-ink hover:text-ink " +
+    "active:bg-ground-alt px-3.5 py-2",
 };
 
 interface CommonProps {
@@ -43,7 +43,7 @@ function Spinner() {
   return (
     <span
       aria-hidden
-      className="size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+      className="mark-pulse size-3 bg-current"
     />
   );
 }

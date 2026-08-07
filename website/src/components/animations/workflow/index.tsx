@@ -129,7 +129,7 @@ export default function WorkflowAnimation({
       tl.to(stubList, { autoAlpha: 1, duration: 0.3 }, 0.5);
       let t = 0.05 + 0.4 + 0.08 * (edgeList.length - 1) + 0.15;
 
-      /* 2 · trigger fires: scale pulse + pre-blurred accent glow crossfade */
+      /* 2 · trigger fires: scale pulse + pre-blurred brand glow crossfade */
       tl.to(
         trig,
         {
@@ -158,7 +158,7 @@ export default function WorkflowAnimation({
       t += 0.6;
 
       /* 3 · the run: data dot rides each edge (MotionPath), target node border
-         brightens to accent, tick pops, marching ants switch on per edge */
+         brightens to brand, tick pops, marching ants switch on per edge */
       data.hops.forEach((hop) => {
         hop.forEach((edgeIdx, k) => {
           const dot = dotEls.current[k];
@@ -194,7 +194,7 @@ export default function WorkflowAnimation({
         t += 0.9;
       });
 
-      /* 4 · settle: accent borders relax to resting emphasis, ants keep marching */
+      /* 4 · settle: brand borders relax to resting emphasis, ants keep marching */
       tl.to(hotList, { opacity: 0.35, duration: 0.5, ease: "power2.inOut" }, t + 0.05);
 
       tlRef.current = tl;
@@ -216,9 +216,9 @@ export default function WorkflowAnimation({
   const trigNode = data.nodes[0];
   const pillData = data.edges.find((e) => e.pill)?.pill;
   const st = data.sticky;
-  const mono = "var(--font-mono)";
+  const mono = "var(--font-sans)";
   const haloProps = {
-    stroke: "var(--color-panel)",
+    stroke: "var(--color-ground-alt)",
     strokeWidth: 4,
     paintOrder: "stroke",
     strokeLinejoin: "round",
@@ -243,8 +243,8 @@ export default function WorkflowAnimation({
               <circle cx="1.5" cy="1.5" r="1" fill="rgba(244,245,246,0.05)" />
             </pattern>
             <radialGradient id={`${uid}-halo`}>
-              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--color-brand)" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="var(--color-brand)" stopOpacity="0" />
             </radialGradient>
             {/* static blur for the pre-blurred glow shape (opacity-only anim) */}
             <filter id={`${uid}-blur`} x="-80%" y="-80%" width="260%" height="260%">
@@ -265,16 +265,16 @@ export default function WorkflowAnimation({
               width={st.w}
               height={st.h}
               rx={6}
-              fill="var(--color-warn)"
+              fill="var(--color-muted)"
               fillOpacity={0.07}
-              stroke="var(--color-warn)"
+              stroke="var(--color-muted)"
               strokeOpacity={0.28}
             />
             <text
               x={st.x + st.w / 2}
               y={st.y + st.h / 2 + 4}
               textAnchor="middle"
-              fill="var(--color-warn)"
+              fill="var(--color-muted)"
               fillOpacity={0.75}
               style={{ fontFamily: mono, fontSize: data.labelSize - 1 }}
             >
@@ -292,7 +292,7 @@ export default function WorkflowAnimation({
               d={e.d}
               pathLength={1}
               fill="none"
-              stroke="var(--color-ink-subtle)"
+              stroke="var(--color-muted)"
               strokeWidth={2}
               style={{ strokeDasharray: "1", strokeDashoffset: "0" }}
             />
@@ -308,7 +308,7 @@ export default function WorkflowAnimation({
               className="zst-wf-ants"
               d={e.d}
               fill="none"
-              stroke="var(--color-ok)"
+              stroke="var(--color-brand)"
               strokeWidth={2}
               opacity={0.85}
             />
@@ -322,19 +322,19 @@ export default function WorkflowAnimation({
                 stubEls.current[i] = el;
               }}
             >
-              <path d={s.d} fill="none" stroke="var(--color-ink-subtle)" strokeWidth={2} />
+              <path d={s.d} fill="none" stroke="var(--color-muted)" strokeWidth={2} />
               <rect
                 x={s.cx - 9}
                 y={s.cy - 9}
                 width={18}
                 height={18}
                 rx={3}
-                fill="var(--color-raised)"
-                stroke="var(--color-line-strong)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-ink)"
               />
               <path
                 d={`M ${s.cx - 4},${s.cy} h 8 M ${s.cx},${s.cy - 4} v 8`}
-                stroke="var(--color-ink-muted)"
+                stroke="var(--color-ink-soft)"
                 strokeWidth={1.5}
                 strokeLinecap="round"
               />
@@ -350,14 +350,14 @@ export default function WorkflowAnimation({
                 width={60}
                 height={18}
                 rx={9}
-                fill="var(--color-raised)"
-                stroke="var(--color-line-strong)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-ink)"
               />
               <text
                 x={pillData.x}
                 y={pillData.y + 3.5}
                 textAnchor="middle"
-                fill="var(--color-ink-muted)"
+                fill="var(--color-ink-soft)"
                 style={{ fontFamily: mono, fontSize: data.subSize }}
               >
                 {pillData.label}
@@ -365,7 +365,7 @@ export default function WorkflowAnimation({
             </g>
           )}
 
-          {/* pre-blurred accent glow behind the trigger (crossfaded via opacity) */}
+          {/* pre-blurred brand glow behind the trigger (crossfaded via opacity) */}
           <rect
             ref={glowEl}
             x={trigNode.x - 4}
@@ -373,7 +373,7 @@ export default function WorkflowAnimation({
             width={S + 8}
             height={S + 8}
             rx={S / 2}
-            fill="var(--color-accent)"
+            fill="var(--color-brand)"
             opacity={0}
             filter={`url(#${uid}-blur)`}
           />
@@ -386,8 +386,8 @@ export default function WorkflowAnimation({
                 {n.kind === "trigger" ? (
                   <path
                     d={triggerPath(n.x, n.y, S)}
-                    fill="var(--color-raised)"
-                    stroke="var(--color-line-strong)"
+                    fill="var(--color-ground-alt)"
+                    stroke="var(--color-ink)"
                     strokeWidth={2}
                   />
                 ) : (
@@ -397,8 +397,8 @@ export default function WorkflowAnimation({
                     width={S}
                     height={S}
                     rx={8}
-                    fill="var(--color-raised)"
-                    stroke="var(--color-line-strong)"
+                    fill="var(--color-ground-alt)"
+                    stroke="var(--color-ink)"
                     strokeWidth={2}
                   />
                 )}
@@ -406,13 +406,13 @@ export default function WorkflowAnimation({
                   d={GLYPHS[n.glyph]}
                   transform={`translate(${cx}, ${n.y + S / 2}) scale(${S / 96})`}
                   fill="none"
-                  stroke="var(--color-ink-muted)"
+                  stroke="var(--color-ink-soft)"
                   strokeWidth={1.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
                 />
-                {/* accent "hot" border — opacity-only brighten */}
+                {/* brand "hot" border — opacity-only brighten */}
                 {n.kind === "trigger" ? (
                   <path
                     ref={(el) => {
@@ -420,7 +420,7 @@ export default function WorkflowAnimation({
                     }}
                     d={triggerPath(n.x, n.y, S)}
                     fill="none"
-                    stroke="var(--color-accent)"
+                    stroke="var(--color-brand)"
                     strokeWidth={2}
                     opacity={0.35}
                   />
@@ -435,7 +435,7 @@ export default function WorkflowAnimation({
                     height={S}
                     rx={8}
                     fill="none"
-                    stroke="var(--color-accent)"
+                    stroke="var(--color-brand)"
                     strokeWidth={2}
                     opacity={0.35}
                   />
@@ -456,7 +456,7 @@ export default function WorkflowAnimation({
                       width={4}
                       height={10}
                       rx={1.5}
-                      fill="var(--color-ink-subtle)"
+                      fill="var(--color-muted)"
                     />
                   ) : (
                     <rect
@@ -465,11 +465,11 @@ export default function WorkflowAnimation({
                       width={10}
                       height={4}
                       rx={1.5}
-                      fill="var(--color-ink-subtle)"
+                      fill="var(--color-muted)"
                     />
                   ))}
                 {n.outPorts.map((p, pi) => (
-                  <circle key={pi} cx={p[0]} cy={p[1]} r={4} fill="var(--color-ink-subtle)" />
+                  <circle key={pi} cx={p[0]} cy={p[1]} r={4} fill="var(--color-muted)" />
                 ))}
 
                 {/* green success badge, top-right corner */}
@@ -479,7 +479,7 @@ export default function WorkflowAnimation({
                   }}
                   transform={`translate(${n.x + S - 4} ${n.y + 4})`}
                 >
-                  <circle r={8} fill="var(--color-ok)" stroke="var(--color-panel)" strokeWidth={2} />
+                  <circle r={8} fill="var(--color-brand)" stroke="var(--color-ground-alt)" strokeWidth={2} />
                   <path
                     ref={(el) => {
                       tickEls.current[i] = el;
@@ -499,7 +499,7 @@ export default function WorkflowAnimation({
                   x={cx}
                   y={n.y + S + data.labelDy}
                   textAnchor="middle"
-                  fill="var(--color-ink-muted)"
+                  fill="var(--color-ink-soft)"
                   {...haloProps}
                   style={{ fontFamily: mono, fontSize: data.labelSize }}
                 >
@@ -510,7 +510,7 @@ export default function WorkflowAnimation({
                     x={cx}
                     y={n.y + S + data.subDy}
                     textAnchor="middle"
-                    fill="var(--color-ink-subtle)"
+                    fill="var(--color-muted)"
                     {...haloProps}
                     style={{ fontFamily: mono, fontSize: data.subSize }}
                   >
@@ -531,7 +531,7 @@ export default function WorkflowAnimation({
               opacity={0}
             >
               <circle r={10} fill={`url(#${uid}-halo)`} />
-              <circle r={4} fill="var(--color-accent)" />
+              <circle r={4} fill="var(--color-brand)" />
             </g>
           ))}
         </svg>

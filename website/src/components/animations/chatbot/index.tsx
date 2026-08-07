@@ -127,7 +127,7 @@ function TypeText({
       {caret && (
         <span
           aria-hidden
-          className="rm-stop ml-[3px] inline-block h-[0.9em] w-[0.4em] translate-y-[0.12em] bg-accent"
+          className="rm-stop ml-[3px] inline-block h-[0.9em] w-[0.4em] translate-y-[0.12em] bg-brand"
           style={{ animation: "zst-chat-blink 1.1s steps(1, end) infinite" }}
         />
       )}
@@ -159,7 +159,7 @@ function BotBody({
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="rm-stop size-1.5 rounded-full bg-ink-muted"
+              className="rm-stop size-1.5 rounded-full bg-muted"
               style={{
                 animation: "zst-chat-dot 0.9s ease-in-out infinite",
                 animationDelay: `${i * 0.15}s`,
@@ -202,12 +202,12 @@ function Bubble({
   } ${compact ? "max-w-[88%]" : "max-w-[78%]"}`;
   const box =
     side === "visitor"
-      ? "rounded-[var(--radius-panel)] rounded-br-[var(--radius-sharp)] border border-line-strong bg-raised"
-      : "rounded-[var(--radius-panel)] rounded-bl-[var(--radius-sharp)] border border-line bg-surface";
+      ? "border border-ink bg-ground-alt"
+      : "border border-line bg-ground";
   const inner = (
     <>
-      <span className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-subtle">
-        {side === "bot" && <span className="size-1 bg-accent" />}
+      <span className="mb-1 flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.08em] text-muted">
+        {side === "bot" && <span className="size-1 bg-brand" />}
         {label}
       </span>
       <div
@@ -235,7 +235,7 @@ function Bubble({
 /* ─── quick-reply chips ──────────────────────────────────────────────────── */
 
 function Chips({ anim, compact }: { anim: boolean; compact: boolean }) {
-  const chipCls = `rounded-[var(--radius-sharp)] border border-line-strong bg-raised font-mono text-ink-muted ${
+  const chipCls = `border border-ink bg-ground-alt font-sans text-ink-soft ${
     compact ? "px-2 py-1 text-[10px]" : "px-2.5 py-1 text-[11px]"
   }`;
   return (
@@ -267,14 +267,14 @@ const TICK_D = "M4.2 8.6 6.9 11.2 11.8 5.2";
 
 function TickBadge({ anim }: { anim: boolean }) {
   const badgeCls =
-    "grid size-5 shrink-0 place-items-center rounded-full border border-ok/40 bg-ok/10";
+    "grid size-5 shrink-0 place-items-center rounded-full border border-brand/40 bg-brand/10";
   if (!anim) {
     return (
       <span className={badgeCls}>
         <svg viewBox="0 0 16 16" className="size-3.5" fill="none">
           <path
             d={TICK_D}
-            stroke="var(--color-ok)"
+            stroke="var(--color-brand)"
             strokeWidth={1.8}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -295,7 +295,7 @@ function TickBadge({ anim }: { anim: boolean }) {
           d={TICK_D}
           pathLength={1}
           strokeDasharray="1"
-          stroke="var(--color-ok)"
+          stroke="var(--color-brand)"
           strokeWidth={1.8}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -311,12 +311,12 @@ function TickBadge({ anim }: { anim: boolean }) {
 /* ─── inline capability-proof action card ────────────────────────────────── */
 
 function ActionCard({ anim, compact }: { anim: boolean; compact: boolean }) {
-  const cls = `flex flex-col self-start rounded-[var(--radius-panel)] border border-line-strong bg-raised ${
+  const cls = `flex flex-col self-start border border-ink bg-ground-alt ${
     compact ? "max-w-[88%] px-3 py-2.5" : "max-w-[78%] px-3.5 py-3"
   }`;
   const inner = (
     <>
-      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ok">
+      <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-brand">
         {T.cardEyebrow}
       </span>
       <span className="mt-1.5 flex items-center gap-2">
@@ -327,7 +327,7 @@ function ActionCard({ anim, compact }: { anim: boolean; compact: boolean }) {
           {T.cardTitle}
         </span>
       </span>
-      <span className="tnum mt-1 font-mono text-[11px] text-ink-subtle">
+      <span className="tnum mt-1 font-sans text-[11px] text-muted">
         {T.cardMeta}
       </span>
     </>
@@ -469,11 +469,11 @@ export default function ChatbotDemo({
           }`}
         >
           <span
-            className={`flex-1 truncate ${compact ? "text-[13px]" : "text-sm"} text-ink-subtle`}
+            className={`flex-1 truncate ${compact ? "text-[13px]" : "text-sm"} text-muted`}
           >
             Type a message…
           </span>
-          <span className="grid size-6 shrink-0 place-items-center rounded-[var(--radius-sharp)] border border-line-strong font-mono text-xs text-accent">
+          <span className="grid size-6 shrink-0 place-items-center border border-ink font-sans text-xs text-brand">
             →
           </span>
         </div>

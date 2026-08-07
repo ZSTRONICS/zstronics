@@ -27,9 +27,9 @@ export default function MobileBookPage() {
       </div>
 
       <section className="mt-8 space-y-4">
-        <div className="paper-frame p-4">
-          <p className="mono-label text-ink-subtle">Prefer async?</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <div className="rule-frame p-4">
+          <p className="label text-muted">Prefer async?</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             The 3-step audit form takes about 60 seconds and gets you a written
             automation plan — no call required.
           </p>
@@ -38,9 +38,9 @@ export default function MobileBookPage() {
           </Button>
         </div>
 
-        <div className="paper-frame p-4">
-          <p className="mono-label text-ink-subtle">Fastest route</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <div className="rule-frame p-4">
+          <p className="label text-muted">Fastest route</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             WhatsApp usually gets a same-day reply from an engineer, not a scheduling
             assistant.
           </p>
@@ -56,7 +56,7 @@ export default function MobileBookPage() {
         </div>
       </section>
 
-      <p className="mt-6 text-xs leading-relaxed text-ink-subtle">
+      <p className="mt-6 text-xs leading-relaxed text-muted">
         Email works too:{" "}
         <a className="underline underline-offset-2" href={`mailto:${site.email}`}>
           {site.email}

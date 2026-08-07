@@ -368,7 +368,7 @@ export default function GrafanaMonitor({
         <svg
           viewBox={`0 0 ${L.vbW} ${L.vbH}`}
           className="block h-auto w-full"
-          style={{ fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}
+          style={{ fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums" }}
         >
           <defs>
             <clipPath id={clipId}>
@@ -395,7 +395,7 @@ export default function GrafanaMonitor({
               y={chart.titleY}
               fontSize={fs.title}
               letterSpacing="0.06em"
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               executions / 5m
             </text>
@@ -419,7 +419,7 @@ export default function GrafanaMonitor({
                       y={ty + fs.axis * 0.35}
                       textAnchor="end"
                       fontSize={fs.axis}
-                      fill="var(--color-ink-subtle)"
+                      fill="var(--color-muted)"
                     >
                       {t}
                     </text>
@@ -435,7 +435,7 @@ export default function GrafanaMonitor({
                     y={plotBottom + fs.axis + 10}
                     textAnchor={f === 1 ? "end" : "middle"}
                     fontSize={fs.axis}
-                    fill="var(--color-ink-subtle)"
+                    fill="var(--color-muted)"
                   >
                     {lab}
                   </text>
@@ -491,7 +491,7 @@ export default function GrafanaMonitor({
               y={stat.titleY}
               fontSize={fs.title}
               letterSpacing="0.06em"
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               success rate 30d
             </text>
@@ -511,7 +511,7 @@ export default function GrafanaMonitor({
               y={stat.labY}
               fontSize={fs.label}
               letterSpacing="0.04em"
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               workflow success rate
             </text>
@@ -547,7 +547,7 @@ export default function GrafanaMonitor({
               y={health.titleY}
               fontSize={fs.title}
               letterSpacing="0.06em"
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               workflow health
             </text>
@@ -603,7 +603,7 @@ export default function GrafanaMonitor({
                 y={L.incident.y}
                 fontSize={fs.label}
                 letterSpacing="0.04em"
-                fill="var(--color-ink-subtle)"
+                fill="var(--color-muted)"
               >
                 open alerts · 0
               </text>

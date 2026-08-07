@@ -5,24 +5,24 @@ import { StatusStrip } from "@/components/ui/StatusStrip";
 
 export function Footer() {
   return (
-    <footer className="hairline-t mt-24 bg-surface/40">
+    <footer className="hairline-t mt-24 bg-ground/40">
       <div className="mx-auto max-w-[1320px] px-6 py-12 3xl:max-w-[1500px]">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2 md:col-span-1">
             <LogoMark />
-            <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
               AI automation, engineered and priced in the open.
             </p>
           </div>
           {footerGroups.map((group) => (
             <nav key={group.label} aria-label={group.label}>
-              <p className="mono-label mb-4 text-ink-subtle">{group.label}</p>
+              <p className="label mb-4 text-muted">{group.label}</p>
               <ul className="space-y-2">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-ink-muted transition-colors duration-150 hover:text-ink rounded-[var(--radius-sharp)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                      className="text-sm text-ink-soft transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
                     >
                       {link.label}
                     </Link>
@@ -57,7 +57,7 @@ export function Footer() {
           ]}
         />
 
-        <p className="mt-6 text-xs leading-relaxed text-ink-subtle">
+        <p className="mt-6 text-xs leading-relaxed text-muted">
           © {new Date().getFullYear()} {site.legalName}. n8n, Make, Zapier, Claude, and
           other product names are trademarks of their respective owners; ZSTronics is an
           independent consultancy.

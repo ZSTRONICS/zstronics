@@ -16,3 +16,6 @@ dist/
 # OS
 Thumbs.db
 .DS_Store
+
+# brand handoff: reference material, not built source
+website/design_handoff_zstronics_brand/

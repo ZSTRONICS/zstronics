@@ -5,7 +5,7 @@ export const alt = `${site.name} — AI automation, engineered and priced in the
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Branded OG image — light industrial canvas with single accent discipline. */
+/** Branded OG image — light industrial canvas with single brand discipline. */
 export default function OgImage() {
   return new ImageResponse(
     (

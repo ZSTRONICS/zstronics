@@ -6,11 +6,11 @@ import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type Textar
    field, correct autocomplete/inputmode. Design law: 6 states, focus rings. */
 
 const inputBase =
-  "w-full rounded-[var(--radius-sharp)] border bg-surface px-3.5 py-2.5 text-[0.9375rem] text-ink " +
-  "placeholder:text-ink-subtle transition-colors duration-150 " +
-  "border-line-strong hover:border-ink-subtle focus:border-accent focus:outline-none " +
-  "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 " +
-  "disabled:opacity-50 disabled:cursor-not-allowed aria-[invalid=true]:border-err";
+  "w-full border bg-ground px-3.5 py-2.5 text-[0.9375rem] text-ink " +
+  "placeholder:text-muted transition-colors duration-150 " +
+  "border-ink hover:border-muted focus:border-brand focus:outline-none " +
+  "focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 " +
+  "disabled:opacity-50 disabled:cursor-not-allowed aria-[invalid=true]:border-alert";
 
 export function FieldShell({
   label,
@@ -32,15 +32,15 @@ export function FieldShell({
       <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-ink">
         {label}
         {required && (
-          <span aria-hidden className="ml-1 text-accent">
+          <span aria-hidden className="ml-1 text-brand">
             *
           </span>
         )}
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-xs text-ink-subtle">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-xs text-muted">{hint}</p>}
       {error && (
-        <p role="alert" className="mt-1.5 text-xs text-err">
+        <p role="alert" className="mt-1.5 text-xs text-alert">
           {error}
         </p>
       )}
@@ -126,7 +126,7 @@ export function SelectField({
         id={fieldId}
         required={required}
         aria-invalid={error ? true : undefined}
-        className={`${inputBase} bg-surface text-ink appearance-none`}
+        className={`${inputBase} bg-ground text-ink appearance-none`}
         {...rest}
       >
         {options.map((o) => (
@@ -162,10 +162,10 @@ export function ChipGroup({
           return (
             <label
               key={opt}
-              className={`cursor-pointer select-none rounded-[var(--radius-sharp)] border px-3.5 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent has-[:focus-visible]:outline-offset-2 ${
+              className={`cursor-pointer select-none border px-3.5 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand has-[:focus-visible]:outline-offset-2 ${
                 active
-                  ? "border-accent bg-accent/10 text-ink"
-                  : "border-line-strong text-ink-muted hover:border-ink-subtle hover:text-ink"
+                  ? "border-brand bg-brand/10 text-ink"
+                  : "border-ink text-ink-soft hover:border-muted hover:text-ink"
               }`}
             >
               <input

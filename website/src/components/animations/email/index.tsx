@@ -4,7 +4,7 @@
  * Email automation pipeline — SYNTHESIS §4 row 2 (/services/email-automation).
  * Inline SVG 4-stage pipeline (full: horizontal, compact: vertical):
  * INBOX → CLASSIFY → DRAFT → SENT. GSAP master timeline: envelope slides in,
- * classifier chips flick then one locks (scale-pop + accent border), draft
+ * classifier chips flick then one locks (scale-pop + brand border), draft
  * lines wipe in (scaleX, origin left) with a blinking caret, paper-plane
  * launches on a MotionPath arc, ok-tick draws (DrawSVG). 2–3 envelopes at
  * seeded phase offsets = "pipeline under load". Loop repeatDelay 1.5s.
@@ -133,7 +133,7 @@ const NAMES = ["INBOX", "CLASSIFY", "DRAFT", "SENT"] as const;
 const TIMESTAMPS = ["t+0s", "t+4s", "t+9s", "t+30s"] as const;
 const CHIPS = ["quote request", "support", "invoice"] as const;
 
-const MONO = "var(--font-mono)";
+const MONO = "var(--font-sans)";
 
 /* ─── glyphs (invented, stroke 1.5, no real product icons) ───────────────── */
 
@@ -145,10 +145,10 @@ function EnvelopeGlyph({
 }: {
   cls: string;
   at: Pt;
-  tone: "accent" | "dim";
+  tone: "brand" | "dim";
   hidden?: boolean;
 }) {
-  const stroke = tone === "accent" ? "var(--color-accent)" : "var(--color-ink-subtle)";
+  const stroke = tone === "brand" ? "var(--color-brand)" : "var(--color-muted)";
   return (
     <g className={cls} transform={`translate(${at.x} ${at.y})`} opacity={hidden ? 0 : 1}>
       <rect
@@ -157,7 +157,7 @@ function EnvelopeGlyph({
         width={20}
         height={14}
         rx={2}
-        fill="var(--color-panel)"
+        fill="var(--color-ground-alt)"
         stroke={stroke}
         strokeWidth={1.5}
       />
@@ -417,15 +417,15 @@ export default function EmailPipeline({
           className="block h-auto w-full"
           fill="none"
         >
-          {/* rails + accent sweep trails */}
+          {/* rails + brand sweep trails */}
           {L.rails.map((d, i) => (
             <g key={`rail-${i}`}>
-              <path d={d} stroke="var(--color-line-strong)" strokeWidth={2} />
+              <path d={d} stroke="var(--color-ink)" strokeWidth={2} />
               {i < 2 && (
                 <path
                   className={`ep-trail ep-trail-${i}`}
                   d={d}
-                  stroke="var(--color-accent)"
+                  stroke="var(--color-brand)"
                   strokeWidth={2}
                   strokeLinecap="round"
                   opacity={0}
@@ -441,7 +441,7 @@ export default function EmailPipeline({
           <path
             className="ep-trail ep-arc-trail"
             d={L.arc}
-            stroke="var(--color-accent)"
+            stroke="var(--color-brand)"
             strokeWidth={1.5}
             strokeLinecap="round"
             opacity={0}
@@ -456,8 +456,8 @@ export default function EmailPipeline({
                 width={L.boxW}
                 height={L.boxH}
                 rx={4}
-                fill="var(--color-raised)"
-                stroke="var(--color-line-strong)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-ink)"
                 strokeWidth={1}
               />
               <rect
@@ -467,7 +467,7 @@ export default function EmailPipeline({
                 width={L.boxW}
                 height={L.boxH}
                 rx={4}
-                stroke={i === 3 ? "var(--color-ok)" : "var(--color-accent)"}
+                stroke={i === 3 ? "var(--color-brand)" : "var(--color-brand)"}
                 strokeWidth={1.5}
                 opacity={0}
               />
@@ -478,7 +478,7 @@ export default function EmailPipeline({
                 fontFamily={MONO}
                 fontSize={10}
                 letterSpacing="0.08em"
-                fill="var(--color-ink-muted)"
+                fill="var(--color-ink-soft)"
               >
                 {NAMES[i]}
               </text>
@@ -488,7 +488,7 @@ export default function EmailPipeline({
                 textAnchor={L.labelAnchor}
                 fontFamily={MONO}
                 fontSize={10}
-                fill="var(--color-ink-subtle)"
+                fill="var(--color-muted)"
               >
                 {TIMESTAMPS[i]}
               </text>
@@ -500,7 +500,7 @@ export default function EmailPipeline({
                   textAnchor={L.labelAnchor}
                   fontFamily={MONO}
                   fontSize={10}
-                  fill="var(--color-ok)"
+                  fill="var(--color-brand)"
                 >
                   {TIMESTAMPS[3]}
                 </text>
@@ -512,7 +512,7 @@ export default function EmailPipeline({
           <path
             transform={`translate(${L.tray.x} ${L.tray.y})`}
             d="M -12 -2 L -12 8 L 12 8 L 12 -2 M -12 0 L -5 0 L -3 3 L 3 3 L 5 0 L 12 0"
-            stroke="var(--color-ink-subtle)"
+            stroke="var(--color-muted)"
             strokeWidth={1.5}
             strokeLinejoin="round"
           />
@@ -530,8 +530,8 @@ export default function EmailPipeline({
                 width={L.chip.w}
                 height={L.chip.h}
                 rx={2}
-                fill="var(--color-panel)"
-                stroke="var(--color-line-strong)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-ink)"
                 strokeWidth={1}
               />
               {i === 0 && (
@@ -542,7 +542,7 @@ export default function EmailPipeline({
                   width={L.chip.w}
                   height={L.chip.h}
                   rx={2}
-                  stroke="var(--color-accent)"
+                  stroke="var(--color-brand)"
                   strokeWidth={1.5}
                 />
               )}
@@ -552,7 +552,7 @@ export default function EmailPipeline({
                 textAnchor="middle"
                 fontFamily={MONO}
                 fontSize={L.chip.fs}
-                fill={i === 0 ? "var(--color-ink)" : "var(--color-ink-muted)"}
+                fill={i === 0 ? "var(--color-ink)" : "var(--color-ink-soft)"}
               >
                 {label}
               </text>
@@ -569,14 +569,14 @@ export default function EmailPipeline({
               width={L.lines.ws[i]}
               height={4}
               rx={1}
-              fill={i === 0 ? "var(--color-ink-muted)" : "var(--color-ink-subtle)"}
+              fill={i === 0 ? "var(--color-ink-soft)" : "var(--color-muted)"}
             />
           ))}
           <rect
             className="ep-caret"
             width={2}
             height={10}
-            fill="var(--color-accent)"
+            fill="var(--color-brand)"
             transform={`translate(${L.lines.x + L.lines.ws[lastLine] + 4} ${
               L.lines.ys[lastLine] - 3
             })`}
@@ -585,11 +585,11 @@ export default function EmailPipeline({
 
           {/* SENT tick badge */}
           <g className="ep-badge" transform={`translate(${L.badge.x} ${L.badge.y})`}>
-            <circle r={8.5} fill="var(--color-panel)" stroke="var(--color-ok)" strokeWidth={1.5} />
+            <circle r={8.5} fill="var(--color-ground-alt)" stroke="var(--color-brand)" strokeWidth={1.5} />
             <path
               className="ep-tick"
               d="M -3.5 0.5 L -1 3 L 4 -3"
-              stroke="var(--color-ok)"
+              stroke="var(--color-brand)"
               strokeWidth={2}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -597,7 +597,7 @@ export default function EmailPipeline({
           </g>
 
           {/* envelopes: main (tracked) + background traffic at seeded phases */}
-          <EnvelopeGlyph cls="ep-env-main" at={L.dock} tone="accent" />
+          <EnvelopeGlyph cls="ep-env-main" at={L.dock} tone="brand" />
           <EnvelopeGlyph cls="ep-env-b1" at={L.dock} tone="dim" hidden />
           {L.bgCount > 1 && (
             <EnvelopeGlyph cls="ep-env-b2" at={L.dock} tone="dim" hidden />
@@ -610,12 +610,12 @@ export default function EmailPipeline({
           >
             <path
               d="M -9 2 L 9 -6 L -1 8 L -3 2 Z"
-              fill="var(--color-panel)"
-              stroke="var(--color-accent)"
+              fill="var(--color-ground-alt)"
+              stroke="var(--color-brand)"
               strokeWidth={1.5}
               strokeLinejoin="round"
             />
-            <path d="M -3 2 L 9 -6" stroke="var(--color-accent)" strokeWidth={1} />
+            <path d="M -3 2 L 9 -6" stroke="var(--color-brand)" strokeWidth={1} />
           </g>
         </svg>
       </div>

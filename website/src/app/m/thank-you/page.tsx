@@ -27,7 +27,7 @@ export default async function MobileThankYou({
 
   return (
     <div className="px-4 py-10">
-      <p className="mono-label text-ok">✓ delivered · logged · team notified</p>
+      <p className="label text-brand">✓ delivered · logged · team notified</p>
       <SectionHeading
         as="h1"
         className="mt-3"
@@ -49,15 +49,15 @@ export default async function MobileThankYou({
         </div>
       )}
 
-      <div className="paper-frame mt-8 p-4">
-        <p className="mono-label text-ink-subtle">While you wait — one worth reading</p>
+      <div className="rule-frame mt-8 p-4">
+        <p className="label text-muted">While you wait — one worth reading</p>
         <Link
           href="/blog/invoice-intake-teardown"
-          className="mt-3 block rounded-[var(--radius-sharp)] text-base font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+          className="mt-3 block text-base font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
         >
           How we’d automate invoice intake for a 10-person contractor →
         </Link>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           A concrete teardown — the 11-step manual flow, the n8n architecture that
           replaces it, and the honest math on what it costs and saves.
         </p>

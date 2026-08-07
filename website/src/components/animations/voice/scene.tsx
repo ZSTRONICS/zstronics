@@ -27,11 +27,11 @@ interface SceneProps {
  * mod: speech-cadence floor (null = steady) · line: transcript row to reveal
  */
 const PHASES = [
-  { id: "listening", dur: 1.6, amp: 0.16, speed: 0.55, color: "accent", mod: null, line: null, status: "listening" },
+  { id: "listening", dur: 1.6, amp: 0.16, speed: 0.55, color: "brand", mod: null, line: null, status: "listening" },
   { id: "caller", dur: 2.6, amp: 0.95, speed: 1.65, color: "muted", mod: 0.5, line: 0, status: "caller speaking" },
-  { id: "agent", dur: 3.0, amp: 0.6, speed: 1.2, color: "accent", mod: 0.68, line: 1, status: "agent speaking" },
+  { id: "agent", dur: 3.0, amp: 0.6, speed: 1.2, color: "brand", mod: 0.68, line: 1, status: "agent speaking" },
   { id: "booked", dur: 2.4, amp: 0.22, speed: 0.7, color: "ok", mod: null, line: 2, status: "booked ✓" },
-  { id: "rest", dur: 1.8, amp: 0.13, speed: 0.5, color: "accent", mod: null, line: null, status: "call complete" },
+  { id: "rest", dur: 1.8, amp: 0.13, speed: 0.5, color: "brand", mod: null, line: null, status: "call complete" },
 ] as const;
 
 const NEUTRAL: Rgb = [154, 160, 165];
@@ -60,8 +60,8 @@ export default function VoiceScene({ variant = "full" }: SceneProps) {
   const lineRefs = useRef<(HTMLParagraphElement | null)[]>([]);
 
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 });
-  const palRef = useRef<{ accent: Rgb; muted: Rgb; ok: Rgb; baseline: string }>(
-    { accent: NEUTRAL, muted: NEUTRAL, ok: NEUTRAL, baseline: "rgba(128,128,128,0.1)" },
+  const palRef = useRef<{ brand: Rgb; muted: Rgb; ok: Rgb; baseline: string }>(
+    { brand: NEUTRAL, muted: NEUTRAL, ok: NEUTRAL, baseline: "rgba(128,128,128,0.1)" },
   );
   /** all per-frame state — never React state (animation law §4) */
   const stRef = useRef({
@@ -134,7 +134,7 @@ export default function VoiceScene({ variant = "full" }: SceneProps) {
 
       const pal = palRef.current;
       const tc =
-        p.color === "muted" ? pal.muted : p.color === "ok" ? pal.ok : pal.accent;
+        p.color === "muted" ? pal.muted : p.color === "ok" ? pal.ok : pal.brand;
       for (let k = 0; k < 3; k++) {
         st.col[k] += (tc[k] - st.col[k]) * Math.min(1, dt * 5);
       }
@@ -194,12 +194,12 @@ export default function VoiceScene({ variant = "full" }: SceneProps) {
     const read = (name: string): Rgb =>
       parseHex(cs.getPropertyValue(name)) ?? NEUTRAL;
     const pal = palRef.current;
-    pal.accent = read("--color-accent");
-    pal.muted = read("--color-ink-muted");
-    pal.ok = read("--color-ok");
+    pal.brand = read("--color-brand");
+    pal.muted = read("--color-ink-soft");
+    pal.ok = read("--color-brand");
     const line = cs.getPropertyValue("--color-line").trim();
     if (line) pal.baseline = line;
-    stRef.current.col = [...pal.accent];
+    stRef.current.col = [...pal.brand];
 
     const fit = () => {
       const rect = wrap.getBoundingClientRect();
@@ -237,7 +237,7 @@ export default function VoiceScene({ variant = "full" }: SceneProps) {
       <div ref={waveRef} className={`relative ${compact ? "h-28" : "h-40"}`}>
         <span
           ref={statusRef}
-          className="mono-label absolute top-2.5 left-3 text-ink-subtle"
+          className="label absolute top-2.5 left-3 text-muted"
         >
           listening
         </span>

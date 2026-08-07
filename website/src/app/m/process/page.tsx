@@ -36,30 +36,30 @@ export default function MobileProcessPage() {
         />
       </section>
 
-      <div className="mt-6 border-t border-line-strong">
+      <div className="mt-6 border-t border-ink">
         {processSteps.map((step) => (
           <article key={step.id} className="spec-row py-5">
-            <p className="mono-label tnum text-accent">
+            <p className="label tnum text-brand">
               {step.index} · {step.week}
             </p>
             <h2 className="mt-2 text-base font-semibold text-ink">{step.name}</h2>
             <p className="mt-1.5 font-medium text-ink">{step.headline}</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
-            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.description}</p>
+            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
               {step.deliverables.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            {step.note && <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{step.note}</p>}
+            {step.note && <p className="mt-2 text-sm leading-relaxed text-muted">{step.note}</p>}
           </article>
         ))}
       </div>
 
-      <section className="section-band section-band--left mt-8 pt-5">
-        <p className="mono-label text-accent">{processGuarantee.kicker}</p>
+      <section className="rule-t  mt-8 pt-5">
+        <p className="label text-brand">{processGuarantee.kicker}</p>
         <div className="margin-note mt-3">
           <h2 className="text-base font-semibold text-ink">{processGuarantee.heading}</h2>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
             {processGuarantee.terms.slice(0, 3).map((term) => (
               <li key={term}>{term}</li>
             ))}
@@ -67,13 +67,13 @@ export default function MobileProcessPage() {
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-8 pt-5">
+      <section className="rule-t  mt-8 pt-5">
         <SectionHeading eyebrow={processCannotFix.kicker} title={processCannotFix.heading} lede={processCannotFix.intro} />
         <div className="margin-note mt-4 space-y-3">
           {processCannotFix.items.slice(0, 2).map((item) => (
             <div key={item.title}>
               <p className="text-sm font-medium text-ink">{item.title}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </div>
           ))}
         </div>

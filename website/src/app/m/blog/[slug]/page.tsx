@@ -51,9 +51,9 @@ export default async function MobileBlogPostPage({
           date: post.date,
         })}
       />
-      <p className="mono-label text-ink-subtle">{post.date} · {post.readMinutes} min</p>
+      <p className="label text-muted">{post.date} · {post.readMinutes} min</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">{post.title}</h1>
-      <p className="mt-3 text-base leading-relaxed text-ink-muted">{post.description}</p>
+      <p className="mt-3 text-base leading-relaxed text-ink-soft">{post.description}</p>
       <div className="mt-6">
         <BlogBlocks blocks={post.body} />
       </div>

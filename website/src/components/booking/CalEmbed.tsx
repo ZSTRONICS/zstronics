@@ -47,11 +47,11 @@ export function CalEmbed() {
 
   if (!site.calUsername || failed) {
     return (
-      <div className="flex min-h-[420px] flex-col items-start justify-center border border-line p-8 rounded-[var(--radius-panel)]">
-        <p className="mono-label text-warn">
+      <div className="flex min-h-[420px] flex-col items-start justify-center border border-line p-8">
+        <p className="label text-muted">
           {failed ? "calendar failed to load" : "calendar not yet connected"}
         </p>
-        <p className="mt-4 max-w-md leading-relaxed text-ink-muted">
+        <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
           {failed
             ? "The booking calendar didn’t load — likely a network block. The two routes below always work."
             : "Online booking goes live with our calendar account. Until then, two routes that always work:"}
@@ -75,7 +75,7 @@ export function CalEmbed() {
   return (
     <div
       ref={ref}
-      className="min-h-[560px] overflow-hidden rounded-[var(--radius-panel)] border border-line"
+      className="min-h-[560px] overflow-hidden border border-line"
       aria-label="Booking calendar"
     />
   );

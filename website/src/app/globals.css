@@ -1,70 +1,66 @@
 @import "tailwindcss";
 
-/* ─── ZSTronics design tokens — "Engineering paper" ────────────────────────
-   The site reads as a technical document: paper field, ruled hairlines,
-   figure labels, tabular data. Not a brochure.
-   Components consume ONLY these via Tailwind utilities — never raw hex.
+/* ─── ZSTronics design tokens ──────────────────────────────────────────────
+   Source of truth: design_handoff_zstronics_brand/tokens.css + README.md
+   (2C Pinwheel direction). Values below are the brand's, verbatim — do not
+   invent or "improve" a colour, a weight, or a radius.
    Law: .claude/skills/zst-design-system/SKILL.md */
 @theme {
-  /* paper stack — warm, four tones, lightest is the sheet you read from */
-  --color-canvas: #f5f3ed;
-  --color-surface: #fcfbf8;
-  --color-raised: #edeae1;
-  --color-panel: #e4e0d5;
+  /* brand */
+  --color-brand: #1b4db1; /* Signal Blue — primary action, ONE per screen */
+  --color-brand-deep: #143a86; /* hover / pressed */
+  --color-brand-light: #5b8ae0; /* accent on dark grounds only */
 
-  /* dark screen — tool-authentic demo frames ONLY (grafana, terminal) */
-  --color-screen: #101317;
-  --color-screen-ink: #e8e6e1;
-  --color-screen-line: rgba(232, 230, 225, 0.16);
+  /* surfaces */
+  --color-ground: #f3f2f2; /* page + card surface */
+  --color-ground-alt: #e6e4e2; /* image wells */
 
   /* ink */
-  --color-ink: #14161a;
-  --color-ink-muted: #4a4e56;
-  --color-ink-subtle: #5f6269;
+  --color-ink: #201e1d; /* text, 2px rules, dark ground */
+  --color-ink-soft: #4a4744; /* body copy */
+  --color-muted: #8a8681; /* labels, meta, secondary */
 
   /* rules */
-  --color-line: rgba(20, 22, 26, 0.14);
-  --color-line-strong: rgba(20, 22, 26, 0.28);
-  --color-grid-minor: rgba(20, 22, 26, 0.035);
-  --color-grid-major: rgba(20, 22, 26, 0.07);
+  --color-line: #d6d4d2; /* 1px hairline BETWEEN ROWS INSIDE a card */
 
-  /* the ONE accent — rust, 5.0:1 on surface */
-  --color-accent: #c2410c;
-  --color-accent-hover: #9a3412;
-  --color-accent-wash: rgba(194, 65, 12, 0.08);
+  /* the only red on the site: negative, overdue, failure. Nothing else. */
+  --color-alert: #ec3013;
 
-  /* status — darkened for contrast on paper */
-  --color-ok: #15803d;
-  --color-warn: #a16207;
-  --color-err: #b91c1c;
+  /* type — Archivo only, no second family, no monospace */
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 
-  /* type */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
+  --text-display: 3.75rem; /* 60 / 800 / -0.035em */
+  --text-display--line-height: 0.98;
+  --text-h1: 2.75rem; /* 44 / 800 / -0.03em */
+  --text-h1--line-height: 1;
+  --text-h2: 1.625rem; /* 26 / 700 / -0.01em */
+  --text-h2--line-height: 1.15;
+  --text-body: 1rem; /* 16 / 500 */
+  --text-body--line-height: 1.55;
+  --text-small: 0.8125rem; /* 13 / 500 */
+  --text-small--line-height: 1.6;
+  --text-kpi: 1.875rem; /* 30 / 700 / -0.02em, tabular */
+  --text-kpi--line-height: 1;
 
-  /* document scale — denser and tighter than Tailwind's default */
-  --text-2xl: 1.375rem;
-  --text-2xl--line-height: 1.3;
-  --text-3xl: 1.75rem;
-  --text-3xl--line-height: 1.2;
-  --text-4xl: 2.125rem;
-  --text-4xl--line-height: 1.15;
-  --text-5xl: 2.75rem;
-  --text-5xl--line-height: 1.08;
-  --text-6xl: 3.5rem;
-  --text-6xl--line-height: 1.04;
+  --tracking-display: -0.035em;
+  --tracking-h1: -0.03em;
+  --tracking-h2: -0.01em;
+  --tracking-label: 0.22em;
 
-  --tracking-display: -0.03em;
+  /* structure — radius 0 EVERYWHERE, no exceptions */
+  --radius-none: 0px;
+  --rule: 2px; /* section + component borders */
+  --hairline: 1px; /* rows inside a card */
 
-  /* radius: a document has corners */
-  --radius-sharp: 0px;
-  --radius-panel: 2px;
+  /* padding scale: 16 / 24 / 40 / 64 */
+  --pad-sm: 16px;
+  --pad-md: 24px;
+  --pad-lg: 40px;
+  --pad-xl: 64px;
 
-  /* motion */
-  --ease-out-industrial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-inout-industrial: cubic-bezier(0.65, 0, 0.35, 1);
+  /* motion: colour only, 120–180ms. Nothing scales, lifts, or fades on scroll. */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* wide-screen breakpoint for 1920px+ / 4K comfort */
   --breakpoint-3xl: 120rem;
 }
 
@@ -81,59 +77,110 @@ html {
   }
 }
 
-/* Flat paper — no gradients, no washes. The grid is the only texture. */
 body {
-  background: var(--color-canvas);
+  background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500;
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #fcfbf8;
+  background: var(--color-brand);
+  color: var(--color-ground);
 }
 
-/* focus discipline: visible ring everywhere, never removed without replacement */
+/* brand-mandated focus ring — never the browser default */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
-/* ─── utilities ─────────────────────────────────────────────────────────── */
+/* ─── structural primitives ─────────────────────────────────────────────── */
 
-/* graph paper: 8px minor rule, 40px major rule — aria-hidden decorative only */
-.graph-grid {
-  background-image:
-    linear-gradient(to right, var(--color-grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-grid-major) 1px, transparent 1px),
-    linear-gradient(to right, var(--color-grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-grid-minor) 1px, transparent 1px);
-  background-size:
-    40px 40px,
-    40px 40px,
-    8px 8px,
-    8px 8px;
+/* 2px ink rules: between major sections and around framed regions */
+.rule-t {
+  border-top: var(--rule) solid var(--color-ink);
+}
+.rule-b {
+  border-bottom: var(--rule) solid var(--color-ink);
+}
+.rule-frame {
+  border: var(--rule) solid var(--color-ink);
 }
 
+/* 1px hairline: rows INSIDE a card only */
 .hairline-t {
-  border-top: 1px solid var(--color-line);
+  border-top: var(--hairline) solid var(--color-line);
 }
 .hairline-b {
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: var(--hairline) solid var(--color-line);
 }
 
-/* mono telemetry label: eyebrows, figure numbers, stats, status strips */
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
+/**
+ * The brand's grid idiom: cells sit in a CSS grid with a 2px gap over an ink
+ * background, so the ink shows through AS the rule. Never use margins for
+ * this, and never `divide-x` — the gap is the divider.
+ */
+.ink-grid {
+  display: grid;
+  gap: var(--rule);
+  background: var(--color-ink);
+  border: var(--rule) solid var(--color-ink);
+}
+.ink-grid > * {
+  background: var(--color-ground);
+}
+
+/* uppercase tracked label — Archivo 700, replaces the retired mono label */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+  line-height: 1;
 }
 
 .tnum {
   font-variant-numeric: tabular-nums;
+}
+
+/* figure caption under a diagram or demo */
+.fig-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.fig-label > b {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+/* ruled data rows — hairline BETWEEN rows, never after the last one */
+.spec-row {
+  border-bottom: var(--hairline) solid var(--color-line);
+}
+.spec-row:last-child {
+  border-bottom: 0;
+}
+
+/* an aside: 2px ink left rule. Use .row-alert instead when it is negative. */
+.margin-note {
+  border-left: var(--rule) solid var(--color-ink);
+  padding-left: 0.75rem;
+  color: var(--color-ink-soft);
+}
+
+/* dark ground for tool-authentic demos (a real Grafana board IS dark) */
+.screen-frame {
+  background: var(--color-ink);
+  border: var(--rule) solid var(--color-ink);
+  color: var(--color-ground);
 }
 
 /* below-fold rendering hint */
@@ -142,128 +189,55 @@ body {
   contain-intrinsic-size: auto 600px;
 }
 
-/* ─── document affordances ──────────────────────────────────────────────── */
-
-/* a sheet: hairline box on the paper field */
-.paper-frame {
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  border-radius: var(--radius-panel);
+/* empty state: a 2px ink rule with a muted line beneath. No illustrations. */
+.empty-state {
+  border-top: var(--rule) solid var(--color-ink);
+  padding-top: var(--pad-sm);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
 }
 
-/* figure caption — pairs with .paper-frame around diagrams and demos */
-.fig-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-subtle);
-}
-
-.fig-label > b {
-  color: var(--color-accent);
-  font-weight: 500;
-}
-
-/* dark bezel for tool-authentic demos (a real Grafana board IS dark) */
-.screen-frame {
-  background: var(--color-screen);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-panel);
-  color: var(--color-screen-ink);
-}
-
-/* left-margin annotation, like a red-pen note on a spec */
-.margin-note {
-  border-left: 2px solid var(--color-accent);
+/* negative / overdue / failure row */
+.row-alert {
+  border-left: var(--rule) solid var(--color-alert);
   padding-left: 0.75rem;
-  color: var(--color-ink-muted);
 }
 
-/* ruled data rows — pricing bands, spec tables, deliverable lists */
-.spec-row {
-  border-bottom: 1px solid var(--color-line);
-}
-.spec-row:last-child {
-  border-bottom: 0;
+/* dark ground band (sidebars, footers, close bands) */
+.ink-band {
+  background: var(--color-ink);
+  color: var(--color-ground);
 }
 
-.rule-strong {
-  height: 1px;
-  background: var(--color-line-strong);
+/* full-bleed Signal Blue statement band */
+.brand-band {
+  background: var(--color-brand);
+  color: var(--color-ground);
 }
 
-/* section rhythm: a ruled band with an accent tick, not a floating card */
-.section-band {
-  position: relative;
-  border-top: 1px solid var(--color-line-strong);
-  background: transparent;
+/* photography: black and white only, never tinted or duotoned */
+.bw-photo {
+  filter: grayscale(1);
 }
 
-.section-band::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  height: 3px;
-  width: clamp(2.5rem, 6vw, 4rem);
-  background: var(--color-accent);
-}
-
-.section-band--left::before {
-  left: 0;
-}
-
-.section-band--right::before {
-  right: 0;
-}
-
-.section-band--center::before {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-@keyframes showcasePurposeFade {
-  0% {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  10% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  72% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* loading = the mark's accent bar pulsing. No spinners. */
+@keyframes markPulse {
+  0%,
   100% {
-    opacity: 0;
-    transform: translateY(-4px);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
   }
 }
-
-@keyframes showcasePurposePop {
-  0% {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.985);
-  }
-  12% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  72% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.99);
-  }
+.mark-pulse {
+  animation: markPulse 1.2s ease-in-out infinite;
 }
 
-/* reduced-motion global kill-switch for CSS loops (marching ants etc.) */
 @media (prefers-reduced-motion: reduce) {
   .rm-stop,
-  .rm-stop * {
+  .rm-stop *,
+  .mark-pulse {
     animation-play-state: paused !important;
     transition-duration: 0.01ms !important;
   }

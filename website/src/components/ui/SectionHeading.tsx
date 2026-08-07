@@ -36,7 +36,7 @@ export function SectionHeading({
         {title}
       </Tag>
       {lede && (
-        <p className="mt-3 text-sm md:text-base leading-relaxed text-ink-muted text-pretty">
+        <p className="mt-3 text-sm md:text-base leading-relaxed text-ink-soft text-pretty">
           {lede}
         </p>
       )}

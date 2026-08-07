@@ -16,14 +16,14 @@ export default function MobileBlogPage() {
       <SectionHeading as="h1" eyebrow="Blog" title="Teardowns with real numbers" />
       <div className="mt-6 space-y-3">
         {posts.map((post) => (
-          <article key={post.slug} className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-4">
-            <p className="mono-label text-ink-subtle">{post.date} · {post.readMinutes} min</p>
+          <article key={post.slug} className="border border-ink bg-ground p-4">
+            <p className="label text-muted">{post.date} · {post.readMinutes} min</p>
             <h2 className="mt-2 text-base font-semibold text-ink">
-              <Link href={`/blog/${post.slug}`} className="hover:text-accent">
+              <Link href={`/blog/${post.slug}`} className="hover:text-brand">
                 {post.title}
               </Link>
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{post.description}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{post.description}</p>
           </article>
         ))}
       </div>

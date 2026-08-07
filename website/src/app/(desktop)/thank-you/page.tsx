@@ -22,7 +22,7 @@ export default async function ThankYou({
 
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-20 3xl:max-w-[1500px]">
-      <p className="mono-label text-ok">✓ delivered · logged · team notified</p>
+      <p className="label text-brand">✓ delivered · logged · team notified</p>
       <SectionHeading
         as="h1"
         className="mt-4"
@@ -40,15 +40,15 @@ export default async function ThankYou({
         </div>
       )}
 
-      <div className="mt-12 border border-line p-6 rounded-[var(--radius-panel)] max-w-3xl">
-        <p className="mono-label text-ink-subtle">While you wait — one worth reading</p>
+      <div className="mt-12 border border-line p-6 max-w-3xl">
+        <p className="label text-muted">While you wait — one worth reading</p>
         <Link
           href="/blog/invoice-intake-teardown"
-          className="mt-3 block text-lg font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 rounded-[var(--radius-sharp)]"
+          className="mt-3 block text-lg font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
         >
           How we’d automate invoice intake for a 10-person contractor →
         </Link>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           A concrete teardown — the 11-step manual flow, the n8n architecture that
           replaces it, and the honest math on what it costs and saves.
         </p>

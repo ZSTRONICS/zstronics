@@ -143,7 +143,7 @@ function settledScene(cfg: Config, sched: Schedule): Scene {
 /* ─── invented agent glyphs (1.5px stroke, mono symbol family) ───────────── */
 
 function AgentGlyph({ idx }: { idx: number }) {
-  const stroke = "var(--color-ink-muted)";
+  const stroke = "var(--color-ink-soft)";
   const common = {
     fill: "none",
     stroke,
@@ -182,7 +182,7 @@ function AgentGlyph({ idx }: { idx: number }) {
 /* ─── component ──────────────────────────────────────────────────────────── */
 
 const MICRO_LABEL =
-  "font-mono text-[10px] uppercase tracking-[0.08em] text-ink-subtle";
+  "font-sans text-[10px] uppercase tracking-[0.08em] text-muted";
 
 export interface AgentsAnimationProps {
   className?: string;
@@ -383,14 +383,14 @@ export default function AgentsAnimation({
                         delay: q * 0.05,
                         ...layoutT,
                       }}
-                      className="flex items-center gap-2 rounded-[var(--radius-sharp)] border border-line bg-raised px-2.5 py-1.5"
+                      className="flex items-center gap-2 border border-line bg-ground-alt px-2.5 py-1.5"
                     >
                       <span
                         className={`size-1.5 shrink-0 rounded-full ${
-                          task.kind === "human" ? "bg-warn" : "bg-ink-subtle"
+                          task.kind === "human" ? "bg-ground-alt" : "bg-muted"
                         }`}
                       />
-                      <span className="truncate font-mono text-[11px] leading-4 text-ink-muted">
+                      <span className="truncate font-sans text-[11px] leading-4 text-ink-soft">
                         {task.label}
                       </span>
                     </m.li>
@@ -401,7 +401,7 @@ export default function AgentsAnimation({
                     initial={reduced ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: DUR.slow, ease: EASE.out, delay: 0.35 }}
-                    className="flex h-[30px] items-center justify-center rounded-[var(--radius-sharp)] border border-dashed border-line font-mono text-[9px] uppercase tracking-[0.08em] text-ink-subtle"
+                    className="flex h-[30px] items-center justify-center border border-dashed border-line font-sans text-[9px] uppercase tracking-[0.08em] text-muted"
                   >
                     queue clear · polling
                   </m.li>
@@ -453,7 +453,7 @@ export default function AgentsAnimation({
                           cy="36"
                           r="31"
                           fill="none"
-                          stroke="var(--color-accent)"
+                          stroke="var(--color-brand)"
                           strokeWidth="2.5"
                           strokeLinecap="round"
                           pathLength={1}
@@ -480,8 +480,8 @@ export default function AgentsAnimation({
                             width="28"
                             height="28"
                             rx="7"
-                            fill="var(--color-raised)"
-                            stroke="var(--color-line-strong)"
+                            fill="var(--color-ground-alt)"
+                            stroke="var(--color-ink)"
                             strokeWidth="1.5"
                           />
                           {/* active-state stroke as opacity crossfade (no color anim) */}
@@ -492,7 +492,7 @@ export default function AgentsAnimation({
                             height="28"
                             rx="7"
                             fill="none"
-                            stroke="var(--color-accent)"
+                            stroke="var(--color-brand)"
                             strokeWidth="1.5"
                             className={`transition-opacity duration-200 ${
                               busy ? "opacity-100" : "opacity-0"
@@ -501,11 +501,11 @@ export default function AgentsAnimation({
                           <AgentGlyph idx={a % 3} />
                         </g>
                       </svg>
-                      <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-ink-subtle">
+                      <span className="font-sans text-[9px] uppercase tracking-[0.08em] text-muted">
                         agt-0{a + 1}
                       </span>
                       {/* work slot — flight target for the queue card */}
-                      <div className="flex h-8 w-full items-center rounded-[var(--radius-sharp)] border border-dashed border-line p-0.5">
+                      <div className="flex h-8 w-full items-center border border-dashed border-line p-0.5">
                         {held && ti != null && (
                           <m.div
                             key={lid(ti)}
@@ -513,10 +513,10 @@ export default function AgentsAnimation({
                             layout="position"
                             initial={false}
                             transition={layoutT}
-                            className="flex w-full min-w-0 items-center gap-1.5 rounded-[var(--radius-sharp)] border border-line-strong bg-raised px-1.5 py-1"
+                            className="flex w-full min-w-0 items-center gap-1.5 border border-ink bg-ground-alt px-1.5 py-1"
                           >
-                            <span className="size-1 shrink-0 rounded-full bg-accent" />
-                            <span className="truncate font-mono text-[9px] leading-4 text-ink">
+                            <span className="size-1 shrink-0 rounded-full bg-brand" />
+                            <span className="truncate font-sans text-[9px] leading-4 text-ink">
                               {held.label}
                             </span>
                           </m.div>
@@ -537,7 +537,7 @@ export default function AgentsAnimation({
                       initial={reduced ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: DUR.fast, ease: EASE.out }}
-                      className="tnum inline-block font-mono text-[11px] leading-none text-ink"
+                      className="tnum inline-block font-sans text-[11px] leading-none text-ink"
                     >
                       {view.doneCount}
                     </m.span>
@@ -560,12 +560,12 @@ export default function AgentsAnimation({
                             transition: { duration: 0.2, ease: EASE.out },
                           }}
                           transition={layoutT}
-                          className="flex items-center gap-2 rounded-[var(--radius-sharp)] border border-line bg-panel px-2 py-1"
+                          className="flex items-center gap-2 border border-line bg-ground-alt px-2 py-1"
                         >
-                          <span className="shrink-0 font-mono text-[10px] leading-4 text-ok">
+                          <span className="shrink-0 font-sans text-[10px] leading-4 text-brand">
                             ✓
                           </span>
-                          <span className="truncate font-mono text-[10px] leading-4 text-ink-subtle">
+                          <span className="truncate font-sans text-[10px] leading-4 text-muted">
                             {cfg.tasks[ti].label}
                           </span>
                         </m.li>
@@ -576,7 +576,7 @@ export default function AgentsAnimation({
 
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="size-1.5 shrink-0 rounded-full bg-warn" />
+                    <span className="size-1.5 shrink-0 rounded-full bg-ground-alt" />
                     <span className={MICRO_LABEL}>human review</span>
                   </div>
                   <div className="mt-1.5">
@@ -593,19 +593,19 @@ export default function AgentsAnimation({
                             transition: { duration: 0.2, ease: EASE.out },
                           }}
                           transition={layoutT}
-                          className="rounded-[var(--radius-sharp)] border border-warn/60 bg-raised px-2 py-1.5"
+                          className="border border-ink/60 bg-ground-alt px-2 py-1.5"
                         >
-                          <span className="block truncate font-mono text-[10px] leading-4 text-ink">
+                          <span className="block truncate font-sans text-[10px] leading-4 text-ink">
                             {cfg.tasks[reviewIdx].label}
                           </span>
-                          <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.08em] text-warn">
+                          <span className="mt-0.5 block font-sans text-[9px] uppercase tracking-[0.08em] text-muted">
                             awaiting approval
                           </span>
                         </m.div>
                       )}
                     </AnimatePresence>
                     {reviewIdx < 0 && (
-                      <div className="flex h-[46px] items-center justify-center rounded-[var(--radius-sharp)] border border-dashed border-line font-mono text-[9px] uppercase tracking-[0.08em] text-ink-subtle">
+                      <div className="flex h-[46px] items-center justify-center border border-dashed border-line font-sans text-[9px] uppercase tracking-[0.08em] text-muted">
                         no exceptions
                       </div>
                     )}

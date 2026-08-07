@@ -3,7 +3,7 @@
 /**
  * P&L reconciliation demo — SYNTHESIS §4 row 8 (/services/finance-automation).
  * DOM ledger table, tabular-nums, GSAP master timeline: staggered row fade-in,
- * accent highlight bar sweeping row by row, deltas resolving to green 0.00
+ * brand highlight bar sweeping row by row, deltas resolving to green 0.00
  * ticks, two amber mismatches re-ticking to corrected values, "-$1,240 found"
  * badge pop, Net spring count-up + underline draw. Plays ONCE in view with a
  * replay affordance — no loop. Reduced motion: completed reconciled state.
@@ -55,11 +55,11 @@ const nf = new Intl.NumberFormat("en-US", {
 const fmt = (v: number) => nf.format(Object.is(v, -0) ? 0 : v);
 
 type Tone = "idle" | "ok" | "warn";
-const TONE_CLASSES = ["text-ink-subtle", "text-ok", "text-warn"];
+const TONE_CLASSES = ["text-muted", "text-brand", "text-muted"];
 function setTone(el: HTMLElement, tone: Tone) {
   el.classList.remove(...TONE_CLASSES);
   el.classList.add(
-    tone === "ok" ? "text-ok" : tone === "warn" ? "text-warn" : "text-ink-subtle",
+    tone === "ok" ? "text-brand" : tone === "warn" ? "text-muted" : "text-muted",
   );
 }
 
@@ -336,14 +336,14 @@ export default function PnlReconciliation({
   const padX = isCompact ? "px-3" : "px-4";
   const rowPad = isCompact ? "py-1.5" : "py-2";
   const numSize = isCompact ? "text-[11px] leading-4" : "text-[13px] leading-5";
-  const numCls = "font-mono tnum text-right";
-  const labelCls = `font-mono uppercase tracking-[0.08em] ${
+  const numCls = "font-sans tnum text-right";
+  const labelCls = `font-sans uppercase tracking-[0.08em] ${
     isCompact ? "text-[10px]" : "text-[11px]"
   }`;
-  const hdrCls = `font-mono uppercase tracking-[0.08em] text-ink-subtle ${
+  const hdrCls = `font-sans uppercase tracking-[0.08em] text-muted ${
     isCompact ? "text-[9px]" : "text-[10px]"
   }`;
-  const badgeTextCls = `font-mono uppercase tracking-[0.08em] ${
+  const badgeTextCls = `font-sans uppercase tracking-[0.08em] ${
     isCompact ? "text-[10px]" : "text-[11px]"
   }`;
 
@@ -354,9 +354,9 @@ export default function PnlReconciliation({
       <AnimFrame label={ariaLabel} title="ledger · pnl-recon-jul.csv" tone="surface">
         <div className={isCompact ? "pb-3" : "pb-4"}>
           <div className="r-table isolate relative">
-            {/* accent sweep bar (behind row text) */}
+            {/* brand sweep bar (behind row text) */}
             <div
-              className="r-bar pointer-events-none absolute inset-x-0 top-0 -z-10 rounded-[var(--radius-sharp)] border-l-2 border-accent bg-accent/10 opacity-0"
+              className="r-bar pointer-events-none absolute inset-x-0 top-0 -z-10 border-l-2 border-brand bg-brand/10 opacity-0"
             />
 
             {/* column headers */}
@@ -376,40 +376,40 @@ export default function PnlReconciliation({
                 key={row.key}
                 className={`r-row grid ${cols} ${gapX} ${padX} ${rowPad} items-center ${numSize}`}
               >
-                <span className={`${labelCls} text-ink-muted`}>{row.label}</span>
-                <span className={`${numCls} text-ink-muted`}>{fmt(row.bank)}</span>
-                <span className={`r-books ${numCls} text-ink-muted`}>
+                <span className={`${labelCls} text-ink-soft`}>{row.label}</span>
+                <span className={`${numCls} text-ink-soft`}>{fmt(row.bank)}</span>
+                <span className={`r-books ${numCls} text-ink-soft`}>
                   {fmt(row.bank)}
                 </span>
                 <span className="relative flex items-center justify-end gap-1.5">
                   {row.mismatch && (
-                    <span className="r-flash pointer-events-none absolute -inset-x-1.5 -inset-y-0.5 rounded-[var(--radius-sharp)] bg-warn/15 opacity-0" />
+                    <span className="r-flash pointer-events-none absolute -inset-x-1.5 -inset-y-0.5 bg-ground-alt/15 opacity-0" />
                   )}
-                  <span className={`r-delta-num ${numCls} text-ok`}>{fmt(0)}</span>
-                  <span className="r-tick inline-block font-mono text-ok">✓</span>
+                  <span className={`r-delta-num ${numCls} text-brand`}>{fmt(0)}</span>
+                  <span className="r-tick inline-block font-sans text-brand">✓</span>
                 </span>
               </div>
             ))}
 
-            {/* Net — settles last, accent underline draws in */}
+            {/* Net — settles last, brand underline draws in */}
             <div
-              className={`r-row relative grid ${cols} ${gapX} ${padX} ${rowPad} items-center border-t border-line-strong ${numSize} font-medium`}
+              className={`r-row relative grid ${cols} ${gapX} ${padX} ${rowPad} items-center border-t border-ink ${numSize} font-medium`}
             >
-              <span className="r-underline pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent" />
+              <span className="r-underline pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand" />
               <span className={`${labelCls} text-ink`}>Net</span>
               <span className={`r-bank ${numCls} text-ink`}>{fmt(netTotal)}</span>
               <span className={`r-books ${numCls} text-ink`}>{fmt(netTotal)}</span>
               <span className="relative flex items-center justify-end gap-1.5">
-                <span className={`r-delta-num ${numCls} text-ok`}>{fmt(0)}</span>
-                <span className="r-tick inline-block font-mono text-ok">✓</span>
+                <span className={`r-delta-num ${numCls} text-brand`}>{fmt(0)}</span>
+                <span className="r-tick inline-block font-sans text-brand">✓</span>
               </span>
             </div>
           </div>
 
           {/* finding badge */}
           <div className={`flex ${padX} ${isCompact ? "pt-2.5" : "pt-3"}`}>
-            <span className="r-badge inline-flex items-center gap-2 rounded-[var(--radius-sharp)] border border-line-strong border-l-2 border-l-accent bg-raised px-2.5 py-1.5">
-              <span className={`${badgeTextCls} text-accent`}>▸</span>
+            <span className="r-badge inline-flex items-center gap-2 border border-ink border-l-2 border-l-brand bg-ground-alt px-2.5 py-1.5">
+              <span className={`${badgeTextCls} text-brand`}>▸</span>
               <span className={`${badgeTextCls} tnum text-ink`}>
                 -$1,240 found in Software spend
               </span>
@@ -427,7 +427,7 @@ export default function PnlReconciliation({
             onClick={onReplay}
             disabled={phase !== "done"}
             aria-label="Replay the reconciliation demo"
-            className="mono-label cursor-pointer rounded-[var(--radius-sharp)] border border-line px-2.5 py-1.5 text-ink-muted transition-colors duration-150 ease-[var(--ease-out-industrial)] hover:border-line-strong hover:text-ink active:translate-y-px disabled:cursor-default disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink-muted"
+            className="label cursor-pointer border border-line px-2.5 py-1.5 text-ink-soft transition-colors duration-150 ease-[var(--ease-brand)] hover:border-ink hover:text-ink active:translate-y-px disabled:cursor-default disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink-soft"
           >
             {phase === "playing" ? "reconciling…" : "↺ replay"}
           </button>

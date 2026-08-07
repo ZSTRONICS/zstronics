@@ -64,7 +64,7 @@ export function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="hairline-b sticky top-0 z-50 bg-canvas/96 supports-[backdrop-filter]:bg-canvas/92">
+    <header className="hairline-b sticky top-0 z-50 bg-ground/96 supports-[backdrop-filter]:bg-ground/92">
       <nav
         ref={navRef}
         aria-label="Main"
@@ -72,7 +72,7 @@ export function Header() {
       >
         <Link
           href="/"
-          className="rounded-[var(--radius-sharp)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+          className="focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
           aria-label="ZSTronics — home"
         >
           <LogoMark />
@@ -92,16 +92,16 @@ export function Header() {
                   aria-expanded={megaOpen}
                   aria-controls={megaId}
                   onClick={() => setMegaOpen((v) => !v)}
-                  className={`flex cursor-pointer items-center gap-1.5 px-3 py-2 text-[0.9375rem] transition-colors duration-150 rounded-[var(--radius-sharp)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
+                  className={`flex cursor-pointer items-center gap-1.5 px-3 py-2 text-[0.9375rem] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
                     isActive(item.href) || megaOpen
                       ? "text-ink"
-                      : "text-ink-muted hover:text-ink"
+                      : "text-ink-soft hover:text-ink"
                   }`}
                 >
                   {item.label}
                   <span
                     aria-hidden
-                    className={`mono-label transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`}
+                    className={`label transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`}
                   >
                     ▾
                   </span>
@@ -115,21 +115,21 @@ export function Header() {
                   onMouseLeave={scheduleCloseMega}
                   onClick={() => setMegaOpen(false)}
                 >
-                  <div className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-6">
+                  <div className="border border-ink bg-ground p-6">
                     <div className="max-h-[min(70vh,34rem)] overflow-auto pr-1">
                       <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                         {serviceClusters.map((cluster) => (
                           <div key={cluster.id}>
-                            <p className="mono-label mb-3 text-ink-subtle">{cluster.label}</p>
+                            <p className="label mb-3 text-muted">{cluster.label}</p>
                             <ul className="space-y-1.5">
                               {cluster.services.map((s) => (
                                 <li key={s.slug}>
                                   <Link
                                     href={`/services/${s.slug}`}
-                                    className={`block py-1 text-sm transition-colors duration-150 rounded-[var(--radius-sharp)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
+                                    className={`block py-1 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
                                       pathname === `/services/${s.slug}`
-                                        ? "text-accent"
-                                        : "text-ink-muted hover:text-ink"
+                                        ? "text-brand"
+                                        : "text-ink-soft hover:text-ink"
                                     }`}
                                   >
                                     {s.label}
@@ -144,7 +144,7 @@ export function Header() {
                     <div className="hairline-t mt-5 pt-4">
                       <Link
                         href="/services"
-                        className="mono-label text-accent hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                        className="label text-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
                       >
                         All 15 services →
                       </Link>
@@ -158,15 +158,15 @@ export function Header() {
                   href={item.href}
                   onClick={() => setMegaOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`relative px-3 py-2 text-[0.9375rem] transition-colors duration-150 rounded-[var(--radius-sharp)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
-                    isActive(item.href) ? "text-ink" : "text-ink-muted hover:text-ink"
+                  className={`relative px-3 py-2 text-[0.9375rem] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
+                    isActive(item.href) ? "text-ink" : "text-ink-soft hover:text-ink"
                   }`}
                 >
                   {item.label}
                   {isActive(item.href) && (
                     <span
                       aria-hidden
-                      className="absolute inset-x-3 -bottom-[1px] h-px bg-accent"
+                      className="absolute inset-x-3 -bottom-[1px] h-px bg-brand"
                     />
                   )}
                 </Link>

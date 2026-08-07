@@ -25,10 +25,10 @@ import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 /* ─── scene vocabulary ───────────────────────────────────────────────────── */
 
 export const CLUSTERS = [
-  { key: "sops", label: "SOPs", cssVar: "--color-accent", dot: "bg-accent", ax: 0.36, ay: 0.34 },
-  { key: "clients", label: "Clients", cssVar: "--color-ok", dot: "bg-ok", ax: 0.66, ay: 0.32 },
-  { key: "automations", label: "Automations", cssVar: "--color-warn", dot: "bg-warn", ax: 0.64, ay: 0.68 },
-  { key: "knowledge", label: "Knowledge", cssVar: "--color-ink-muted", dot: "bg-ink-muted", ax: 0.36, ay: 0.7 },
+  { key: "sops", label: "SOPs", cssVar: "--color-brand", dot: "bg-brand", ax: 0.36, ay: 0.34 },
+  { key: "clients", label: "Clients", cssVar: "--color-brand", dot: "bg-brand", ax: 0.66, ay: 0.32 },
+  { key: "automations", label: "Automations", cssVar: "--color-muted", dot: "bg-ground-alt", ax: 0.64, ay: 0.68 },
+  { key: "knowledge", label: "Knowledge", cssVar: "--color-ink-soft", dot: "bg-muted", ax: 0.36, ay: 0.7 },
 ] as const;
 
 export const SOURCES = [
@@ -165,7 +165,7 @@ function createSim(variant: "full" | "compact", w: number, h: number, host: Elem
   for (let q = 0; q <= 40; q++) {
     inkLUT.push(`rgba(${inkRgb[0]},${inkRgb[1]},${inkRgb[2]},${(q / 80).toFixed(4)})`);
   }
-  const [mr, mg, mb] = cssRgb(host, "--color-ink-muted");
+  const [mr, mg, mb] = cssRgb(host, "--color-ink-soft");
 
   const sim: Sim = {
     w,
@@ -759,7 +759,7 @@ export default function BrainScene({ variant = "full", onReady }: BrainSceneProp
     return () => cancelAnimationFrame(raf);
   }, [running, reduced]);
 
-  const labelCls = "pointer-events-none absolute font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted";
+  const labelCls = "pointer-events-none absolute font-sans text-[10px] uppercase tracking-[0.08em] text-ink-soft";
 
   return (
     <div ref={slotRef} aria-hidden className="absolute inset-0">
@@ -783,7 +783,7 @@ export default function BrainScene({ variant = "full", onReady }: BrainSceneProp
         {CLUSTERS.map((c) => (
           <span
             key={c.key}
-            className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted"
+            className="flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.08em] text-ink-soft"
           >
             <span className={`size-1.5 rounded-full ${c.dot}`} />
             {c.label}

@@ -29,22 +29,22 @@ export default function MobileHome() {
         </Button>
       </div>
 
-      <section className="paper-frame mt-7 bg-raised p-4">
-        <p className="mono-label text-accent">Trust snapshot</p>
+      <section className="rule-frame mt-7 bg-ground-alt p-4">
+        <p className="label text-brand">Trust snapshot</p>
         <div className="mt-3 space-y-2.5">
           {homeStats.map((stat, idx) => (
-            <p key={stat.label} className="text-sm text-ink-muted">
+            <p key={stat.label} className="text-sm text-ink-soft">
               <span className="inline-flex items-center gap-1.5">
-                <Glyph name={trustIcons[idx] ?? "check"} className="size-3.5 text-accent" />
-                <span className="tnum font-medium text-accent">{stat.value}</span>
+                <Glyph name={trustIcons[idx] ?? "check"} className="size-3.5 text-brand" />
+                <span className="tnum font-medium text-brand">{stat.value}</span>
               </span>
               <span> · {stat.label}</span>
             </p>
           ))}
         </div>
         <div className="mt-4 border-t border-line pt-3">
-          <p className="mono-label text-ink-subtle">Before build starts</p>
-          <ul className="mt-2 space-y-1.5 text-sm text-ink-muted">
+          <p className="label text-muted">Before build starts</p>
+          <ul className="mt-2 space-y-1.5 text-sm text-ink-soft">
             <li>• fixed quote + acceptance checks</li>
             <li>• approval gates for risky actions</li>
             <li>• handover runbook for your team</li>
@@ -52,7 +52,7 @@ export default function MobileHome() {
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-8 p-4">
+      <section className="rule-t  mt-8 p-4">
         <SectionHeading
           eyebrow="Start here"
           title="Pick your first workflow"
@@ -61,8 +61,8 @@ export default function MobileHome() {
         <div className="mt-4 border-t border-line">
           {serviceClusters.map((cluster) => (
             <div key={cluster.id} className="spec-row py-4">
-              <p className="mono-label text-accent">{cluster.label}</p>
-              <p className="mono-label mt-2.5 text-ink-subtle">
+              <p className="label text-brand">{cluster.label}</p>
+              <p className="label mt-2.5 text-muted">
                 {servicesByCluster(cluster.id)
                   .slice(0, 3)
                   .map((service) => service.name)
@@ -73,8 +73,8 @@ export default function MobileHome() {
         </div>
       </section>
 
-      <section className="section-band section-band--right mt-12 p-4">
-        <p className="mono-label text-accent">{homePricingTeaser.kicker}</p>
+      <section className="rule-t  mt-12 p-4">
+        <p className="label text-brand">{homePricingTeaser.kicker}</p>
         <h2 className="mt-2 text-xl font-semibold text-ink">{homePricingTeaser.heading}</h2>
         <div className="mt-4">
           <InfographicRail
@@ -88,10 +88,10 @@ export default function MobileHome() {
             ]}
           />
         </div>
-        <p className="mt-3 text-sm text-ink-subtle">{homePricingTeaser.deRisk}</p>
+        <p className="mt-3 text-sm text-muted">{homePricingTeaser.deRisk}</p>
       </section>
 
-      <section className="section-band section-band--left mt-9 p-4">
+      <section className="rule-t  mt-9 p-4">
         <SectionHeading
           eyebrow="Live proof"
           title="See each build execute"
@@ -105,7 +105,7 @@ export default function MobileHome() {
         </figure>
       </section>
 
-      <section className="section-band section-band--center mt-12 p-4">
+      <section className="rule-t  mt-12 p-4">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">FAQ</h2>
         <div className="mt-3 border-t border-line">
           {homeFaq.slice(0, 3).map((item) => (
@@ -114,10 +114,10 @@ export default function MobileHome() {
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-9 p-4">
-        <p className="mono-label text-accent">{homeFinalCta.kicker}</p>
+      <section className="rule-t  mt-9 p-4">
+        <p className="label text-brand">{homeFinalCta.kicker}</p>
         <h2 className="mt-2 text-xl font-semibold text-ink">{homeFinalCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{homeFinalCta.body}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{homeFinalCta.body}</p>
         <div className="mt-4 flex flex-col gap-2">
           <Button href={homeFinalCta.primaryCta.href} className="min-h-11 w-full">
             {homeFinalCta.primaryCta.label}

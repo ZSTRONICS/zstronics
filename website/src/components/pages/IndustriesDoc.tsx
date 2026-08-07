@@ -25,7 +25,7 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
           <section
             key={industry.id}
             id={industry.id}
-            className="section-band section-band--left scroll-mt-24 pt-6"
+            className="rule-t  scroll-mt-24 pt-6"
           >
             <div
               className={
@@ -33,8 +33,8 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
               }
             >
               <div>
-                <p className="mono-label flex items-center gap-2 text-ink-subtle">
-                  <Glyph name={industry.icon} className="size-4 text-accent" />
+                <p className="label flex items-center gap-2 text-muted">
+                  <Glyph name={industry.icon} className="size-4 text-brand" />
                   Sector {String(idx + 1).padStart(2, "0")}
                 </p>
                 <h2
@@ -44,37 +44,37 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
                 >
                   {industry.name}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   {industry.who}
                 </p>
 
                 <div className="margin-note mt-5">
-                  <p className="mono-label text-ink-subtle">Reference figure</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                  <p className="label text-muted">Reference figure</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
                     {industry.metric}
                   </p>
                 </div>
               </div>
 
               <div className={compact ? "mt-6" : ""}>
-                <p className="leading-relaxed text-ink-muted">{industry.pain}</p>
+                <p className="leading-relaxed text-ink-soft">{industry.pain}</p>
 
-                <p className="mono-label mt-6 text-ink-subtle">What we ship first</p>
+                <p className="label mt-6 text-muted">What we ship first</p>
                 <div className="mt-3 border-t border-line">
                   {industry.builds.map((build) => (
                     <article key={build.title} className="spec-row py-4">
                       <h3 className="text-base font-semibold text-ink">{build.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
                         {build.body}
                       </p>
-                      <p className="mono-label mt-2.5 text-ink-subtle">
+                      <p className="label mt-2.5 text-muted">
                         {build.tools.join(" · ")}
                       </p>
                     </article>
                   ))}
                 </div>
 
-                <p className="mono-label mt-6 text-ink-subtle">Services in play</p>
+                <p className="label mt-6 text-muted">Services in play</p>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
                   {industry.services.map((slug) => {
                     const service = getService(slug);
@@ -83,7 +83,7 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
                       <li key={slug}>
                         <Link
                           href={`/services/${slug}`}
-                          className="mono-label inline-flex min-h-9 items-center rounded-[var(--radius-sharp)] border border-line px-2.5 py-1.5 text-ink-muted transition-colors duration-200 ease-[var(--ease-out-industrial)] hover:border-line-strong hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                          className="label inline-flex min-h-9 items-center border border-line px-2.5 py-1.5 text-ink-soft transition-colors duration-200 ease-[var(--ease-brand)] hover:border-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
                         >
                           {service.name}
                         </Link>
@@ -97,13 +97,13 @@ export function IndustriesDoc({ compact = false }: { compact?: boolean }) {
         ))}
       </div>
 
-      <section className="section-band section-band--left mt-14 pt-6">
+      <section className="rule-t  mt-14 pt-6">
         <h2
           className={`font-semibold tracking-display text-ink ${compact ? "text-xl" : "text-2xl"}`}
         >
           {industriesCta.heading}
         </h2>
-        <p className="mt-2 max-w-2xl leading-relaxed text-ink-muted">
+        <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
           {industriesCta.body}
         </p>
         <div className={`mt-6 flex gap-3 ${compact ? "flex-col" : "flex-wrap"}`}>

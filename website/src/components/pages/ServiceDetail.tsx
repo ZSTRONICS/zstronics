@@ -53,10 +53,10 @@ export function ServiceDetail({
 
       <section className="mt-8">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-          <Glyph name="spark" className="size-5 text-accent" />
+          <Glyph name="spark" className="size-5 text-brand" />
           Delivery blueprint
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           Visual summary of what this build includes from quote to handover.
         </p>
         <div className="mt-4">
@@ -93,23 +93,23 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
+      <section className="rule-t  mt-12 pt-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-          <Glyph name="chart" className="size-5 text-accent" />
+          <Glyph name="chart" className="size-5 text-brand" />
           {service.problem.heading}
         </h2>
         <div className="mt-4 space-y-4">
           {service.problem.body.slice(0, 2).map((p) => (
-            <p key={p} className="leading-relaxed text-ink-muted">
+            <p key={p} className="leading-relaxed text-ink-soft">
               {p}
             </p>
           ))}
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
+      <section className="rule-t  mt-12 pt-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-          <Glyph name="flow" className="size-5 text-accent" />
+          <Glyph name="flow" className="size-5 text-brand" />
           {service.build.heading}
         </h2>
         <div className="mt-6 border-t border-line">
@@ -117,39 +117,39 @@ export function ServiceDetail({
             <article key={item.title} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
               <h3 className="text-base font-semibold text-ink">{item.title}</h3>
               <div>
-                <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
-                <p className="mono-label mt-2.5 text-ink-subtle">{item.tools.join(" · ")}</p>
+                <p className="text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                <p className="label mt-2.5 text-muted">{item.tools.join(" · ")}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
-        <p className="mono-label inline-flex items-center gap-1.5 text-accent"><Glyph name="chart" className="size-4" /> ROI math</p>
+      <section className="rule-t  mt-12 pt-6">
+        <p className="label inline-flex items-center gap-1.5 text-brand"><Glyph name="chart" className="size-4" /> ROI math</p>
         <div className="margin-note mt-3">
           <p className="font-medium tnum text-ink">{service.roiMath.line}</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{service.roiMath.note}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{service.roiMath.note}</p>
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="spark" className="size-5 text-accent" /> How this ships</h2>
+      <section className="rule-t  mt-12 pt-6">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="spark" className="size-5 text-brand" /> How this ships</h2>
         <div className="mt-6 border-t border-line">
           {service.process.slice(0, 3).map((step) => (
             <article key={step.step} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
-              <p className="mono-label text-ink-subtle">{step.week}</p>
+              <p className="label text-muted">{step.week}</p>
               <div>
                 <h3 className="text-base font-semibold text-ink">{step.step}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.deliverable}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.deliverable}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="check" className="size-5 text-accent" /> FAQ</h2>
+      <section className="rule-t  mt-12 pt-6">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="check" className="size-5 text-brand" /> FAQ</h2>
         <div className="mt-3 border-t border-line">
           {service.faq.slice(0, 4).map((item) => (
             <FaqItem key={item.q} q={item.q} a={item.a} />
@@ -157,9 +157,9 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
+      <section className="mt-12 border border-ink bg-ground-alt p-5">
         <h2 className="text-xl font-semibold text-ink">{service.cta.primary}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           Fill this quick form and we’ll send a fixed written quote for this exact build.
         </p>
         <div className="mt-6">

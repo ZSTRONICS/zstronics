@@ -138,13 +138,13 @@ export function HomeAnimationScrollShowcase({
 
   return (
     <section
-      className="rounded-[var(--radius-panel)] border border-line-strong bg-panel"
+      className="border border-ink bg-ground-alt"
       aria-label="Interactive animation showcase"
     >
       <div className={`hairline-b flex items-center justify-between gap-3 ${compact ? "px-3 py-2.5" : "px-4 py-3 sm:px-5"}`}>
         <div>
-          <p className="mono-label text-ink-subtle">Demo Showcase</p>
-          <p className={`${compact ? "mt-0.5 text-xs" : "mt-1 text-sm"} text-ink-muted`}>{active.note}</p>
+          <p className="label text-muted">Demo Showcase</p>
+          <p className={`${compact ? "mt-0.5 text-xs" : "mt-1 text-sm"} text-ink-soft`}>{active.note}</p>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -152,11 +152,11 @@ export function HomeAnimationScrollShowcase({
             onClick={() => step(-1)}
             aria-label="Previous animation"
             disabled={isSwitching}
-            className="rounded-[var(--radius-sharp)] border border-line px-2 py-1 text-xs text-ink-subtle transition-colors hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className="border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
           >
             Prev
           </button>
-          <div className="tnum font-mono text-xs text-ink-subtle">
+          <div className="tnum font-sans text-xs text-muted">
             {String(index + 1).padStart(2, "0")} / {String(SHOWCASE.length).padStart(2, "0")}
           </div>
           <button
@@ -164,7 +164,7 @@ export function HomeAnimationScrollShowcase({
             onClick={() => step(1)}
             aria-label="Next animation"
             disabled={isSwitching}
-            className="rounded-[var(--radius-sharp)] border border-line px-2 py-1 text-xs text-ink-subtle transition-colors hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className="border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
           >
             Next
           </button>
@@ -184,14 +184,14 @@ export function HomeAnimationScrollShowcase({
       >
         <div
           key={`purpose-${index}`}
-          className={`pointer-events-none absolute top-12 right-3 z-[120] w-auto max-w-[min(82%,26rem)] rounded-[var(--radius-panel)] border border-accent bg-surface px-3 py-2 sm:top-3 sm:max-w-[min(86%,30rem)] ${compact ? "animate-[showcasePurposePop_1600ms_var(--ease-out-industrial)_forwards]" : "animate-[showcasePurposePop_2000ms_var(--ease-out-industrial)_forwards]"}`}
+          className={`pointer-events-none absolute top-12 right-3 z-[120] w-auto max-w-[min(82%,26rem)] border border-brand bg-ground px-3 py-2 sm:top-3 sm:max-w-[min(86%,30rem)] ${compact ? "animate-[showcasePurposePop_1600ms_var(--ease-brand)_forwards]" : "animate-[showcasePurposePop_2000ms_var(--ease-brand)_forwards]"}`}
           aria-live="polite"
         >
-          <p className="mono-label text-accent">Use case</p>
+          <p className="label text-brand">Use case</p>
           <p className="mt-0.5 text-xs sm:text-sm font-medium text-ink">{active.label}: {active.note}</p>
         </div>
         <div
-          className={`${compact ? "p-3" : "p-4 pt-14 sm:p-5 sm:pt-14"} transition-opacity duration-300 ease-[var(--ease-out-industrial)] ${isSwitching ? "opacity-80" : "opacity-100"}`}
+          className={`${compact ? "p-3" : "p-4 pt-14 sm:p-5 sm:pt-14"} transition-opacity duration-300 ease-[var(--ease-brand)] ${isSwitching ? "opacity-80" : "opacity-100"}`}
         >
           <ServiceAnimation key={active.key} animation={active.key} variant={compact ? "compact" : "full"} className="w-full" />
         </div>
@@ -206,16 +206,16 @@ export function HomeAnimationScrollShowcase({
               disabled={isSwitching}
               className={
                 i === index
-                  ? "mono-label rounded-[var(--radius-sharp)] border border-accent bg-accent/15 px-2 py-1 text-accent disabled:opacity-55"
-                  : "mono-label rounded-[var(--radius-sharp)] border border-line bg-canvas/75 px-2 py-1 text-ink-subtle transition-colors hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+                  ? "label border border-brand bg-brand/15 px-2 py-1 text-brand disabled:opacity-55"
+                  : "label border border-line bg-ground/75 px-2 py-1 text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
               }
             >
               {item.label}
             </button>
           ))}
         </div>
-        <div className={`pointer-events-none absolute ${compact ? "right-3 bottom-3 px-2 py-0.5" : "right-4 bottom-4 px-2.5 py-1"} rounded-[var(--radius-sharp)] border border-line bg-raised`}>
-          <p className="mono-label text-ink-subtle">Swipe left/right or use Prev/Next · {active.label}</p>
+        <div className={`pointer-events-none absolute ${compact ? "right-3 bottom-3 px-2 py-0.5" : "right-4 bottom-4 px-2.5 py-1"} border border-line bg-ground-alt`}>
+          <p className="label text-muted">Swipe left/right or use Prev/Next · {active.label}</p>
         </div>
       </div>
     </section>

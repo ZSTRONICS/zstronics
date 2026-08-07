@@ -174,7 +174,7 @@ const DROPD = 0.5; // sideways ejection
 const ARC = DUR.demo; // neck → booked stack (MotionPath arc)
 
 const MONO: React.CSSProperties = {
-  fontFamily: "var(--font-mono)",
+  fontFamily: "var(--font-sans)",
   letterSpacing: "0.08em",
 };
 
@@ -517,7 +517,7 @@ export default function FunnelAnimation({
       title="funnel · speed-to-lead.live"
       className={className}
     >
-      <div ref={rootRef} className="graph-grid">
+      <div ref={rootRef} className="">
         <svg viewBox={G.vb} className="block h-auto w-full">
           {/* funnel stages — tone fill + hairline stroke (self-draws in intro) */}
           {G.stages.map((s) => (
@@ -525,7 +525,7 @@ export default function FunnelAnimation({
               key={`f-${s.label}`}
               className="fn-stagefill"
               d={trap(s)}
-              fill="var(--color-raised)"
+              fill="var(--color-ground-alt)"
               opacity={0.5}
             />
           ))}
@@ -536,7 +536,7 @@ export default function FunnelAnimation({
               d={trap(s)}
               pathLength={1}
               fill="none"
-              stroke="var(--color-line-strong)"
+              stroke="var(--color-ink)"
               strokeWidth={1}
               style={{ strokeDasharray: "1 1" }}
             />
@@ -551,11 +551,11 @@ export default function FunnelAnimation({
               y={s.labelY}
               textAnchor="middle"
               fontSize={G.fs.label}
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
               style={MONO}
             >
               {s.label}
-              <tspan dx={G.fs.label * 0.55} fill="var(--color-ink-subtle)">
+              <tspan dx={G.fs.label * 0.55} fill="var(--color-muted)">
                 ·
               </tspan>
               <tspan
@@ -576,7 +576,7 @@ export default function FunnelAnimation({
             y={G.d1Label.y}
             textAnchor="start"
             fontSize={G.fs.drop}
-            fill="var(--color-warn)"
+            fill="var(--color-muted)"
             style={MONO}
           >
             {`−${T.d1}`}
@@ -587,7 +587,7 @@ export default function FunnelAnimation({
             y={G.d2Label.y}
             textAnchor="end"
             fontSize={G.fs.drop}
-            fill="var(--color-warn)"
+            fill="var(--color-muted)"
             style={MONO}
           >
             {`−${T.d2}`}
@@ -601,7 +601,7 @@ export default function FunnelAnimation({
               y1={G.badge.leadY}
               x2={G.badge.x}
               y2={G.badge.leadY}
-              stroke="var(--color-line-strong)"
+              stroke="var(--color-ink)"
               strokeWidth={1}
               strokeDasharray="3 3"
             />
@@ -612,8 +612,8 @@ export default function FunnelAnimation({
                 width={G.badge.w}
                 height={G.badge.h}
                 rx={2}
-                fill="var(--color-raised)"
-                stroke="var(--color-line-strong)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-ink)"
               />
               <text
                 x={G.badge.x + G.badge.w / 2}
@@ -621,7 +621,7 @@ export default function FunnelAnimation({
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontSize={G.fs.badge}
-                fill="var(--color-accent)"
+                fill="var(--color-brand)"
                 style={MONO}
               >
                 {"REPLY < 60S"}
@@ -635,7 +635,7 @@ export default function FunnelAnimation({
               x={G.stack.x0}
               y={G.stack.titleY}
               fontSize={G.fs.title}
-              fill="var(--color-ink-subtle)"
+              fill="var(--color-muted)"
               style={MONO}
             >
               BOOKED
@@ -645,7 +645,7 @@ export default function FunnelAnimation({
               y1={G.stack.ruleY}
               x2={G.stack.x1}
               y2={G.stack.ruleY}
-              stroke="var(--color-line-strong)"
+              stroke="var(--color-ink)"
               strokeWidth={1}
             />
             {slots.map((slot, r) => (
@@ -672,7 +672,7 @@ export default function FunnelAnimation({
                     d="M0,4.5 L3,7.5 L8.5,0.5"
                     pathLength={1}
                     fill="none"
-                    stroke="var(--color-ok)"
+                    stroke="var(--color-brand)"
                     strokeWidth={1.5}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -684,7 +684,7 @@ export default function FunnelAnimation({
                   x={G.stack.x0 + 18}
                   y={rowY}
                   fontSize={G.fs.slot}
-                  fill="var(--color-ink-muted)"
+                  fill="var(--color-ink-soft)"
                   style={MONO}
                 >
                   {slot}
@@ -702,8 +702,8 @@ export default function FunnelAnimation({
                 width={G.chip.w}
                 height={G.chip.h}
                 rx={2}
-                fill="var(--color-raised)"
-                stroke="var(--color-line-strong)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-ink)"
               />
               <text
                 x={G.chip.xs[s]}
@@ -711,7 +711,7 @@ export default function FunnelAnimation({
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontSize={G.fs.chip}
-                fill="var(--color-ink-muted)"
+                fill="var(--color-ink-soft)"
                 style={MONO}
               >
                 {label}
@@ -728,7 +728,7 @@ export default function FunnelAnimation({
               cx={0}
               cy={0}
               r={G.dotR}
-              fill="var(--color-accent)"
+              fill="var(--color-brand)"
               opacity={0}
             />
           ))}

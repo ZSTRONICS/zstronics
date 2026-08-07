@@ -20,7 +20,7 @@ export default function MobileAboutPage() {
       </section>
       <div className="mt-5 space-y-3">
         {aboutStory.paragraphs.slice(0, 2).map((line) => (
-          <p key={line} className="text-sm leading-relaxed text-ink-muted">
+          <p key={line} className="text-sm leading-relaxed text-ink-soft">
             {line}
           </p>
         ))}
@@ -30,9 +30,9 @@ export default function MobileAboutPage() {
         <SectionHeading eyebrow={aboutRefusals.kicker} title={aboutRefusals.heading} />
         <div className="mt-3 space-y-2.5">
           {aboutRefusals.items.slice(0, 3).map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
+            <article key={item.title} className="border border-line bg-ground p-4">
               <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
           ))}
         </div>
@@ -41,10 +41,10 @@ export default function MobileAboutPage() {
         </Button>
       </section>
 
-      <section className="mt-8 rounded-[var(--radius-panel)] border border-line-strong bg-panel p-4">
-        <p className="mono-label text-accent">{founderCta.kicker}</p>
+      <section className="mt-8 border border-ink bg-ground-alt p-4">
+        <p className="label text-brand">{founderCta.kicker}</p>
         <h2 className="mt-2 text-lg font-semibold text-ink">{founderCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{founderCta.body}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{founderCta.body}</p>
         <div className="mt-4 flex flex-col gap-2">
           <Button href={founderCta.primaryCta.href} className="min-h-11 w-full">
             {founderCta.primaryCta.label}

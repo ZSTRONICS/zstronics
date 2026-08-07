@@ -32,7 +32,7 @@ pnpm test         # vitest (rate-limit, schemas, flow engine, jsonld)
 
 ## Non-negotiables (digest — full law in the skills)
 
-- "Engineering paper": the page reads as a technical document. Warm paper `#F5F3ED`, ink `#14161A`, ONE accent `#C2410C` rust, hairline rules, graph-paper grid, mono figure labels, radius 0–2px, asymmetric layout. Depth comes from rule weight and paper tone — **no shadows, ever**. Dark surfaces only inside `.screen-frame` around tool-authentic demos. No purple, no gradients, no glassmorphism, no glow, no emoji icons, no centered-hero-plus-3-cards, no stock imagery.
+- **The brand system is `website/design_handoff_zstronics_brand/` (2C Pinwheel) — final, client-delivered, never invent a value.** Signal Blue `#1B4DB1` (one primary action per screen), ink `#201E1D`, ground `#F3F2F2`, alert red `#EC3013` for negatives only. **Archivo only — no monospace.** Radius 0 everywhere. 2px ink rules between sections, 1px `#D6D4D2` inside cards; card grids use `gap: 2px` over ink (`.ink-grid`), never `divide-x`. No shadows, no gradients, no green, everything flush left, B&W photography only, no spinners.
 - Copy: specific nouns and numbers; banned-word blacklist enforced by grep (see zst-copy skill).
 - Animation: transform/opacity only, reduced-motion = completed state, deterministic first paint, IO-gated, ≤1 canvas loop live.
 - Every interactive element: 6 states + visible focus ring. WCAG 2.2 AA minimum.

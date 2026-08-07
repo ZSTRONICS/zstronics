@@ -97,7 +97,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
         hint="Name the tools you use and the task you hate — that’s all we need to start."
       />
       {formError && (
-        <p role="alert" className="border border-err/40 bg-err/10 px-4 py-3 text-sm text-ink rounded-[var(--radius-sharp)]">
+        <p role="alert" className="border border-alert/40 bg-alert/10 px-4 py-3 text-sm text-ink">
           {formError}
         </p>
       )}

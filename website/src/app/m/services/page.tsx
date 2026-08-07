@@ -40,7 +40,7 @@ export default function MobileServicesPage() {
         />
       </section>
 
-      <section className="section-band section-band--left mt-8 p-4">
+      <section className="rule-t  mt-8 p-4">
         <SectionHeading
           eyebrow="How builds are wired"
           title="Runtime + common patterns"
@@ -48,29 +48,29 @@ export default function MobileServicesPage() {
         />
         <div className="mt-4 space-y-3">
           {aiToolchain.slice(0, 4).map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-3.5">
-              <p className="mono-label inline-flex items-center gap-1.5 text-accent">
+            <article key={item.title} className="border border-line bg-ground p-3.5">
+              <p className="label inline-flex items-center gap-1.5 text-brand">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
               </p>
               <h2 className="mt-1.5 text-base font-semibold text-ink">{item.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-band section-band--right mt-9 p-4">
+      <section className="rule-t  mt-9 p-4">
         <SectionHeading eyebrow="Common patterns" title="Pre-scoped AI workflows" />
         <div className="mt-4 space-y-3">
           {agenticPatterns.slice(0, 3).map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-3.5">
-              <p className="mono-label inline-flex items-center gap-1.5 text-accent">
+            <article key={item.title} className="border border-line bg-ground p-3.5">
+              <p className="label inline-flex items-center gap-1.5 text-brand">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
               </p>
               <h2 className="mt-1.5 text-base font-semibold text-ink">{item.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
             </article>
           ))}
         </div>
@@ -78,10 +78,10 @@ export default function MobileServicesPage() {
 
       <div className="mt-9 space-y-4">
         {serviceClusters.map((cluster) => (
-          <section key={cluster.id} className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-4">
+          <section key={cluster.id} className="border border-ink bg-ground p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="mono-label inline-flex items-center gap-1.5 text-accent">
+                <p className="label inline-flex items-center gap-1.5 text-brand">
                   <Glyph name={clusterMeta[cluster.id].glyph} className="size-4" />
                   {clusterMeta[cluster.id].label}
                 </p>
@@ -92,9 +92,9 @@ export default function MobileServicesPage() {
             <ul className="mt-3 space-y-2">
               {servicesByCluster(cluster.id).map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/services/${service.slug}`} className="block rounded-[var(--radius-sharp)] border border-line px-3 py-2 text-sm text-ink-muted hover:text-ink">
+                  <Link href={`/services/${service.slug}`} className="block border border-line px-3 py-2 text-sm text-ink-soft hover:text-ink">
                     <span className="inline-flex items-center gap-2">
-                      <span className="inline-flex rounded-[var(--radius-sharp)] border border-line bg-raised p-1 text-accent">
+                      <span className="inline-flex border border-line bg-ground-alt p-1 text-brand">
                         <Glyph name={clusterMeta[cluster.id].glyph} className="size-3.5" />
                       </span>
                       <span>{service.name}</span>

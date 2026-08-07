@@ -23,18 +23,12 @@ export function InfographicRail({
   const feature = emphasis === "feature";
 
   return (
-    <div
-      className={`grid divide-line border-y border-line ${
-        compact
-          ? "grid-cols-2 divide-x divide-y [&>*:nth-child(-n+2)]:border-t-0 [&>*:nth-child(2n)]:border-r-0"
-          : "divide-y md:grid-cols-4 md:divide-x md:divide-y-0"
-      }`}
-    >
+    <div className={`ink-grid ${compact ? "grid-cols-2" : "md:grid-cols-4"}`}>
       {items.map((item) => (
         <article key={`${item.label}-${item.value}`} className={feature ? "p-4" : "p-3"}>
           <div className="flex items-center justify-between gap-2">
-            <p className="mono-label text-ink-subtle">{item.label}</p>
-            <Glyph name={item.icon} className={`text-accent ${feature ? "size-5" : "size-4"}`} />
+            <p className="label text-muted">{item.label}</p>
+            <Glyph name={item.icon} className={`text-brand ${feature ? "size-5" : "size-4"}`} />
           </div>
           <p
             className={`tnum font-semibold tracking-display text-ink ${
@@ -45,7 +39,7 @@ export function InfographicRail({
           </p>
           {item.detail && (
             <p
-              className={`leading-relaxed text-ink-muted ${feature ? "mt-2 text-sm" : "mt-1 text-xs"}`}
+              className={`leading-relaxed text-ink-soft ${feature ? "mt-2 text-sm" : "mt-1 text-xs"}`}
             >
               {item.detail}
             </p>

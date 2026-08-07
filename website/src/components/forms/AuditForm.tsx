@@ -138,13 +138,13 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
         {steps.map((label, i) => (
           <div key={label} className="flex items-center gap-3">
             <span
-              className={`mono-label ${
-                i === step ? "text-accent" : i < step ? "text-ok" : "text-ink-subtle"
+              className={`label ${
+                i === step ? "text-brand" : i < step ? "text-brand" : "text-muted"
               }`}
             >
               {i < step ? "✓" : `0${i + 1}`} {label}
             </span>
-            {i < 2 && <span aria-hidden className="h-px w-6 bg-line-strong" />}
+            {i < 2 && <span aria-hidden className="h-px w-6 bg-line" />}
           </div>
         ))}
       </div>
@@ -294,7 +294,7 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
               hint="Only used if email bounces — we don’t cold-call."
             />
             {formError && (
-              <p role="alert" className="border border-err/40 bg-err/10 px-4 py-3 text-sm text-ink rounded-[var(--radius-sharp)]">
+              <p role="alert" className="border border-alert/40 bg-alert/10 px-4 py-3 text-sm text-ink">
                 {formError}
               </p>
             )}
@@ -306,7 +306,7 @@ export function AuditForm({ service, source = "audit", className = "" }: AuditFo
                 Get my automation plan
               </Button>
             </div>
-            <p className="text-xs leading-relaxed text-ink-subtle">
+            <p className="text-xs leading-relaxed text-muted">
               You’ll get a reply from a person within one business day — usually much
               faster. No sequences, no spam.
             </p>

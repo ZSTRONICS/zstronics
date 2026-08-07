@@ -52,18 +52,18 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="mt-7 grid divide-line border-y border-line-strong sm:grid-cols-3 sm:divide-x sm:divide-y-0 divide-y">
+            <div className="ink-grid mt-7 sm:grid-cols-3">
               <div className="py-3 sm:pr-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="mono-label text-ink-subtle">Delivery model</p>
-                  <Glyph name="shield" className="size-4 text-accent" />
+                  <p className="label text-muted">Delivery model</p>
+                  <Glyph name="shield" className="size-4 text-brand" />
                 </div>
                 <p className="mt-1 text-sm font-medium text-ink">Fixed quote before build</p>
               </div>
               <div className="py-3 sm:px-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="mono-label text-ink-subtle">Execution window</p>
-                  <Glyph name="clock" className="size-4 text-accent" />
+                  <p className="label text-muted">Execution window</p>
+                  <Glyph name="clock" className="size-4 text-brand" />
                 </div>
                 <p className="mt-1 text-sm font-medium text-ink">
                   First production run in <span className="tnum">30</span> days
@@ -71,41 +71,41 @@ export default function Home() {
               </div>
               <div className="py-3 sm:pl-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="mono-label text-ink-subtle">Core stack</p>
-                  <Glyph name="flow" className="size-4 text-accent" />
+                  <p className="label text-muted">Core stack</p>
+                  <Glyph name="flow" className="size-4 text-brand" />
                 </div>
                 <p className="mt-1 text-sm font-medium text-ink">n8n + Claude + your systems</p>
               </div>
             </div>
           </div>
 
-          <aside className="paper-frame bg-raised p-4 sm:p-5">
+          <aside className="rule-frame bg-ground-alt p-4 sm:p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="mono-label text-accent">Trust snapshot</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                <p className="label text-brand">Trust snapshot</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   Commercial clarity + execution visibility from day one.
                 </p>
               </div>
-              <p className="mono-label shrink-0 text-ink-subtle">Live view</p>
+              <p className="label shrink-0 text-muted">Live view</p>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 divide-x divide-y divide-line border-y border-line [&>*:nth-child(-n+2)]:border-t-0 [&>*:nth-child(2n)]:border-r-0">
+            <div className="ink-grid mt-4 grid-cols-2">
               {homeStats.map((stat, idx) => (
                 <div key={stat.label} className="px-3 py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="tnum text-xl font-semibold text-accent">{stat.value}</p>
-                    <Glyph name={trustIcons[idx] ?? "check"} className="size-4 text-accent" />
+                    <p className="tnum text-xl font-semibold text-brand">{stat.value}</p>
+                    <Glyph name={trustIcons[idx] ?? "check"} className="size-4 text-brand" />
                   </div>
-                  <p className="mt-1 text-sm text-ink-muted">{stat.label}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{stat.label}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="mono-label text-ink-subtle">Execution signal</p>
-                <Glyph name="chart" className="size-4 text-accent" />
+                <p className="label text-muted">Execution signal</p>
+                <Glyph name="chart" className="size-4 text-brand" />
               </div>
               <div className="mt-2 border-t border-line">
                 {executionSignals.map((item) => (
@@ -113,13 +113,13 @@ export default function Home() {
                     <span
                       className={[
                         "mt-1.5 block size-2 shrink-0 rounded-full",
-                        item.status === "ok" ? "bg-ok" : item.status === "live" ? "bg-accent" : "bg-ink-subtle",
+                        item.status === "ok" ? "bg-brand" : item.status === "live" ? "bg-brand" : "bg-muted",
                       ].join(" ")}
                       aria-hidden
                     />
                     <div>
                       <p className="text-sm font-medium text-ink">{item.step}</p>
-                      <p className="mt-0.5 text-xs text-ink-muted">{item.detail}</p>
+                      <p className="mt-0.5 text-xs text-ink-soft">{item.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -130,24 +130,24 @@ export default function Home() {
       </section>
 
       <section className="hairline-t mx-auto mt-8 max-w-[1320px] px-6 pt-6 3xl:max-w-[1500px]">
-        <p className="mono-label text-ink-subtle">What your team gets before build starts</p>
-        <div className="mt-3 grid divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0 divide-y">
+        <p className="label text-muted">What your team gets before build starts</p>
+        <div className="ink-grid mt-3 md:grid-cols-3">
           <div className="py-3.5 md:pr-4">
             <p className="text-sm font-medium text-ink">Fixed quote + acceptance criteria</p>
-            <p className="mt-1 text-xs text-ink-muted">Scope, outputs, and success checks are written before build starts.</p>
+            <p className="mt-1 text-xs text-ink-soft">Scope, outputs, and success checks are written before build starts.</p>
           </div>
           <div className="py-3.5 md:px-4">
             <p className="text-sm font-medium text-ink">Change control + approval gates</p>
-            <p className="mt-1 text-xs text-ink-muted">Refunds, deletes, and payouts require named approvers by design.</p>
+            <p className="mt-1 text-xs text-ink-soft">Refunds, deletes, and payouts require named approvers by design.</p>
           </div>
           <div className="py-3.5 md:pl-4">
             <p className="text-sm font-medium text-ink">Handover runbook</p>
-            <p className="mt-1 text-xs text-ink-muted">Your team gets docs, walkthrough, and account ownership at go-live.</p>
+            <p className="mt-1 text-xs text-ink-soft">Your team gets docs, walkthrough, and account ownership at go-live.</p>
           </div>
         </div>
       </section>
 
-      <section className="section-band section-band--left mx-auto mt-8 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">
+      <section className="rule-t  mx-auto mt-8 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-start">
           <div className="lg:sticky lg:top-24">
             <SectionHeading
@@ -156,11 +156,11 @@ export default function Home() {
               lede="Choose by team, then open the service page to see the mechanism and pricing band."
             />
           </div>
-          <div className="grid divide-line divide-y border-y border-line-strong sm:grid-cols-2 sm:divide-x sm:[&>*:nth-child(-n+2)]:border-t-0 sm:[&>*:nth-child(2n)]:border-r-0">
+          <div className="ink-grid sm:grid-cols-2">
             {serviceClusters.map((cluster) => (
               <div key={cluster.id} className="py-4 sm:px-4">
-                <p className="mono-label text-accent">{cluster.label}</p>
-                <p className="mono-label mt-2.5 text-ink-subtle">
+                <p className="label text-brand">{cluster.label}</p>
+                <p className="label mt-2.5 text-muted">
                   {servicesByCluster(cluster.id)
                     .slice(0, 3)
                     .map((service) => service.name)
@@ -172,7 +172,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-band section-band--center mx-auto mt-10 max-w-[1320px] px-6 py-10 3xl:max-w-[1500px]">
+      <section className="rule-t  mx-auto mt-10 max-w-[1320px] px-6 py-10 3xl:max-w-[1500px]">
         <SectionHeading
           eyebrow="Live proof"
           title="See the systems execute"
@@ -186,7 +186,7 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="section-band section-band--left mx-auto mt-8 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">
+      <section className="rule-t  mx-auto mt-8 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start">
           <div>
             <SectionHeading
@@ -194,7 +194,7 @@ export default function Home() {
               title={homePricingTeaser.heading}
               lede="Clear price ranges before you book a call."
             />
-            <p className="mt-4 text-sm leading-relaxed text-ink-subtle">{homePricingTeaser.deRisk}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{homePricingTeaser.deRisk}</p>
           </div>
           <div>
             <InfographicRail
@@ -215,7 +215,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-band section-band--left mx-auto mt-10 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">
+      <section className="rule-t  mx-auto mt-10 max-w-[1320px] px-6 py-8 3xl:max-w-[1500px]">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">FAQ</h2>
         <div className="mt-3 border-t border-line">
           {homeFaq.slice(0, 3).map((item) => (
@@ -224,11 +224,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-band section-band--right mx-auto mt-12 max-w-[1320px] px-6 py-8 pb-16 3xl:max-w-[1500px]">
-        <div className="rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
-          <p className="mono-label text-accent">{homeFinalCta.kicker}</p>
+      <section className="rule-t  mx-auto mt-12 max-w-[1320px] px-6 py-8 pb-16 3xl:max-w-[1500px]">
+        <div className="border border-ink bg-ground-alt p-5">
+          <p className="label text-brand">{homeFinalCta.kicker}</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">{homeFinalCta.heading}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">{homeFinalCta.body}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{homeFinalCta.body}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button href={homeFinalCta.primaryCta.href}>{homeFinalCta.primaryCta.label}</Button>
           </div>

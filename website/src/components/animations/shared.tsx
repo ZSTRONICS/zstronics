@@ -92,8 +92,8 @@ export interface AnimFrameProps {
 }
 
 const TONES = {
-  panel: "bg-panel border-line-strong",
-  surface: "bg-surface border-line",
+  panel: "bg-ground-alt border-ink",
+  surface: "bg-ground border-line",
   screen: "screen-frame",
 } as const;
 
@@ -114,24 +114,24 @@ export function AnimFrame({
     <figure
       role="img"
       aria-label={label}
-      className={`overflow-hidden rounded-[var(--radius-panel)] ${
+      className={`overflow-hidden ${
         screen ? "" : "border"
       } ${TONES[tone]} ${className}`}
     >
       <figcaption
         aria-hidden
         className={`flex items-center gap-2.5 px-4 py-2.5 ${
-          screen ? "border-b border-screen-line" : "hairline-b"
+          screen ? "border-b border-ground/20" : "hairline-b"
         }`}
       >
         <span
-          className={`size-2 rounded-full ${reduced ? "bg-ok" : "bg-ok animate-pulse rm-stop"}`}
+          className={`size-2 rounded-full ${reduced ? "bg-brand" : "bg-brand animate-pulse rm-stop"}`}
         />
-        <span className={`mono-label ${screen ? "text-screen-ink" : "text-ink-muted"}`}>
+        <span className={`label ${screen ? "text-ground" : "text-ink-soft"}`}>
           {title}
         </span>
         <span
-          className={`mono-label ml-auto ${screen ? "text-screen-ink/60" : "text-ink-subtle"}`}
+          className={`label ml-auto ${screen ? "text-ground/60" : "text-muted"}`}
         >
           {reduced ? "static view" : "live"}
         </span>

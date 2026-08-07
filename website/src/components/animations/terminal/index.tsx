@@ -4,8 +4,8 @@
  * Terminal typing motif — SYNTHESIS §4 row 10 (supporting motif for
  * /services/devops, /services/custom-software, agent-flavored sections).
  *
- * DOM terminal chrome (traffic-light dots in line/line-strong — never mac
- * colors), mono 13px body on bg-panel. 40ms/char typing driven by a single
+ * DOM terminal chrome (traffic-light dots in line/line — never mac
+ * colors), mono 13px body on bg-ground-alt. 40ms/char typing driven by a single
  * rAF state machine (per-frame state in refs, React setState only on discrete
  * stage transitions), steps(1) blinking block cursor, output blocks appear
  * instantly after a 300ms "enter" pause, braille spinner (seeded start frame)
@@ -86,7 +86,7 @@ interface Snap {
 function Cursor({ blink }: { blink: boolean }) {
   return (
     <span
-      className="rm-stop inline-block h-[1.1em] w-[0.55em] bg-accent align-text-bottom"
+      className="rm-stop inline-block h-[1.1em] w-[0.55em] bg-brand align-text-bottom"
       style={
         blink ? { animation: "zst-term-blink 1s steps(1) infinite" } : undefined
       }
@@ -97,7 +97,7 @@ function Cursor({ blink }: { blink: boolean }) {
 function Prompt({ children }: { children: React.ReactNode }) {
   return (
     <div className="text-ink">
-      <span className="text-accent">$ </span>
+      <span className="text-brand">$ </span>
       {children}
     </div>
   );
@@ -107,7 +107,7 @@ function OutBlock({ line }: { line: TerminalLine }) {
   return (
     <>
       {line.out.map((o, k) => (
-        <div key={k} className={o.startsWith("✓") ? "text-ok" : undefined}>
+        <div key={k} className={o.startsWith("✓") ? "text-brand" : undefined}>
           {o}
         </div>
       ))}
@@ -226,7 +226,7 @@ export default function Terminal({
   const bodyPad = compact ? "1.5rem" : "2rem";
   const bodyCls = `${
     compact ? "px-3 py-3 text-xs" : "px-4 py-4 text-[13px]"
-  } font-mono leading-[1.7] whitespace-pre-wrap text-ink-muted`;
+  } font-sans leading-[1.7] whitespace-pre-wrap text-ink-soft`;
 
   const cur = script[snap.line];
   const label = `Terminal session showing automation commands executing: ${script
@@ -243,10 +243,10 @@ export default function Terminal({
       >
         {/* traffic-light dots — token grays, never mac red/yellow/green */}
         <div className="hairline-b flex items-center gap-1.5 px-4 py-2.5">
-          <span className="size-2 rounded-full bg-line-strong" />
           <span className="size-2 rounded-full bg-line" />
           <span className="size-2 rounded-full bg-line" />
-          <span className="mono-label ml-auto text-ink-subtle">
+          <span className="size-2 rounded-full bg-line" />
+          <span className="label ml-auto text-muted">
             bash · utf-8
           </span>
         </div>
@@ -290,10 +290,10 @@ export default function Terminal({
                   </Prompt>
                   {snap.stage === "spin" && (
                     <div>
-                      <span ref={spinSpanRef} className="text-accent">
+                      <span ref={spinSpanRef} className="text-brand">
                         {SPINNER[spinSeed(snap.line)]}
                       </span>
-                      <span className="text-ink-subtle"> running…</span>
+                      <span className="text-muted"> running…</span>
                     </div>
                   )}
                   {(snap.stage === "dwell" || snap.stage === "hold") && (

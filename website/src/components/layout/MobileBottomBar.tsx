@@ -15,7 +15,7 @@ export function MobileBottomBar() {
   const prefill = `Hi ZSTronics — I was reading ${pathname === "/m" ? "your site" : `about ${pathname.replace(/^\/m\/?/, "").replaceAll("/", " ")}`} and have a question.`;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/[0.98] px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ground/[0.98] px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3">
       <div className="flex gap-3">
         <Button href="/audit" className="min-h-11 flex-1">
           Free audit

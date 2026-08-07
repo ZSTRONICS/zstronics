@@ -31,9 +31,9 @@ export default function BookPage() {
         <CalEmbed />
 
         <aside className="space-y-6">
-          <div className="border border-line p-6 rounded-[var(--radius-panel)]">
-            <p className="mono-label text-ink-subtle">Prefer async?</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <div className="border border-line p-6">
+            <p className="label text-muted">Prefer async?</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               The 3-step audit form takes about 60 seconds and gets you a written
               automation plan — no call required.
             </p>
@@ -41,9 +41,9 @@ export default function BookPage() {
               Start the free audit
             </Button>
           </div>
-          <div className="border border-line p-6 rounded-[var(--radius-panel)]">
-            <p className="mono-label text-ink-subtle">Fastest route</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <div className="border border-line p-6">
+            <p className="label text-muted">Fastest route</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               WhatsApp usually gets a same-day reply from an engineer, not a
               scheduling assistant.
             </p>
@@ -57,7 +57,7 @@ export default function BookPage() {
               Message on WhatsApp
             </Button>
           </div>
-          <p className="text-xs leading-relaxed text-ink-subtle">
+          <p className="text-xs leading-relaxed text-muted">
             Email works too:{" "}
             <a className="underline underline-offset-2" href={`mailto:${site.email}`}>
               {site.email}

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Brand handoff: design reference authored in HTML, not built source.
+    // Its prototype runtime targets React 17 idioms — never linted or shipped.
+    "design_handoff_zstronics_brand/**",
   ]),
 ]);
 

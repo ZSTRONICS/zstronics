@@ -53,20 +53,20 @@ export function waveY(t01: number, phi: number, layer: number): number {
 export const TRANSCRIPT = [
   {
     tag: "CALLER",
-    tagCls: "text-ink-subtle",
-    cls: "text-ink-muted",
+    tagCls: "text-muted",
+    cls: "text-ink-soft",
     text: "Do you have Saturday slots?",
   },
   {
     tag: "AGENT",
-    tagCls: "text-accent",
+    tagCls: "text-brand",
     cls: "text-ink",
     text: "We do — 9:40 or 11:20. Which works?",
   },
   {
     tag: "→",
-    tagCls: "text-ok",
-    cls: "text-ok",
+    tagCls: "text-brand",
+    cls: "text-brand",
     text: "Booked. Confirmation texted.",
   },
 ] as const;
@@ -84,7 +84,7 @@ export function TranscriptBlock({
 }) {
   return (
     <div
-      className={`hairline-t px-4 font-mono ${
+      className={`hairline-t px-4 font-sans ${
         compact
           ? "space-y-1 py-2.5 text-[11px] leading-4"
           : "space-y-1.5 py-3 text-xs leading-5"
@@ -139,7 +139,7 @@ function StaticVoice({ variant }: { variant: VoiceVariant }) {
   return (
     <div>
       <div className={`relative ${compact ? "h-28" : "h-40"}`}>
-        <span className="mono-label absolute top-2.5 left-3 text-ink-subtle">
+        <span className="label absolute top-2.5 left-3 text-muted">
           call complete
         </span>
         <svg
@@ -160,7 +160,7 @@ function StaticVoice({ variant }: { variant: VoiceVariant }) {
               key={j}
               d={staticPath(w, h, n, j)}
               fill="none"
-              stroke="var(--color-accent)"
+              stroke="var(--color-brand)"
               strokeOpacity={layer.alpha}
               strokeWidth={layer.width}
               strokeLinecap="round"

@@ -13,7 +13,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mt-10">
       <h2 className="text-xl font-semibold tracking-display">{title}</h2>
-      <div className="mt-3 space-y-3 leading-relaxed text-ink-muted">{children}</div>
+      <div className="mt-3 space-y-3 leading-relaxed text-ink-soft">{children}</div>
     </section>
   );
 }

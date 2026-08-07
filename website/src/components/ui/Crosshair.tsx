@@ -1,6 +1,6 @@
 /** Blueprint crosshair corner markers. Decorative — always aria-hidden. */
 export function Crosshair({ className = "" }: { className?: string }) {
-  const tick = "absolute size-2 border-line-strong";
+  const tick = "absolute size-2 border-ink";
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>
       <span className={`${tick} left-0 top-0 border-l border-t`} />

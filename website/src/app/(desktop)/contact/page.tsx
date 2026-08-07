@@ -28,20 +28,20 @@ export default function ContactPage() {
       </section>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-        <div className="rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5 sm:p-6">
+        <div className="border border-ink bg-ground-alt p-5 sm:p-6">
           <ContactForm />
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
-            <p className="mono-label text-ink-subtle">Pipeline proof</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          <div className="border border-line bg-ground p-4">
+            <p className="label text-muted">Pipeline proof</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               This form submits through the same dogfooded n8n flow we sell: capture,
               notify, and fail-safe fallback so no lead gets dropped.
             </p>
           </div>
           <ServiceAnimation animation="dogfood" className="w-full" />
-          <p className="text-xs leading-relaxed text-ink-subtle">
+          <p className="text-xs leading-relaxed text-muted">
             Prefer email? <a className="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </aside>

@@ -5,7 +5,7 @@
  * Renders on /contact and /audit confirmation: the REAL lead pipeline behind
  * the form. This form → self-hosted n8n webhook → fan-out to Google Sheets /
  * Email (Resend) / WhatsApp alert, plus a dotted fallback edge straight to
- * Email ("fallback — never lose a lead"). One accent data dot travels the
+ * Email ("fallback — never lose a lead"). One brand data dot travels the
  * edges via MotionPath, edges gain green marching-ants after first traversal,
  * ok ticks pop on each destination. Calm, small, loops with 2s repeatDelay.
  * Reduced motion / no-JS: completed state (ticks green, ants static).
@@ -130,7 +130,7 @@ function halfPill(cx: number, cy: number, half: number, r: number): string {
 /* ─── invented glyphs (1.5px stroke, never real logos) ───────────────────── */
 
 const GLYPH_STROKE = {
-  stroke: "var(--color-ink-muted)",
+  stroke: "var(--color-ink-soft)",
   strokeWidth: 1.5,
   fill: "none",
   strokeLinecap: "round" as const,
@@ -150,11 +150,11 @@ function FormGlyph() {
 function HookGlyph() {
   return (
     <g {...GLYPH_STROKE}>
-      <circle cx={-6.5} cy={0} r={2.4} fill="var(--color-ink-muted)" stroke="none" />
+      <circle cx={-6.5} cy={0} r={2.4} fill="var(--color-ink-soft)" stroke="none" />
       <path d="M -4 0 H 0 M 0 0 C 3.5 0 3.5 -6 7 -6 M 0 0 C 3.5 0 3.5 6 7 6 M 0 0 H 7" />
-      <circle cx={7} cy={-6} r={1.5} fill="var(--color-ink-muted)" stroke="none" />
-      <circle cx={7} cy={0} r={1.5} fill="var(--color-ink-muted)" stroke="none" />
-      <circle cx={7} cy={6} r={1.5} fill="var(--color-ink-muted)" stroke="none" />
+      <circle cx={7} cy={-6} r={1.5} fill="var(--color-ink-soft)" stroke="none" />
+      <circle cx={7} cy={0} r={1.5} fill="var(--color-ink-soft)" stroke="none" />
+      <circle cx={7} cy={6} r={1.5} fill="var(--color-ink-soft)" stroke="none" />
     </g>
   );
 }
@@ -182,7 +182,7 @@ function ChatAlertGlyph() {
     <g {...GLYPH_STROKE}>
       <path d="M -6 -8 H 6 A 3 3 0 0 1 9 -5 V 0 A 3 3 0 0 1 6 3 H -2 L -6 7.5 L -6 3 A 3 3 0 0 1 -9 0 V -5 A 3 3 0 0 1 -6 -8 Z" />
       <path d="M 0 -5.5 V -1.5" />
-      <circle cx={0} cy={1} r={0.6} fill="var(--color-ink-muted)" stroke="none" />
+      <circle cx={0} cy={1} r={0.6} fill="var(--color-ink-soft)" stroke="none" />
     </g>
   );
 }
@@ -363,7 +363,7 @@ export default function DogfoodPipeline({
       className={className}
     >
       <div ref={rootRef} className="rm-stop">
-        <div className="graph-grid">
+        <div className="">
           <svg viewBox={L.vb} className="block h-auto w-full" fill="none">
             {/* ── edges (base) ── */}
             {edgeDs.map((d, i) => (
@@ -371,7 +371,7 @@ export default function DogfoodPipeline({
                 key={`e${i}`}
                 data-edge={i}
                 d={d}
-                stroke="var(--color-ink-subtle)"
+                stroke="var(--color-muted)"
                 strokeOpacity={0.5}
                 strokeWidth={2}
               />
@@ -382,7 +382,7 @@ export default function DogfoodPipeline({
                 key={`a${i}`}
                 data-ants={i}
                 d={d}
-                stroke="var(--color-ok)"
+                stroke="var(--color-brand)"
                 strokeOpacity={0.85}
                 strokeWidth={2}
                 strokeDasharray="6 6"
@@ -392,7 +392,7 @@ export default function DogfoodPipeline({
             {/* ── fallback edge: form ⇢ Email, bypassing n8n ── */}
             <path
               d={L.fallback.d}
-              stroke="var(--color-ink-subtle)"
+              stroke="var(--color-muted)"
               strokeOpacity={0.55}
               strokeWidth={1.5}
               strokeDasharray="2 6"
@@ -402,9 +402,9 @@ export default function DogfoodPipeline({
               x={L.fallback.lx}
               y={L.fallback.ly}
               textAnchor="middle"
-              fontFamily="var(--font-mono)"
+              fontFamily="var(--font-sans)"
               fontSize={L.fontSmall}
-              fill="var(--color-ink-subtle)"
+              fill="var(--color-muted)"
             >
               {L.fallback.label}
             </text>
@@ -413,8 +413,8 @@ export default function DogfoodPipeline({
             <path
               data-node="form"
               d={halfPill(L.form.x, L.form.y, L.half, L.rx)}
-              fill="var(--color-raised)"
-              stroke="var(--color-line-strong)"
+              fill="var(--color-ground-alt)"
+              stroke="var(--color-ink)"
               strokeWidth={1}
             />
             <g transform={`translate(${L.form.x} ${L.form.y}) scale(${L.glyphScale})`}>
@@ -424,9 +424,9 @@ export default function DogfoodPipeline({
               x={L.form.x}
               y={labelY(L.form)}
               textAnchor="middle"
-              fontFamily="var(--font-mono)"
+              fontFamily="var(--font-sans)"
               fontSize={L.fontLabel}
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               {L.formLabel}
             </text>
@@ -439,8 +439,8 @@ export default function DogfoodPipeline({
               width={L.half * 2}
               height={L.half * 2}
               rx={L.rx}
-              fill="var(--color-raised)"
-              stroke="var(--color-line-strong)"
+              fill="var(--color-ground-alt)"
+              stroke="var(--color-ink)"
               strokeWidth={1}
             />
             <g transform={`translate(${L.hook.x} ${L.hook.y}) scale(${L.glyphScale})`}>
@@ -450,9 +450,9 @@ export default function DogfoodPipeline({
               x={L.hook.x}
               y={labelY(L.hook)}
               textAnchor="middle"
-              fontFamily="var(--font-mono)"
+              fontFamily="var(--font-sans)"
               fontSize={L.fontLabel}
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               {L.hookLabel}
             </text>
@@ -462,8 +462,8 @@ export default function DogfoodPipeline({
               width={L.badge.w}
               height={L.badge.h}
               rx={L.badge.h / 2}
-              fill="var(--color-panel)"
-              stroke="var(--color-line-strong)"
+              fill="var(--color-ground-alt)"
+              stroke="var(--color-ink)"
               strokeWidth={1}
             />
             <text
@@ -471,10 +471,10 @@ export default function DogfoodPipeline({
               y={badgeY + L.badge.h / 2}
               textAnchor="middle"
               dominantBaseline="central"
-              fontFamily="var(--font-mono)"
+              fontFamily="var(--font-sans)"
               fontSize={L.badge.font}
               letterSpacing="0.05em"
-              fill="var(--color-ink-muted)"
+              fill="var(--color-ink-soft)"
             >
               self-hosted
             </text>
@@ -490,8 +490,8 @@ export default function DogfoodPipeline({
                     width={L.half * 2}
                     height={L.half * 2}
                     rx={L.rx}
-                    fill="var(--color-raised)"
-                    stroke="var(--color-line-strong)"
+                    fill="var(--color-ground-alt)"
+                    stroke="var(--color-ink)"
                     strokeWidth={1}
                   />
                   <g
@@ -503,9 +503,9 @@ export default function DogfoodPipeline({
                     x={d.pos.x}
                     y={labelY(d.pos)}
                     textAnchor="middle"
-                    fontFamily="var(--font-mono)"
+                    fontFamily="var(--font-sans)"
                     fontSize={L.fontLabel}
-                    fill="var(--color-ink-muted)"
+                    fill="var(--color-ink-soft)"
                   >
                     {d.label}
                   </text>
@@ -514,7 +514,7 @@ export default function DogfoodPipeline({
                     data-tick={i}
                     transform={`translate(${d.pos.x + L.half - 2} ${d.pos.y - L.half + 2})`}
                   >
-                    <circle r={L.tickR} fill="var(--color-ok)" />
+                    <circle r={L.tickR} fill="var(--color-brand)" />
                     <path
                       data-tickpath={i}
                       d="M -3 0.2 L -0.8 2.6 L 3.2 -2.4"
@@ -533,7 +533,7 @@ export default function DogfoodPipeline({
 
             {/* ── ports (full only) ── */}
             {L.ports && (
-              <g fill="var(--color-ink-subtle)">
+              <g fill="var(--color-muted)">
                 <circle cx={L.form.x + L.half} cy={L.form.y} r={2.5} />
                 <circle cx={L.hook.x - L.half} cy={L.hook.y} r={2} fillOpacity={0.8} />
                 <circle cx={L.hook.x + L.half} cy={L.hook.y} r={2.5} />
@@ -549,10 +549,10 @@ export default function DogfoodPipeline({
               </g>
             )}
 
-            {/* ── traveling data dot (accent pulse; hidden in completed state) ── */}
+            {/* ── traveling data dot (brand pulse; hidden in completed state) ── */}
             <g data-dot opacity={0}>
-              <circle r={8} fill="var(--color-accent)" fillOpacity={0.22} />
-              <circle r={4} fill="var(--color-accent)" />
+              <circle r={8} fill="var(--color-brand)" fillOpacity={0.22} />
+              <circle r={4} fill="var(--color-brand)" />
               <circle r={1.6} fill="var(--color-ink)" />
             </g>
           </svg>
@@ -560,9 +560,9 @@ export default function DogfoodPipeline({
 
         {/* mono caption row */}
         <div className="hairline-t flex items-center gap-2 px-4 py-2">
-          <span className="size-1.5 rounded-full bg-ok" aria-hidden />
-          <span className="mono-label text-ink-subtle">median delivery</span>
-          <span className="tnum font-mono text-xs text-ink-muted">1.9s</span>
+          <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+          <span className="label text-muted">median delivery</span>
+          <span className="tnum font-sans text-xs text-ink-soft">1.9s</span>
         </div>
       </div>
     </AnimFrame>

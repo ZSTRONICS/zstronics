@@ -19,7 +19,7 @@ export function FaqPageDoc({ compact = false }: { compact?: boolean }) {
       />
 
       <div className={compact ? "mt-8" : "mt-10 grid gap-12 lg:grid-cols-[1fr_20rem]"}>
-        <div className="border-t border-line-strong">
+        <div className="border-t border-ink">
           {siteFaq.map((item) => (
             <FaqItem key={item.id} q={item.q} a={item.a} />
           ))}
@@ -27,8 +27,8 @@ export function FaqPageDoc({ compact = false }: { compact?: boolean }) {
 
         <aside className={compact ? "mt-8 space-y-4" : "space-y-4 lg:sticky lg:top-24 lg:self-start"}>
           <div className="margin-note">
-            <p className="mono-label text-ink-subtle">Not answered here</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            <p className="label text-muted">Not answered here</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Ask the question directly and an engineer answers it — no form gate, no
               sequence.
             </p>

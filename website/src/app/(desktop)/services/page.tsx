@@ -61,7 +61,7 @@ export default function ServicesPage() {
         />
       </section>
 
-      <section className="section-band section-band--left mt-10 p-6">
+      <section className="rule-t  mt-10 p-6">
         <SectionHeading
           eyebrow="How builds are wired"
           title="Core runtime + common execution patterns"
@@ -69,26 +69,26 @@ export default function ServicesPage() {
         />
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {aiToolchain.slice(0, 4).map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
-              <p className="mono-label inline-flex items-center gap-1.5 text-accent">
+            <article key={item.title} className="border border-line bg-ground p-4">
+              <p className="label inline-flex items-center gap-1.5 text-brand">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
               </p>
               <h2 className="mt-2 text-lg font-semibold text-ink">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
             </article>
           ))}
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {agenticPatterns.slice(0, 3).map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
-              <p className="mono-label inline-flex items-center gap-1.5 text-accent">
+            <article key={item.title} className="border border-line bg-ground p-4">
+              <p className="label inline-flex items-center gap-1.5 text-brand">
                 <Glyph name={item.icon} className="size-4" />
                 {item.label}
               </p>
               <h2 className="mt-2 text-lg font-semibold text-ink">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.detail}</p>
             </article>
           ))}
         </div>
@@ -102,16 +102,16 @@ export default function ServicesPage() {
           return (
             <section
               key={cluster.id}
-              className={`rounded-[var(--radius-panel)] border border-line-strong bg-surface p-5 ${idx % 2 === 1 ? "lg:translate-y-4" : ""}`}
+              className={`border border-ink bg-ground p-5 ${idx % 2 === 1 ? "lg:translate-y-4" : ""}`}
             >
               <div className="grid gap-4 lg:grid-cols-[1fr_180px] lg:items-start">
                 <div>
-                  <p className="mono-label inline-flex items-center gap-1.5 text-accent">
+                  <p className="label inline-flex items-center gap-1.5 text-brand">
                     <Glyph name={meta.glyph} className="size-4" />
                     {meta.label}
                   </p>
                   <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">{cluster.label}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{meta.purpose}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{meta.purpose}</p>
                 </div>
                 <ClusterAbstract cluster={cluster.id} className="hidden lg:block" />
               </div>
@@ -121,14 +121,14 @@ export default function ServicesPage() {
                   <li key={service.slug}>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="group block rounded-[var(--radius-sharp)] border border-line px-3 py-2 transition-colors hover:border-line-strong"
+                      className="group block border border-line px-3 py-2 transition-colors hover:border-ink"
                     >
                       <div className="flex items-start gap-2">
-                        <span className="mt-0.5 inline-flex rounded-[var(--radius-sharp)] border border-line bg-raised p-1.5 text-accent">
+                        <span className="mt-0.5 inline-flex border border-line bg-ground-alt p-1.5 text-brand">
                           <Glyph name={meta.glyph} className="size-3.5" />
                         </span>
                         <div>
-                          <p className="text-sm font-medium text-ink group-hover:text-accent">{service.name}</p>
+                          <p className="text-sm font-medium text-ink group-hover:text-brand">{service.name}</p>
                         </div>
                       </div>
                     </Link>

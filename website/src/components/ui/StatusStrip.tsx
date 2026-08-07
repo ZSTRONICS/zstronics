@@ -12,9 +12,9 @@ export function StatusStrip({ items, className = "" }: StatusStripProps) {
       className={`hairline-t hairline-b flex flex-wrap items-center gap-x-6 gap-y-2 py-3 ${className}`}
     >
       {items.map((item, i) => (
-        <span key={i} className="mono-label tnum flex items-center gap-2 text-ink-muted">
+        <span key={i} className="label tnum flex items-center gap-2 text-ink-soft">
           {i > 0 && (
-            <span aria-hidden className="text-ink-subtle">
+            <span aria-hidden className="text-muted">
               ·
             </span>
           )}

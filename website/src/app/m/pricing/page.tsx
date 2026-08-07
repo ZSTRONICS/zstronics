@@ -37,18 +37,18 @@ export default function MobilePricingPage() {
         />
       </section>
 
-      <div className="mt-6 border-t border-line-strong">
+      <div className="mt-6 border-t border-ink">
         {pricingBands.map((band) => (
           <article
             key={band.id}
-            className={`spec-row border-l-2 py-5 pl-4 ${band.featured ? "border-l-accent" : "border-l-transparent"}`}
+            className={`spec-row border-l-2 py-5 pl-4 ${band.featured ? "border-l-brand" : "border-l-transparent"}`}
           >
-            <p className="mono-label tnum text-ink-subtle">{band.timeline}</p>
+            <p className="label tnum text-muted">{band.timeline}</p>
             <h2 className="mt-2 text-base font-semibold text-ink">{band.name}</h2>
-            <p className="tnum mt-1 text-xl font-semibold text-accent">{band.price}</p>
-            {band.priceNote && <p className="mt-1 text-xs text-ink-subtle">{band.priceNote}</p>}
-            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{band.summary}</p>
-            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+            <p className="tnum mt-1 text-xl font-semibold text-brand">{band.price}</p>
+            {band.priceNote && <p className="mt-1 text-xs text-muted">{band.priceNote}</p>}
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{band.summary}</p>
+            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
               {band.included.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -64,19 +64,19 @@ export default function MobilePricingPage() {
         ))}
       </div>
 
-      <section className="section-band section-band--left mt-8 pt-5">
+      <section className="rule-t  mt-8 pt-5">
         <SectionHeading eyebrow={pricingDeRisk.kicker} title={pricingDeRisk.heading} />
         <div className="mt-4 border-t border-line">
           {pricingDeRisk.items.slice(0, 3).map((item) => (
             <article key={item.title} className="spec-row py-4">
               <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-8 pt-5">
+      <section className="rule-t  mt-8 pt-5">
         <h2 className="text-xl font-semibold text-ink">FAQ</h2>
         <div className="mt-2 border-t border-line">
           {pricingFaq.slice(0, 3).map((item) => (

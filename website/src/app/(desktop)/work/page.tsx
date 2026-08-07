@@ -27,10 +27,10 @@ export default function WorkPage() {
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <AbstractScene variant="work" />
-        <div className="rounded-[var(--radius-panel)] border border-line bg-surface p-5">
-          <p className="mono-label text-accent">Proof framework</p>
+        <div className="border border-line bg-ground p-5">
+          <p className="label text-brand">Proof framework</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Operational evidence over marketing claims</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
             <li>live execution demos with system-level context</li>
             <li>sample deliverables tied to deployment flow</li>
             <li>handover artifacts and runtime accountability</li>
@@ -38,16 +38,16 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <p className="mt-8 rounded-[var(--radius-panel)] border border-warn/40 bg-warn/10 px-4 py-3 text-sm leading-relaxed text-ink">
+      <p className="mt-8 border border-ink/40 bg-ground-alt/10 px-4 py-3 text-sm leading-relaxed text-ink">
         {workEmptyState}
       </p>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         {workDemoCards.map((card) => (
-          <article key={card.id} className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-4">
-            <p className="mono-label text-accent">{card.label}</p>
+          <article key={card.id} className="border border-ink bg-ground p-4">
+            <p className="label text-brand">{card.label}</p>
             <h2 className="mt-2 text-lg font-semibold text-ink">{card.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{card.body}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
             <div className="mt-4">
               <ServiceAnimation animation={card.id} className="w-full" />
             </div>
@@ -66,20 +66,20 @@ export default function WorkPage() {
         />
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {workDeliverables.items.map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
+            <article key={item.title} className="border border-line bg-ground p-4">
               <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-raised p-5">
-        <p className="mono-label text-accent">{designPartnerOffer.kicker}</p>
+      <section className="mt-12 border border-ink bg-ground-alt p-5">
+        <p className="label text-brand">{designPartnerOffer.kicker}</p>
         <h2 className="mt-2 text-xl font-semibold text-ink">{designPartnerOffer.heading}</h2>
         <div className="mt-3 space-y-3">
           {designPartnerOffer.body.map((line) => (
-            <p key={line} className="text-sm leading-relaxed text-ink-muted">
+            <p key={line} className="text-sm leading-relaxed text-ink-soft">
               {line}
             </p>
           ))}
@@ -89,9 +89,9 @@ export default function WorkPage() {
         </Button>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
+      <section className="mt-12 border border-ink bg-ground-alt p-5">
         <h2 className="text-xl font-semibold text-ink">{workCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{workCta.body}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{workCta.body}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Button href={workCta.primaryCta.href}>{workCta.primaryCta.label}</Button>
           <Button href={workCta.secondaryCta.href} variant="ghost">

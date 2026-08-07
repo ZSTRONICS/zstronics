@@ -352,18 +352,18 @@ export default function DevopsPipeline({
       <div ref={rootRef}>
         {/* ── stage rail ── */}
         <div className="relative">
-          {variant === "full" && <div className="graph-grid absolute inset-0" />}
+          {variant === "full" && <div className="absolute inset-0" />}
           <svg viewBox={g.vb} className="relative block h-auto w-full">
             <defs>
               <radialGradient id={glowId}>
                 <stop
                   offset="0%"
-                  stopColor="var(--color-ok)"
+                  stopColor="var(--color-brand)"
                   stopOpacity="0.5"
                 />
                 <stop
                   offset="100%"
-                  stopColor="var(--color-ok)"
+                  stopColor="var(--color-brand)"
                   stopOpacity="0"
                 />
               </radialGradient>
@@ -379,7 +379,7 @@ export default function DevopsPipeline({
               opacity={0.18}
             />
 
-            {/* connectors: base rail + accent fill (scaleX, origin left) */}
+            {/* connectors: base rail + brand fill (scaleX, origin left) */}
             {[0, 1, 2, 3].map((i) => {
               const x1 = xs[i] + ring + 3;
               const x2 = xs[i + 1] - ring - 3;
@@ -389,7 +389,7 @@ export default function DevopsPipeline({
                     className="conn-path"
                     d={`M ${x1} ${cy} L ${x2} ${cy}`}
                     fill="none"
-                    stroke="var(--color-line-strong)"
+                    stroke="var(--color-ink)"
                     strokeWidth={2}
                   />
                   <rect
@@ -399,7 +399,7 @@ export default function DevopsPipeline({
                     width={x2 - x1}
                     height={2}
                     rx={1}
-                    fill="var(--color-accent)"
+                    fill="var(--color-brand)"
                   />
                 </g>
               );
@@ -416,8 +416,8 @@ export default function DevopsPipeline({
                     width={half * 2}
                     height={half * 2}
                     rx={g.nodeR}
-                    fill="var(--color-raised)"
-                    stroke="var(--color-line-strong)"
+                    fill="var(--color-ground-alt)"
+                    stroke="var(--color-ink)"
                     strokeWidth={1}
                   />
                   <g
@@ -443,7 +443,7 @@ export default function DevopsPipeline({
                       cy={cy}
                       r={ring}
                       fill="none"
-                      stroke="var(--color-accent)"
+                      stroke="var(--color-brand)"
                       strokeWidth={2}
                       strokeLinecap="round"
                       pathLength={1}
@@ -462,9 +462,9 @@ export default function DevopsPipeline({
                         width={half * 2}
                         height={half * 2}
                         rx={g.nodeR}
-                        fill="var(--color-err)"
+                        fill="var(--color-alert)"
                         fillOpacity={0.06}
-                        stroke="var(--color-err)"
+                        stroke="var(--color-alert)"
                         strokeWidth={1.5}
                         opacity={0}
                       />
@@ -475,7 +475,7 @@ export default function DevopsPipeline({
                           cy={cy}
                           r={ring}
                           fill="none"
-                          stroke="var(--color-err)"
+                          stroke="var(--color-alert)"
                           strokeWidth={2}
                           opacity={0}
                         />
@@ -489,15 +489,15 @@ export default function DevopsPipeline({
                     <g className="st-tick">
                       <circle
                         r={7}
-                        fill="var(--color-ok)"
-                        stroke="var(--color-surface)"
+                        fill="var(--color-brand)"
+                        stroke="var(--color-ground)"
                         strokeWidth={1.5}
                       />
                       <path
                         className="st-tickpath"
                         d="M -3.2 0.3 L -0.9 2.7 L 3.4 -2.4"
                         fill="none"
-                        stroke="var(--color-canvas)"
+                        stroke="var(--color-ground)"
                         strokeWidth={1.8}
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -508,10 +508,10 @@ export default function DevopsPipeline({
                     x={cx}
                     y={g.labelY}
                     textAnchor="middle"
-                    fontFamily="var(--font-mono)"
+                    fontFamily="var(--font-sans)"
                     fontSize={g.labelSize}
                     letterSpacing="0.08em"
-                    fill="var(--color-ink-muted)"
+                    fill="var(--color-ink-soft)"
                   >
                     {s.toUpperCase()}
                   </text>
@@ -525,7 +525,7 @@ export default function DevopsPipeline({
               cx={xs[0]}
               cy={cy}
               r={g.dotR}
-              fill="var(--color-accent)"
+              fill="var(--color-brand)"
               opacity={0}
             />
 
@@ -537,24 +537,24 @@ export default function DevopsPipeline({
                 width={g.badge.w}
                 height={g.badge.h}
                 rx={2}
-                fill="var(--color-panel)"
-                stroke="var(--color-ok)"
+                fill="var(--color-ground-alt)"
+                stroke="var(--color-brand)"
                 strokeOpacity={0.45}
               />
               <circle
                 cx={g.badge.x + 11}
                 cy={g.badge.y + g.badge.h / 2}
                 r={2.2}
-                fill="var(--color-ok)"
+                fill="var(--color-brand)"
               />
               <text
                 x={g.badge.x + 18}
                 y={g.badge.y + g.badge.h / 2 + 0.5}
                 dominantBaseline="central"
-                fontFamily="var(--font-mono)"
+                fontFamily="var(--font-sans)"
                 fontSize={g.badge.fs}
                 letterSpacing="0.06em"
-                fill="var(--color-ok)"
+                fill="var(--color-brand)"
               >
                 v2.4.1 live
               </text>
@@ -563,31 +563,31 @@ export default function DevopsPipeline({
         </div>
 
         {/* ── terminal log panel ── */}
-        <div className="hairline-t bg-panel">
+        <div className="hairline-t bg-ground-alt">
           <div className="hairline-b flex items-center gap-1.5 px-4 py-2">
-            <span className="size-2 rounded-full bg-err opacity-70" />
-            <span className="size-2 rounded-full bg-warn opacity-70" />
-            <span className="size-2 rounded-full bg-ok opacity-70" />
-            <span className="mono-label ml-2 text-ink-subtle">deploy.log</span>
+            <span className="size-2 rounded-full bg-alert opacity-70" />
+            <span className="size-2 rounded-full bg-ground-alt opacity-70" />
+            <span className="size-2 rounded-full bg-brand opacity-70" />
+            <span className="label ml-2 text-muted">deploy.log</span>
           </div>
-          <div className="tnum min-h-36 px-4 py-3 font-mono text-xs leading-5">
+          <div className="tnum min-h-36 px-4 py-3 font-sans text-xs leading-5">
             <div className="log-line">
-              <span className="text-ok">$ </span>
+              <span className="text-brand">$ </span>
               <span className="text-ink">git push origin main</span>
             </div>
-            <div className="log-line text-ink-muted">[build] compiled in 42s</div>
+            <div className="log-line text-ink-soft">[build] compiled in 42s</div>
             <div
-              className="log-line log-fail text-err"
+              className="log-line log-fail text-alert"
               style={{ display: "none" }}
             >
               [test] 1 failed - retrying flaky spec
             </div>
-            <div className="log-line text-ink-muted">[test] 148 passed</div>
-            <div className="log-line text-ink-muted">
+            <div className="log-line text-ink-soft">[test] 148 passed</div>
+            <div className="log-line text-ink-soft">
               [deploy] rolling update 3/3
             </div>
-            <div className="log-line text-ink-muted">
-              <span className="text-ok">[prod]</span> healthy - p95 212ms
+            <div className="log-line text-ink-soft">
+              <span className="text-brand">[prod]</span> healthy - p95 212ms
             </div>
           </div>
         </div>

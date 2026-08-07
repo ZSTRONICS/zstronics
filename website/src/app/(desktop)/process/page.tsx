@@ -33,9 +33,9 @@ export default function ProcessPage() {
           </p>
         </div>
         <div>
-          <p className="mono-label text-accent">Process control map</p>
+          <p className="label text-brand">Process control map</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Execution visibility by phase</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
             <li>phase-by-phase deliverable checkpoints</li>
             <li>owner assignment and approval path clarity</li>
             <li>rollback and go-live criteria defined up front</li>
@@ -54,33 +54,33 @@ export default function ProcessPage() {
         />
       </section>
 
-      <div className="mt-10 border-t border-line-strong">
+      <div className="mt-10 border-t border-ink">
         {processSteps.map((step) => (
           <article key={step.id} className="spec-row grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8">
             <div>
-              <p className="mono-label tnum text-accent">{step.index}</p>
-              <p className="mono-label tnum mt-1.5 text-ink-subtle">{step.week}</p>
+              <p className="label tnum text-brand">{step.index}</p>
+              <p className="label tnum mt-1.5 text-muted">{step.week}</p>
             </div>
             <div>
               <h2 className="text-xl font-semibold text-ink">{step.name}</h2>
               <p className="mt-1 font-medium text-ink">{step.headline}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">{step.description}</p>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{step.description}</p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
                 {step.deliverables.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              {step.note && <p className="mt-3 text-sm leading-relaxed text-ink-subtle">{step.note}</p>}
+              {step.note && <p className="mt-3 text-sm leading-relaxed text-muted">{step.note}</p>}
             </div>
           </article>
         ))}
       </div>
 
-      <section className="section-band section-band--left mt-12 pt-6">
-        <p className="mono-label text-accent">{processGuarantee.kicker}</p>
+      <section className="rule-t  mt-12 pt-6">
+        <p className="label text-brand">{processGuarantee.kicker}</p>
         <div className="margin-note mt-3">
           <h2 className="text-xl font-semibold text-ink">{processGuarantee.heading}</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">
             {processGuarantee.terms.map((term) => (
               <li key={term}>{term}</li>
             ))}
@@ -88,25 +88,25 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
+      <section className="rule-t  mt-12 pt-6">
         <SectionHeading eyebrow={processCannotFix.kicker} title={processCannotFix.heading} lede={processCannotFix.intro} />
         <div className="margin-note mt-5 space-y-4">
           {processCannotFix.items.map((item) => (
             <div key={item.title}>
               <p className="font-medium text-ink">{item.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="section-band section-band--left mt-12 pt-6">
-        <p className="mono-label text-accent">{carePlan.kicker}</p>
+      <section className="rule-t  mt-12 pt-6">
+        <p className="label text-brand">{carePlan.kicker}</p>
         <div className="margin-note mt-3">
           <h2 className="text-xl font-semibold text-ink">{carePlan.heading}</h2>
           <div className="mt-3 space-y-3">
             {carePlan.body.map((line) => (
-              <p key={line} className="text-sm leading-relaxed text-ink-muted">
+              <p key={line} className="text-sm leading-relaxed text-ink-soft">
                 {line}
               </p>
             ))}
@@ -115,10 +115,10 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="section-band section-band--right mt-12 pt-6">
-        <div className="rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
+      <section className="rule-t  mt-12 pt-6">
+        <div className="border border-ink bg-ground-alt p-5">
           <h2 className="text-xl font-semibold text-ink">{processCta.heading}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">{processCta.body}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{processCta.body}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button href={processCta.primaryCta.href}>{processCta.primaryCta.label}</Button>
             <Button href={processCta.secondaryCta.href} variant="ghost">

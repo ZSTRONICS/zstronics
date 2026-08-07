@@ -17,7 +17,7 @@ export default function MobileAuditPage() {
       <section className="mt-5">
         <AbstractScene variant="services" compact />
       </section>
-      <div className="mt-5 rounded-[var(--radius-panel)] border border-line-strong bg-panel p-4">
+      <div className="mt-5 border border-ink bg-ground-alt p-4">
         <AuditForm source="audit" />
       </div>
     </div>

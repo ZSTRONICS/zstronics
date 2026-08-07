@@ -27,10 +27,10 @@ const Scene = dynamic<BrainSceneProps>(() => import("./scene"), {
 /* ─── shared scene vocabulary (mirrored from scene.tsx — keep in sync) ───── */
 
 const CLUSTERS = [
-  { key: "sops", label: "SOPs", fill: "var(--color-accent)", ax: 0.36, ay: 0.34 },
-  { key: "clients", label: "Clients", fill: "var(--color-ok)", ax: 0.66, ay: 0.32 },
-  { key: "automations", label: "Automations", fill: "var(--color-warn)", ax: 0.64, ay: 0.68 },
-  { key: "knowledge", label: "Knowledge", fill: "var(--color-ink-muted)", ax: 0.36, ay: 0.7 },
+  { key: "sops", label: "SOPs", fill: "var(--color-brand)", ax: 0.36, ay: 0.34 },
+  { key: "clients", label: "Clients", fill: "var(--color-brand)", ax: 0.66, ay: 0.32 },
+  { key: "automations", label: "Automations", fill: "var(--color-muted)", ax: 0.64, ay: 0.68 },
+  { key: "knowledge", label: "Knowledge", fill: "var(--color-ink-soft)", ax: 0.36, ay: 0.7 },
 ] as const;
 
 const SOURCES = [
@@ -153,7 +153,7 @@ function StaticBrain({ variant, hidden }: { variant: "full" | "compact"; hidden:
             <path
               d={`M ${x} ${y - 4} L ${x + 4} ${y} L ${x} ${y + 4} L ${x - 4} ${y} Z`}
               fill="none"
-              stroke="var(--color-ink-muted)"
+              stroke="var(--color-ink-soft)"
               strokeOpacity={0.55}
               strokeWidth={1}
             />
@@ -161,8 +161,8 @@ function StaticBrain({ variant, hidden }: { variant: "full" | "compact"; hidden:
               x={right ? x - 10 : x + 10}
               y={y + fs / 3}
               textAnchor={right ? "end" : "start"}
-              fill="var(--color-ink-muted)"
-              fontFamily="var(--font-mono)"
+              fill="var(--color-ink-soft)"
+              fontFamily="var(--font-sans)"
               fontSize={fs}
               letterSpacing="0.08em"
             >
@@ -178,8 +178,8 @@ function StaticBrain({ variant, hidden }: { variant: "full" | "compact"; hidden:
           <text
             x={legendX + 9}
             y={legendY + i * 14}
-            fill="var(--color-ink-muted)"
-            fontFamily="var(--font-mono)"
+            fill="var(--color-ink-soft)"
+            fontFamily="var(--font-sans)"
             fontSize={fs}
             letterSpacing="0.08em"
           >
