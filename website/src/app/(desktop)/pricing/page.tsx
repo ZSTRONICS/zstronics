@@ -27,8 +27,13 @@ export default function PricingPage() {
       <SectionHeading as="h1" eyebrow={pricingHero.kicker} title={pricingHero.h1} lede={pricingHero.sub} />
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <AbstractScene variant="pricing" />
-        <div className="rounded-[var(--radius-panel)] border border-line bg-surface p-5">
+        <div>
+          <AbstractScene variant="pricing" />
+          <p className="fig-label mt-2.5">
+            FIG. <b>01</b> — pricing · commercial architecture
+          </p>
+        </div>
+        <div>
           <p className="mono-label text-accent">Pricing intent</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Commercial clarity before implementation</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
@@ -50,54 +55,62 @@ export default function PricingPage() {
         />
       </section>
 
-      <div className="mt-10 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-10 border-t border-line-strong">
         {pricingBands.map((band) => (
           <article
             key={band.id}
-            className={`rounded-[var(--radius-panel)] border p-5 ${band.featured ? "border-accent bg-panel" : "border-line-strong bg-surface"}`}
+            className={`spec-row grid gap-3 border-l-2 py-6 pl-4 md:grid-cols-[14rem_1fr] md:gap-8 md:pl-5 ${
+              band.featured ? "border-l-accent" : "border-l-transparent"
+            }`}
           >
-            <p className="mono-label text-ink-subtle">{band.timeline}</p>
-            <h2 className="mt-2 text-lg font-semibold text-ink">{band.name}</h2>
-            <p className="tnum mt-1 text-2xl font-semibold text-accent">{band.price}</p>
-            {band.priceNote && <p className="mt-1 text-xs text-ink-subtle">{band.priceNote}</p>}
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{band.summary}</p>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
-              {band.included.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <Button href={band.cta.href} className="mt-4 w-full">
-              {band.cta.label}
-            </Button>
+            <div>
+              <p className="mono-label tnum text-ink-subtle">{band.timeline}</p>
+              <h2 className="mt-2 text-lg font-semibold text-ink">{band.name}</h2>
+              <p className="tnum mt-1 text-2xl font-semibold text-accent">{band.price}</p>
+              {band.priceNote && <p className="mt-1 text-xs text-ink-subtle">{band.priceNote}</p>}
+            </div>
+            <div>
+              <p className="text-sm leading-relaxed text-ink-muted">{band.summary}</p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+                {band.included.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <Button href={band.cta.href} variant={band.featured ? "primary" : "ghost"} className="mt-4">
+                {band.cta.label}
+              </Button>
+            </div>
           </article>
         ))}
       </div>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <SectionHeading eyebrow={pricingDeRisk.kicker} title={pricingDeRisk.heading} />
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 border-t border-line">
           {pricingDeRisk.items.map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
+            <article key={item.title} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
               <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-raised p-5">
+      <section className="section-band section-band--left mt-12 pt-6">
         <p className="mono-label text-accent">{pricingComparison.kicker}</p>
-        <h2 className="mt-2 text-xl font-semibold text-ink">{pricingComparison.heading}</h2>
-        <div className="mt-3 space-y-3">
-          {pricingComparison.body.map((line) => (
-            <p key={line} className="text-sm leading-relaxed text-ink-muted">
-              {line}
-            </p>
-          ))}
+        <div className="margin-note mt-3">
+          <h2 className="text-xl font-semibold text-ink">{pricingComparison.heading}</h2>
+          <div className="mt-3 space-y-3">
+            {pricingComparison.body.map((line) => (
+              <p key={line} className="text-sm leading-relaxed text-ink-muted">
+                {line}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">FAQ</h2>
         <div className="mt-3 border-t border-line">
           {pricingFaq.map((item) => (
@@ -106,14 +119,16 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
-        <h2 className="text-xl font-semibold text-ink">{pricingCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{pricingCta.body}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button href={pricingCta.primaryCta.href}>{pricingCta.primaryCta.label}</Button>
-          <Button href={pricingCta.secondaryCta.href} variant="ghost">
-            {pricingCta.secondaryCta.label}
-          </Button>
+      <section className="section-band section-band--right mt-12 pt-6">
+        <div className="rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
+          <h2 className="text-xl font-semibold text-ink">{pricingCta.heading}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">{pricingCta.body}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button href={pricingCta.primaryCta.href}>{pricingCta.primaryCta.label}</Button>
+            <Button href={pricingCta.secondaryCta.href} variant="ghost">
+              {pricingCta.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </div>

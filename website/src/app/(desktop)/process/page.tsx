@@ -26,8 +26,13 @@ export default function ProcessPage() {
       <SectionHeading as="h1" eyebrow={processHero.kicker} title={processHero.h1} lede={processHero.sub} />
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <AbstractScene variant="process" />
-        <div className="rounded-[var(--radius-panel)] border border-line bg-surface p-5">
+        <div>
+          <AbstractScene variant="process" />
+          <p className="fig-label mt-2.5">
+            FIG. <b>01</b> — process · execution lifecycle
+          </p>
+        </div>
+        <div>
           <p className="mono-label text-accent">Process control map</p>
           <h2 className="mt-2 text-lg font-semibold text-ink">Execution visibility by phase</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
@@ -49,66 +54,77 @@ export default function ProcessPage() {
         />
       </section>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-10 border-t border-line-strong">
         {processSteps.map((step) => (
-          <article key={step.id} className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-5">
-            <p className="mono-label text-accent">{step.index} · {step.week}</p>
-            <h2 className="mt-2 text-xl font-semibold text-ink">{step.name}</h2>
-            <p className="mt-2 font-medium text-ink">{step.headline}</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{step.description}</p>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
-              {step.deliverables.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            {step.note && <p className="mt-3 text-sm leading-relaxed text-ink-subtle">{step.note}</p>}
+          <article key={step.id} className="spec-row grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8">
+            <div>
+              <p className="mono-label tnum text-accent">{step.index}</p>
+              <p className="mono-label tnum mt-1.5 text-ink-subtle">{step.week}</p>
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold text-ink">{step.name}</h2>
+              <p className="mt-1 font-medium text-ink">{step.headline}</p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">{step.description}</p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+                {step.deliverables.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {step.note && <p className="mt-3 text-sm leading-relaxed text-ink-subtle">{step.note}</p>}
+            </div>
           </article>
         ))}
       </div>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-raised p-5">
+      <section className="section-band section-band--left mt-12 pt-6">
         <p className="mono-label text-accent">{processGuarantee.kicker}</p>
-        <h2 className="mt-2 text-xl font-semibold text-ink">{processGuarantee.heading}</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
-          {processGuarantee.terms.map((term) => (
-            <li key={term}>{term}</li>
-          ))}
-        </ul>
+        <div className="margin-note mt-3">
+          <h2 className="text-xl font-semibold text-ink">{processGuarantee.heading}</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
+            {processGuarantee.terms.map((term) => (
+              <li key={term}>{term}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <SectionHeading eyebrow={processCannotFix.kicker} title={processCannotFix.heading} lede={processCannotFix.intro} />
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="margin-note mt-5 space-y-4">
           {processCannotFix.items.map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
-              <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
-            </article>
+            <div key={item.title}>
+              <p className="font-medium text-ink">{item.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line bg-surface p-5">
+      <section className="section-band section-band--left mt-12 pt-6">
         <p className="mono-label text-accent">{carePlan.kicker}</p>
-        <h2 className="mt-2 text-xl font-semibold text-ink">{carePlan.heading}</h2>
-        <div className="mt-3 space-y-3">
-          {carePlan.body.map((line) => (
-            <p key={line} className="text-sm leading-relaxed text-ink-muted">
-              {line}
-            </p>
-          ))}
+        <div className="margin-note mt-3">
+          <h2 className="text-xl font-semibold text-ink">{carePlan.heading}</h2>
+          <div className="mt-3 space-y-3">
+            {carePlan.body.map((line) => (
+              <p key={line} className="text-sm leading-relaxed text-ink-muted">
+                {line}
+              </p>
+            ))}
+          </div>
+          <p className="tnum mt-3 text-sm font-medium text-ink">{carePlan.priceLine}</p>
         </div>
-        <p className="mt-3 text-sm font-medium text-ink">{carePlan.priceLine}</p>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
-        <h2 className="text-xl font-semibold text-ink">{processCta.heading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{processCta.body}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button href={processCta.primaryCta.href}>{processCta.primaryCta.label}</Button>
-          <Button href={processCta.secondaryCta.href} variant="ghost">
-            {processCta.secondaryCta.label}
-          </Button>
+      <section className="section-band section-band--right mt-12 pt-6">
+        <div className="rounded-[var(--radius-panel)] border border-line-strong bg-panel p-5">
+          <h2 className="text-xl font-semibold text-ink">{processCta.heading}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">{processCta.body}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button href={processCta.primaryCta.href}>{processCta.primaryCta.label}</Button>
+            <Button href={processCta.secondaryCta.href} variant="ghost">
+              {processCta.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </div>
