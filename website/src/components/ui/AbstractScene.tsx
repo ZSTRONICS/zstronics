@@ -37,11 +37,11 @@ export function AbstractScene({
   return (
     <figure className={`border border-ink bg-ground p-4 ${className}`}>
       <svg viewBox="0 0 320 160" className="h-auto w-full" aria-hidden>
-        <rect x="1" y="1" width="318" height="158" rx="10" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
+        <rect x="1" y="1" width="318" height="158" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
 
-        <rect x="22" y="24" width="70" height="20" rx="4" fill="var(--color-ground-alt)" stroke="var(--color-line)" />
-        <rect x="125" y="24" width="70" height="20" rx="4" fill="var(--color-ground-alt)" stroke="var(--color-line)" />
-        <rect x="228" y="24" width="70" height="20" rx="4" fill="var(--color-ground-alt)" stroke="var(--color-line)" />
+        <rect x="22" y="24" width="70" height="20" fill="var(--color-ground-alt)" stroke="var(--color-line)" />
+        <rect x="125" y="24" width="70" height="20" fill="var(--color-ground-alt)" stroke="var(--color-line)" />
+        <rect x="228" y="24" width="70" height="20" fill="var(--color-ground-alt)" stroke="var(--color-line)" />
 
         <path d="M57 44 C70 66, 112 66, 160 98" fill="none" stroke="var(--color-brand)" strokeOpacity="0.55" strokeWidth="2" />
         <path d="M160 98 C196 72, 238 72, 263 44" fill="none" stroke="var(--color-brand)" strokeOpacity="0.42" strokeWidth="2" />
@@ -50,7 +50,7 @@ export function AbstractScene({
         <circle cx="160" cy="98" r="4.2" fill="var(--color-brand)" />
         <circle cx="263" cy="44" r="3.8" fill="var(--color-brand)" />
 
-        <rect x="100" y="112" width="120" height="24" rx="5" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
+        <rect x="100" y="112" width="120" height="24" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
         <path d="M118 124 H202" stroke="var(--color-ink)" strokeWidth="2" />
       </svg>
 

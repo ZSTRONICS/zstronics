@@ -64,7 +64,7 @@ export function MobileHeader() {
         className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto overscroll-contain bg-ground px-4 pb-28 pt-4"
       >
         <nav aria-label="Mobile main">
-          <ul className="space-y-1">
+          <ul role="list" className="space-y-1">
             {mainNav
               .filter((i) => !("mega" in i && i.mega))
               .map((item) => (
@@ -72,7 +72,7 @@ export function MobileHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`block px-2 py-3 text-lg font-medium focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
+                    className={`flex min-h-11 items-center px-2 py-3 text-lg font-medium focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
                       pathname.startsWith(item.href) ? "text-brand" : "text-ink"
                     }`}
                   >
@@ -85,7 +85,7 @@ export function MobileHeader() {
           <div className="space-y-2">
             {serviceClusters.map((cluster) => (
               <details key={cluster.id} className="group hairline-b">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-2 py-3 font-medium text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-2 py-3 font-medium text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2">
                   {cluster.label}
                   <span
                     aria-hidden
@@ -94,13 +94,13 @@ export function MobileHeader() {
                     +
                   </span>
                 </summary>
-                <ul className="space-y-1 pb-3 pl-4">
+                <ul role="list" className="space-y-1 pb-3 pl-4">
                   {cluster.services.map((s) => (
                     <li key={s.slug}>
                       <Link
                         href={`/services/${s.slug}`}
                         onClick={() => setOpen(false)}
-                        className="block py-2 text-[0.9375rem] text-ink-soft focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+                        className="flex min-h-11 items-center py-2 text-[0.9375rem] text-ink-soft focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
                       >
                         {s.label}
                       </Link>

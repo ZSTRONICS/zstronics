@@ -19,7 +19,7 @@ export function ClusterAbstract({
   return (
     <div aria-hidden className={`pointer-events-none select-none ${className}`}>
       <svg viewBox="0 0 180 90" className="h-auto w-full">
-        <rect x="1" y="1" width="178" height="88" rx="8" fill="var(--color-ground)" stroke="var(--color-line)" />
+        <rect x="1" y="1" width="178" height="88" fill="var(--color-ground)" stroke="var(--color-line)" />
 
         <path d="M20 64 C46 44, 68 44, 94 64" fill="none" stroke={tint} strokeOpacity="0.42" strokeWidth="2" />
         <path d="M86 64 C110 46, 132 46, 160 64" fill="none" stroke={tint} strokeOpacity="0.3" strokeWidth="2" />
@@ -30,9 +30,9 @@ export function ClusterAbstract({
         <circle cx="94" cy="64" r="3" fill={tint} fillOpacity="0.8" />
         <circle cx="160" cy="64" r="3" fill={tint} fillOpacity="0.7" />
 
-        <rect x="18" y="20" width="8" height="8" rx="2" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
-        <rect x="64" y="20" width="12" height="8" rx="2" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
-        <rect x="116" y="20" width="12" height="8" rx="2" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
+        <rect x="18" y="20" width="8" height="8" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
+        <rect x="64" y="20" width="12" height="8" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
+        <rect x="116" y="20" width="12" height="8" fill="var(--color-ground-alt)" stroke="var(--color-ink)" />
       </svg>
     </div>
   );

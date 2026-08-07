@@ -3,14 +3,19 @@
 import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
 /* Shared field primitives — visible labels always, inline errors below the
-   field, correct autocomplete/inputmode. Design law: 6 states, focus rings. */
+   field, correct autocomplete/inputmode. Design law: 6 states, focus rings.
+   Rest = border-line, hover = border-ink, focus/active = border-brand (plus
+   the 2px accent outline for keyboard focus), error = border-alert with a
+   text-alert message tied by aria-describedby. Radius 0, min-h-11 so every
+   control clears the 44px mobile hit target too. */
 
 const inputBase =
-  "w-full border bg-ground px-3.5 py-2.5 text-[0.9375rem] text-ink " +
+  "min-h-11 w-full border border-line bg-ground px-3.5 py-2.5 text-[0.9375rem] text-ink " +
   "placeholder:text-muted transition-colors duration-150 " +
-  "border-ink hover:border-muted focus:border-brand focus:outline-none " +
+  "hover:border-ink focus:border-brand focus:outline-none active:border-brand " +
   "focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 " +
-  "disabled:opacity-50 disabled:cursor-not-allowed aria-[invalid=true]:border-alert";
+  "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-line " +
+  "aria-[invalid=true]:border-alert";
 
 export function FieldShell({
   label,
@@ -38,9 +43,13 @@ export function FieldShell({
         )}
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-xs text-muted">{hint}</p>}
+      {hint && !error && (
+        <p id={`${htmlFor}-hint`} className="mt-1.5 text-xs text-muted">
+          {hint}
+        </p>
+      )}
       {error && (
-        <p role="alert" className="mt-1.5 text-xs text-alert">
+        <p id={`${htmlFor}-error`} role="alert" className="mt-1.5 text-xs text-alert">
           {error}
         </p>
       )}
@@ -68,7 +77,7 @@ export function TextField({
         id={fieldId}
         required={required}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${fieldId}-err` : undefined}
+        aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
         className={inputBase}
         {...rest}
       />
@@ -96,6 +105,7 @@ export function TextArea({
         id={fieldId}
         required={required}
         aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
         rows={4}
         className={`${inputBase} resize-y`}
         {...rest}
@@ -126,6 +136,7 @@ export function SelectField({
         id={fieldId}
         required={required}
         aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
         className={`${inputBase} bg-ground text-ink appearance-none`}
         {...rest}
       >
@@ -139,7 +150,13 @@ export function SelectField({
   );
 }
 
-/** Multi-select chip group (tool stack, pains) — real checkboxes, card-look. */
+/**
+ * Multi-select chip group (tool stack, pains) — real checkboxes styled as
+ * toggle rows. Rest = border-line, hover = border-ink, focus-visible = 2px
+ * accent outline, active (pressed) = ground-alt fill, selected = border-brand,
+ * disabled = 45% opacity. Each label is min-h-11 so the tap target clears
+ * 44px on /m even though the visible chip is compact.
+ */
 export function ChipGroup({
   legend,
   options,
@@ -162,10 +179,10 @@ export function ChipGroup({
           return (
             <label
               key={opt}
-              className={`cursor-pointer select-none border px-3.5 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand has-[:focus-visible]:outline-offset-2 ${
+              className={`inline-flex min-h-11 cursor-pointer select-none items-center border px-3.5 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand has-[:focus-visible]:outline-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-45 ${
                 active
-                  ? "border-brand bg-brand/10 text-ink"
-                  : "border-ink text-ink-soft hover:border-muted hover:text-ink"
+                  ? "border-brand bg-brand/10 text-ink active:bg-brand/20"
+                  : "border-line text-ink-soft hover:border-ink hover:text-ink active:border-ink active:bg-ground-alt"
               }`}
             >
               <input
