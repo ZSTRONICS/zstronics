@@ -28,13 +28,16 @@ export function ServiceDetail({
         lede={service.heroSub}
       />
 
-      <div className="mt-8">
+      <figure className="mt-8">
         <ServiceAnimation
           animation={service.animation}
           variant={compact ? "compact" : "full"}
           className="w-full"
         />
-      </div>
+        <figcaption className="fig-label mt-2.5">
+          FIG. <b>01</b> — {service.name} · live demo
+        </figcaption>
+      </figure>
 
       <section className="mt-8">
         <InfographicRail
@@ -90,7 +93,7 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
           <Glyph name="chart" className="size-5 text-accent" />
           {service.problem.heading}
@@ -104,42 +107,46 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
           <Glyph name="flow" className="size-5 text-accent" />
           {service.build.heading}
         </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 border-t border-line">
           {service.build.items.slice(0, 3).map((item) => (
-            <article key={item.title} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
+            <article key={item.title} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
               <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
-              <p className="mono-label mt-3 text-ink-subtle">{item.tools.join(" · ")}</p>
+              <div>
+                <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
+                <p className="mono-label mt-2.5 text-ink-subtle">{item.tools.join(" · ")}</p>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 rounded-[var(--radius-panel)] border border-line-strong bg-raised p-5">
+      <section className="mt-12 margin-note">
         <p className="mono-label inline-flex items-center gap-1.5 text-accent"><Glyph name="chart" className="size-4" /> ROI math</p>
-        <p className="mt-2 font-medium text-ink">{service.roiMath.line}</p>
+        <p className="mt-2 font-medium tnum text-ink">{service.roiMath.line}</p>
         <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{service.roiMath.note}</p>
       </section>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="spark" className="size-5 text-accent" /> How this ships</h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <div className="mt-6 border-t border-line">
           {service.process.slice(0, 3).map((step) => (
-            <article key={step.step} className="rounded-[var(--radius-panel)] border border-line bg-surface p-4">
+            <article key={step.step} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
               <p className="mono-label text-ink-subtle">{step.week}</p>
-              <h3 className="mt-2 text-base font-semibold text-ink">{step.step}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.deliverable}</p>
+              <div>
+                <h3 className="text-base font-semibold text-ink">{step.step}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.deliverable}</p>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-12">
+      <section className="section-band section-band--left mt-12 pt-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink"><Glyph name="check" className="size-5 text-accent" /> FAQ</h2>
         <div className="mt-3 border-t border-line">
           {service.faq.slice(0, 4).map((item) => (
