@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
 
-/** Mono section eyebrow: "▸ SERVICES / 04" — telemetry, not decoration. */
+/** Mono section reference: "—— SERVICES / 04". A spec-sheet label, not decoration. */
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`mono-label text-ink-muted flex items-center gap-2 ${className}`}>
-      <span aria-hidden className="text-accent">
-        ▸
-      </span>
+    <p className={`mono-label flex items-center gap-2.5 text-ink-subtle ${className}`}>
+      <span aria-hidden className="inline-block h-px w-4 bg-accent" />
       {children}
     </p>
   );

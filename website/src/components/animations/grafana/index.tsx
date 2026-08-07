@@ -361,6 +361,7 @@ export default function GrafanaMonitor({
     <AnimFrame
       label="Monitoring dashboard: a time-series chart of workflow executions per five minutes, a stat panel showing a 99.97 percent workflow success rate, and an eight-cell workflow health grid where one cell briefly turns amber, auto-retries, and recovers to green."
       title="monitoring · ops-overview"
+      tone="screen"
       className={className}
     >
       <div ref={setRoot} className="w-full">

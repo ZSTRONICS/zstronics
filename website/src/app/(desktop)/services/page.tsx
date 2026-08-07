@@ -33,9 +33,9 @@ const clusterMeta: Record<string, { glyph: GlyphName; label: string; purpose: st
 };
 
 export const metadata: Metadata = buildMetadata({
-  title: "Services — 14 automation builds, each with a live demo",
+  title: "Services — 15 automation builds, each with a live demo",
   description:
-    "Explore all 14 ZSTronics services across operations, customer comms, knowledge systems, and build/run engineering. Every service includes a working demo and fixed pricing bands.",
+    "Explore all 15 ZSTronics services across operations, customer comms, knowledge systems, and build/run engineering. Every service includes a working demo and fixed pricing bands.",
   path: "/services",
 });
 
@@ -45,7 +45,7 @@ export default function ServicesPage() {
       <SectionHeading
         as="h1"
         eyebrow="Services"
-        title="14 automation services. One rule: show the working demo."
+        title="15 automation services. One rule: show the working demo."
         lede="Pick a workflow, open the service page, and review mechanism + pricing in plain terms."
       />
 
@@ -53,7 +53,7 @@ export default function ServicesPage() {
         <InfographicRail
           emphasis="feature"
           items={[
-            { label: "Service count", value: "14", detail: "Grouped by operational outcome, not generic categories.", icon: "stack" },
+            { label: "Service count", value: "15", detail: "Grouped by operational outcome, not generic categories.", icon: "stack" },
             { label: "Build model", value: "Fixed scope", detail: "Quote, acceptance criteria, and boundaries are written up front.", icon: "shield" },
             { label: "Proof type", value: "Live demos", detail: "Every service shows the mechanism instead of marketing-only claims.", icon: "spark" },
             { label: "Delivery target", value: "30 days", detail: "First production automation rollout window for qualified builds.", icon: "clock" },

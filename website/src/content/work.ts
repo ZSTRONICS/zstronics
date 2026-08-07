@@ -147,5 +147,5 @@ export const workCta: WorkCta = {
   heading: "See the numbers for your own operation",
   body: "Use the audit to map your top automation opportunities, budget range, and rollout order.",
   primaryCta: { label: "Book a free automation audit", href: "/audit" },
-  secondaryCta: { label: "See all 14 services", href: "/services" },
+  secondaryCta: { label: "See all 15 services", href: "/services" },
 };

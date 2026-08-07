@@ -77,7 +77,7 @@ export default function Home() {
             </div>
           </div>
 
-          <aside className="blueprint-frame bg-panel/78 p-4 sm:p-5">
+          <aside className="paper-frame bg-raised p-4 sm:p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="mono-label text-accent">Trust snapshot</p>
@@ -102,7 +102,7 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="blueprint-divider mt-4" />
+            <div className="rule-strong mt-4" />
 
             <div className="mt-4 rounded-[var(--radius-panel)] border border-line bg-surface/72 p-3.5">
               <div className="flex items-center justify-between gap-2">

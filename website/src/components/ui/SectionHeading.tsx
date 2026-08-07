@@ -11,7 +11,7 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** Left-aligned editorial heading block (never centered — design law §9). */
+/** Left-aligned document heading block (never centered — design law). */
 export function SectionHeading({
   eyebrow,
   title,
@@ -28,10 +28,10 @@ export function SectionHeading({
         : "text-xl md:text-2xl";
   return (
     <div className={`max-w-2xl ${className}`}>
-      {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
+      {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
       <Tag
         id={id}
-        className={`${size} font-semibold tracking-[-0.02em] text-balance text-ink`}
+        className={`${size} font-semibold tracking-display text-balance text-ink`}
       >
         {title}
       </Tag>

@@ -12,7 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core = [
     { path: "", priority: 1.0 },
     { path: "/services", priority: 0.9 },
+    { path: "/industries", priority: 0.85 },
     { path: "/pricing", priority: 0.9 },
+    { path: "/faq", priority: 0.7 },
     { path: "/process", priority: 0.8 },
     { path: "/work", priority: 0.7 },
     { path: "/about", priority: 0.6 },

@@ -363,7 +363,7 @@ export default function DogfoodPipeline({
       className={className}
     >
       <div ref={rootRef} className="rm-stop">
-        <div className="dot-grid">
+        <div className="graph-grid">
           <svg viewBox={L.vb} className="block h-auto w-full" fill="none">
             {/* ── edges (base) ── */}
             {edgeDs.map((d, i) => (

@@ -115,7 +115,7 @@ export function Header() {
                   onMouseLeave={scheduleCloseMega}
                   onClick={() => setMegaOpen(false)}
                 >
-                  <div className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-6 shadow-[0_10px_24px_rgba(17,19,23,0.14)]">
+                  <div className="rounded-[var(--radius-panel)] border border-line-strong bg-surface p-6">
                     <div className="max-h-[min(70vh,34rem)] overflow-auto pr-1">
                       <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                         {serviceClusters.map((cluster) => (
@@ -146,7 +146,7 @@ export function Header() {
                         href="/services"
                         className="mono-label text-accent hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
                       >
-                        All 14 services →
+                        All 15 services →
                       </Link>
                     </div>
                   </div>

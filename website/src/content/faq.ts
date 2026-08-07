@@ -37,7 +37,7 @@ export const siteFaq: SiteFaqItem[] = [
   {
     id: "scope",
     q: "What does ZSTronics actually build?",
-    a: "14 services across four clusters: workflow automation (n8n, Make, Zapier), AI agents, chatbots, voice agents, lead-gen pipelines, email triage, P&L and finance automation, SOP automation, Company Brain knowledge systems, RAG and document AI, plus custom software, ERP, DevOps, and business websites. If a task is repetitive, rule-based, and eats hours every week, it’s probably in scope — and the matching service page has a working demo of it.",
+    a: "15 services across four clusters: workflow automation (n8n, Make, Zapier), AI agents, chatbots, voice agents, lead-gen pipelines, email triage, P&L and finance automation, SOP automation, Company Brain knowledge systems, RAG and document AI, plus custom software, ERP, DevOps, and business websites. If a task is repetitive, rule-based, and eats hours every week, it’s probably in scope — and the matching service page has a working demo of it.",
   },
   {
     id: "pricing",

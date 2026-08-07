@@ -517,7 +517,7 @@ export default function FunnelAnimation({
       title="funnel · speed-to-lead.live"
       className={className}
     >
-      <div ref={rootRef} className="dot-grid">
+      <div ref={rootRef} className="graph-grid">
         <svg viewBox={G.vb} className="block h-auto w-full">
           {/* funnel stages — tone fill + hairline stroke (self-draws in intro) */}
           {G.stages.map((s) => (

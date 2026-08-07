@@ -69,7 +69,7 @@ export default function OgImage() {
             paddingTop: 28,
           }}
         >
-          <span>14 services</span>
+          <span>15 services</span>
           <span>·</span>
           <span>fixed quotes</span>
           <span>·</span>

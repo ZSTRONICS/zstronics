@@ -9,6 +9,7 @@ import leadGen from "./lead-gen";
 import companyBrain from "./company-brain";
 import rag from "./rag";
 import aiAgents from "./ai-agents";
+import aiPod from "./ai-pod";
 import customSoftware from "./custom-software";
 import erp from "./erp";
 import devops from "./devops";
@@ -26,6 +27,7 @@ export const services: ServiceContent[] = [
   companyBrain,
   rag,
   aiAgents,
+  aiPod,
   customSoftware,
   erp,
   devops,

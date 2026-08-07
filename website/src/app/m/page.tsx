@@ -29,7 +29,7 @@ export default function MobileHome() {
         </Button>
       </div>
 
-      <section className="blueprint-frame mt-7 bg-panel/75 p-4">
+      <section className="paper-frame mt-7 bg-raised p-4">
         <p className="mono-label text-accent">Trust snapshot</p>
         <div className="mt-3 space-y-2.5">
           {homeStats.map((stat, idx) => (

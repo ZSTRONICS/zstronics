@@ -83,13 +83,23 @@ export interface AnimFrameProps {
   title: string;
   children: ReactNode;
   className?: string;
-  /** darker terminal-style body (defaults to panel tone) */
-  tone?: "panel" | "surface";
+  /**
+   * `panel` (default) and `surface` are paper tones for diagrammatic demos.
+   * `screen` is the dark bezel — tool-authentic demos ONLY (grafana, terminal),
+   * where the real tool is dark and a light re-skin would be a lie.
+   */
+  tone?: "panel" | "surface" | "screen";
 }
 
+const TONES = {
+  panel: "bg-panel border-line-strong",
+  surface: "bg-surface border-line",
+  screen: "screen-frame",
+} as const;
+
 /**
- * Panel chrome for service demos: mono header strip with status dot,
- * hairline border, engineering-document look. Children are the animation.
+ * Figure chrome for every service demo: a mono header strip with a status dot
+ * over a hairline sheet. Children are the animation.
  */
 export function AnimFrame({
   label,
@@ -99,23 +109,30 @@ export function AnimFrame({
   tone = "panel",
 }: AnimFrameProps) {
   const reduced = useReducedMotionSafe();
+  const screen = tone === "screen";
   return (
     <figure
       role="img"
       aria-label={label}
-      className={`overflow-hidden rounded-[var(--radius-panel)] border border-line-strong ${
-        tone === "panel" ? "bg-panel" : "bg-surface"
-      } ${className}`}
+      className={`overflow-hidden rounded-[var(--radius-panel)] ${
+        screen ? "" : "border"
+      } ${TONES[tone]} ${className}`}
     >
       <figcaption
         aria-hidden
-        className="hairline-b flex items-center gap-2.5 px-4 py-2.5"
+        className={`flex items-center gap-2.5 px-4 py-2.5 ${
+          screen ? "border-b border-screen-line" : "hairline-b"
+        }`}
       >
         <span
           className={`size-2 rounded-full ${reduced ? "bg-ok" : "bg-ok animate-pulse rm-stop"}`}
         />
-        <span className="mono-label text-ink-muted">{title}</span>
-        <span className="mono-label ml-auto text-ink-subtle">
+        <span className={`mono-label ${screen ? "text-screen-ink" : "text-ink-muted"}`}>
+          {title}
+        </span>
+        <span
+          className={`mono-label ml-auto ${screen ? "text-screen-ink/60" : "text-ink-subtle"}`}
+        >
           {reduced ? "static view" : "live"}
         </span>
       </figcaption>

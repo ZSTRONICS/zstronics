@@ -15,6 +15,7 @@ export const SERVICE_SLUGS = [
   "erp",
   "custom-software",
   "business-websites",
+  "ai-pod",
 ] as const;
 
 export const BUDGET_BANDS = ["<1k", "1-3k", "3-10k", "10k+", "unsure"] as const;

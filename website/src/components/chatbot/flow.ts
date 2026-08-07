@@ -142,6 +142,11 @@ const SERVICE_COPY: Record<ServiceSlug, string[]> = {
     "A website wired for speed-to-lead — the site is the first automation we build for you.",
     "Integrated pipelines respond 59% faster and convert 37% more — typical for this type of automation.",
   ],
+  "ai-pod": [
+    "One use case, one KPI agreed before any code, live on real records inside 30 days.",
+    "A principal engineer plus Claude agents doing the repetitive build work — fixed quote, never hourly.",
+    "Week 6 is the KPI reading and handover. Then the next use case gets scoped.",
+  ],
 };
 
 const CLUSTER_COPY: Record<ClusterId, string[]> = {
@@ -246,7 +251,7 @@ export const FLOW: Record<NodeId, FlowNode> = {
 
   services: {
     id: "services",
-    bot: ["14 services, four lanes. Which fits?"],
+    bot: ["15 services, four lanes. Which fits?"],
     replies: [
       ...serviceClusters.map((c) => ({
         label: c.label,

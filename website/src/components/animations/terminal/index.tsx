@@ -239,7 +239,7 @@ export default function Terminal({
       <AnimFrame
         label={label}
         title="term · zst@edge-01"
-        className="terminal-chrome"
+        tone="screen"
       >
         {/* traffic-light dots — token grays, never mac red/yellow/green */}
         <div className="hairline-b flex items-center gap-1.5 px-4 py-2.5">

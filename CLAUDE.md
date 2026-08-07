@@ -32,7 +32,7 @@ pnpm test         # vitest (rate-limit, schemas, flow engine, jsonld)
 
 ## Non-negotiables (digest — full law in the skills)
 
-- Dark-first "industrial blueprint precision": near-black `#0B0C0E`, ONE accent `#FF5C1A`, hairline borders, dot-grid, mono telemetry, radius 0–4px, asymmetric layout. No purple, no glassmorphism, no glow, no emoji icons, no centered-hero-plus-3-cards, no stock imagery.
+- "Engineering paper": the page reads as a technical document. Warm paper `#F5F3ED`, ink `#14161A`, ONE accent `#C2410C` rust, hairline rules, graph-paper grid, mono figure labels, radius 0–2px, asymmetric layout. Depth comes from rule weight and paper tone — **no shadows, ever**. Dark surfaces only inside `.screen-frame` around tool-authentic demos. No purple, no gradients, no glassmorphism, no glow, no emoji icons, no centered-hero-plus-3-cards, no stock imagery.
 - Copy: specific nouns and numbers; banned-word blacklist enforced by grep (see zst-copy skill).
 - Animation: transform/opacity only, reduced-motion = completed state, deterministic first paint, IO-gated, ≤1 canvas loop live.
 - Every interactive element: 6 states + visible focus ring. WCAG 2.2 AA minimum.

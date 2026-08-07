@@ -184,7 +184,7 @@ export function HomeAnimationScrollShowcase({
       >
         <div
           key={`purpose-${index}`}
-          className={`pointer-events-none absolute top-12 right-3 z-[120] w-auto max-w-[min(82%,26rem)] rounded-[var(--radius-panel)] border border-accent/80 bg-canvas/96 px-3 py-2 shadow-[0_8px_22px_rgba(0,0,0,0.38)] sm:top-3 sm:max-w-[min(86%,30rem)] ${compact ? "animate-[showcasePurposePop_1600ms_var(--ease-out-industrial)_forwards]" : "animate-[showcasePurposePop_2000ms_var(--ease-out-industrial)_forwards]"}`}
+          className={`pointer-events-none absolute top-12 right-3 z-[120] w-auto max-w-[min(82%,26rem)] rounded-[var(--radius-panel)] border border-accent bg-surface px-3 py-2 sm:top-3 sm:max-w-[min(86%,30rem)] ${compact ? "animate-[showcasePurposePop_1600ms_var(--ease-out-industrial)_forwards]" : "animate-[showcasePurposePop_2000ms_var(--ease-out-industrial)_forwards]"}`}
           aria-live="polite"
         >
           <p className="mono-label text-accent">Use case</p>

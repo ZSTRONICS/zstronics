@@ -8,6 +8,7 @@
  */
 import { createElement, type ReactElement } from "react";
 import { site } from "@/config/site";
+import { siteFaq } from "@/content/faq";
 import type { ServiceContent } from "@/content/services/types";
 
 const SCHEMA_CONTEXT = "https://schema.org";
@@ -88,6 +89,34 @@ export function breadcrumbGraph(items: BreadcrumbItem[]): JsonLdGraph {
   return {
     "@context": SCHEMA_CONTEXT,
     "@graph": [breadcrumbList(items)],
+  };
+}
+
+/* ──────────────────────────────── /faq page ──────────────────────────────── */
+
+/**
+ * Site-wide FAQ graph. `mainEntity` is built from `siteFaq` — the SAME array
+ * `FaqPageDoc` renders, so the markup mirrors visible on-page content (a hard
+ * Google requirement). Never feed this builder items the page hides.
+ */
+export function faqPageGraph(): JsonLdGraph {
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${site.url}/faq#faq`,
+        mainEntity: siteFaq.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      breadcrumbList([
+        { name: "Home", path: "/" },
+        { name: "FAQ", path: "/faq" },
+      ]),
+    ],
   };
 }
 

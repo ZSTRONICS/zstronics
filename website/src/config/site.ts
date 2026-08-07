@@ -88,6 +88,7 @@ export const serviceClusters: NavCluster[] = [
     id: "build-and-run",
     label: "Build & run",
     services: [
+      { slug: "ai-pod", label: "AI Delivery Pod" },
       { slug: "custom-software", label: "Custom SaaS & Internal Tools" },
       { slug: "erp", label: "ERP Implementation" },
       { slug: "devops", label: "DevOps & Cloud" },
@@ -98,6 +99,7 @@ export const serviceClusters: NavCluster[] = [
 
 export const mainNav = [
   { href: "/services", label: "Services", mega: true },
+  { href: "/industries", label: "Industries" },
   { href: "/process", label: "Process" },
   { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
@@ -129,6 +131,7 @@ export const footerGroups = [
   {
     label: "Build",
     links: [
+      { href: "/services/ai-pod", label: "AI Delivery Pod" },
       { href: "/services/custom-software", label: "Custom Software" },
       { href: "/services/erp", label: "ERP" },
       { href: "/services/devops", label: "DevOps & Cloud" },
@@ -138,7 +141,9 @@ export const footerGroups = [
   {
     label: "Company",
     links: [
+      { href: "/industries", label: "Industries" },
       { href: "/process", label: "How we work" },
+      { href: "/faq", label: "FAQ" },
       { href: "/pricing", label: "Pricing" },
       { href: "/work", label: "Proof" },
       { href: "/about", label: "About" },

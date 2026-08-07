@@ -25,14 +25,14 @@ export const metadata: Metadata = buildMetadata({
 export default function MobileServicesPage() {
   return (
     <div className="px-4 py-10">
-      <SectionHeading as="h1" eyebrow="Services" title="14 automation services" lede="Tap a service to see how it works, what it costs, and what happens next." />
+      <SectionHeading as="h1" eyebrow="Services" title="15 automation services" lede="Tap a service to see how it works, what it costs, and what happens next." />
 
       <section className="mt-7">
         <InfographicRail
           compact
           emphasis="feature"
           items={[
-            { label: "Service count", value: "14", icon: "stack" },
+            { label: "Service count", value: "15", icon: "stack" },
             { label: "Build model", value: "Fixed scope", icon: "shield" },
             { label: "Proof", value: "Live demos", icon: "spark" },
             { label: "Target", value: "30 days", icon: "clock" },

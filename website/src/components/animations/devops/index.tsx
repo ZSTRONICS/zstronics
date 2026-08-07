@@ -352,7 +352,7 @@ export default function DevopsPipeline({
       <div ref={rootRef}>
         {/* ── stage rail ── */}
         <div className="relative">
-          {variant === "full" && <div className="dot-grid absolute inset-0" />}
+          {variant === "full" && <div className="graph-grid absolute inset-0" />}
           <svg viewBox={g.vb} className="relative block h-auto w-full">
             <defs>
               <radialGradient id={glowId}>
