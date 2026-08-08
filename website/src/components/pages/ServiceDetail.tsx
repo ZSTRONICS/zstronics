@@ -43,7 +43,7 @@ export function ServiceDetail({
         <InfographicRail
           compact={compact}
           items={[
-            { label: "Build model", value: "Fixed scope", icon: "check" },
+            { label: "Build model", value: "Fixed scope", icon: "check", tone: "favourable" },
             { label: "Timeline", value: "2–8 weeks", icon: "clock" },
             { label: "Runtime", value: "Monitored", icon: "shield" },
             { label: "Handover", value: "Owned by your team", icon: "stack" },
@@ -81,6 +81,7 @@ export function ServiceDetail({
                 value: "Approved",
                 detail: "High-risk actions are gated by named human approvers.",
                 icon: "check",
+                tone: "favourable",
               },
               {
                 label: "Transfer",
@@ -113,9 +114,17 @@ export function ServiceDetail({
           {service.build.heading}
         </h2>
         <div className="mt-6 border-t border-line">
-          {service.build.items.slice(0, 3).map((item) => (
+          {service.build.items.slice(0, 3).map((item, index) => (
             <article key={item.title} className="spec-row grid gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
-              <h3 className="text-base font-semibold text-ink">{item.title}</h3>
+              <h3 className="flex items-center gap-3 text-base font-semibold text-ink">
+                {/* pack's service-row marker: a 26px solid square, first one
+                    Signal Blue, the rest ink — one blue square per row. */}
+                <span
+                  aria-hidden
+                  className={`size-[26px] shrink-0 bg-current ${index === 0 ? "text-brand" : "text-ink"}`}
+                />
+                {item.title}
+              </h3>
               <div>
                 <p className="text-sm leading-relaxed text-ink-soft">{item.body}</p>
                 <p className="label mt-2.5 text-muted">{item.tools.join(" · ")}</p>
@@ -128,7 +137,9 @@ export function ServiceDetail({
       <section className="rule-t mt-16 pt-10">
         <p className="label inline-flex items-center gap-2 text-muted"><Glyph name="chart" className="size-4" /> ROI math</p>
         <div className="margin-note mt-3">
-          <p className="font-medium tnum text-ink">{service.roiMath.line}</p>
+          {/* the recovered-dollar figure is the favourable metric this whole
+              section exists to state — colour goes on that data, not the label. */}
+          <p className="font-medium tnum text-brand">{service.roiMath.line}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{service.roiMath.note}</p>
         </div>
       </section>

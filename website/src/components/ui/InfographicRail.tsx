@@ -5,15 +5,26 @@ export interface InfographicItem {
   value: string;
   detail?: string;
   icon: GlyphName;
+  /**
+   * Mirrors the KPI row's delta rule from the brand pack ("Signal Blue for
+   * favourable ... #4A4744 for flat"): a `favourable` value carries Signal
+   * Blue, everything else stays `ink`. Optional and defaulting to "default"
+   * so every existing caller — which renders a plain ink figure — is
+   * unaffected. Callers should mark at most one item per rail, matching the
+   * pack's "one blue marker per row" discipline.
+   */
+  tone?: "default" | "favourable";
 }
 
 /**
  * A ruled spec row, not a row of cards — these cells hold no interaction, so
  * the design law says divide them with rules instead of boxing each one.
  *
- * The glyphs are markers, not actions: they render in `muted`. Signal Blue in
- * here would put four to eight primary-weight accents in one viewport, and
- * the brand allows one.
+ * The glyphs are markers, not actions: they always render in `muted`. Colour
+ * lives on the figure, not the icon — putting Signal Blue on every glyph
+ * would scatter four to eight primary-weight accents across one viewport.
+ * The value itself may carry Signal Blue, but only when the caller opts an
+ * item in via `tone: "favourable"` (see `InfographicItem`).
  *
  * Divider rules are computed per cell from its real row/column position at
  * each breakpoint (not `divide-x`/`divide-y`, which key off DOM order via
@@ -71,7 +82,7 @@ export function InfographicRail({
             <Glyph name={item.icon} className={`text-muted ${feature ? "size-5" : "size-4"}`} />
           </div>
           <p
-            className={`tnum font-bold tracking-h1 text-ink ${
+            className={`tnum font-bold tracking-h1 ${item.tone === "favourable" ? "text-brand" : "text-ink"} ${
               feature ? "mt-4 text-2xl md:text-kpi" : "mt-2.5 text-xl md:text-2xl"
             }`}
           >

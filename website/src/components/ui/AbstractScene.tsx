@@ -29,7 +29,15 @@ const sceneCopy: Record<SceneVariant, { title: string; subtitle: string }> = {
  * The SVG paints its own 2px ink outline over a `ground-alt` well — that IS
  * the frame, and it is the handoff's actual use for `ground-alt`. The figure
  * therefore carries no border of its own; wrapping it in one would be a frame
- * inside a frame.
+ * inside a frame. Because that well is opaque and covers the full viewBox,
+ * the diagram is self-contained: it reads the same whether the page around
+ * it is `ground` or an `.ink-band` — nothing inside it needs to invert.
+ *
+ * Colour: one path and one node carry Signal Blue — the "primary path" run
+ * feeding the "active node" — the rest of the route is neutral `ink`. This
+ * is the pack's KPI-delta rule (one favourable marker, not a wash) applied
+ * to a diagram instead of a number; every fill/stroke is a design token
+ * (`var(--color-*)`), never a literal hex.
  *
  * `figNumber` / `figLabel` render the FIG line inside this figcaption. Every
  * caller used to print its own `<p className="fig-label">` next to the figure
@@ -68,12 +76,15 @@ export function AbstractScene({
         <rect x="125" y="24" width="70" height="20" fill="var(--color-ground)" stroke="var(--color-line)" />
         <rect x="228" y="24" width="70" height="20" fill="var(--color-ground)" stroke="var(--color-line)" />
 
-        <path d="M57 44 C70 66, 112 66, 160 98" fill="none" stroke="var(--color-brand)" strokeOpacity="0.55" strokeWidth="2" />
-        <path d="M160 98 C196 72, 238 72, 263 44" fill="none" stroke="var(--color-brand)" strokeOpacity="0.42" strokeWidth="2" />
+        {/* primary path: feeds the active node — this figure's one accent */}
+        <path d="M57 44 C70 66, 112 66, 160 98" fill="none" stroke="var(--color-brand)" strokeWidth="2" />
+        {/* resolved path: active node settling to output, neutral ink */}
+        <path d="M160 98 C196 72, 238 72, 263 44" fill="none" stroke="var(--color-ink)" strokeWidth="2" />
 
-        <circle cx="57" cy="44" r="3.8" fill="var(--color-brand)" />
+        <circle cx="57" cy="44" r="3.8" fill="var(--color-ink)" />
+        {/* active node */}
         <circle cx="160" cy="98" r="4.2" fill="var(--color-brand)" />
-        <circle cx="263" cy="44" r="3.8" fill="var(--color-brand)" />
+        <circle cx="263" cy="44" r="3.8" fill="var(--color-ink)" />
 
         <rect x="100" y="112" width="120" height="24" fill="var(--color-ground)" stroke="var(--color-ink)" strokeWidth="2" />
         <path d="M118 124 H202" stroke="var(--color-ink)" strokeWidth="2" />
