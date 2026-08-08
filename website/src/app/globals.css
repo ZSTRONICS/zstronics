@@ -281,10 +281,54 @@ body {
   padding-left: 0.75rem;
 }
 
-/* dark ground band (sidebars, footers, close bands) */
+/* dark ground band (sidebars, footers, close bands, full sections) */
 .ink-band {
   background: var(--color-ink);
   color: var(--color-ground);
+}
+
+/**
+ * Text tones on ink, scoped so a dark section is correct by construction.
+ * `muted` is 3.18:1 on ink and fails AA — it must never survive into an ink
+ * band, so it is remapped here rather than left for each author to remember.
+ * `ground` 14.86:1 · `brand-light` 4.87:1 · `ground` at 70% ≈ 8.4:1.
+ */
+.ink-band .text-muted,
+.ink-band .fig-label,
+.ink-band .label {
+  color: color-mix(in srgb, var(--color-ground) 72%, transparent);
+}
+.ink-band .text-ink,
+.ink-band .text-ink-soft {
+  color: var(--color-ground);
+}
+.ink-band .text-brand {
+  color: var(--color-brand-light);
+}
+.ink-band .hairline-t,
+.ink-band .hairline-b,
+.ink-band .spec-row {
+  border-color: color-mix(in srgb, var(--color-ground) 22%, transparent);
+}
+.ink-band .rule-t,
+.ink-band .rule-b {
+  border-color: var(--color-brand-light);
+}
+
+/* the same, for the full-bleed Signal Blue band */
+.brand-band .text-muted,
+.brand-band .label,
+.brand-band .fig-label {
+  color: color-mix(in srgb, var(--color-ground) 80%, transparent);
+}
+.brand-band .text-ink,
+.brand-band .text-ink-soft {
+  color: var(--color-ground);
+}
+.brand-band .hairline-t,
+.brand-band .hairline-b,
+.brand-band .spec-row {
+  border-color: color-mix(in srgb, var(--color-ground) 28%, transparent);
 }
 
 /* full-bleed Signal Blue statement band */
