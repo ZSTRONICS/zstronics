@@ -15,31 +15,34 @@ export const metadata: Metadata = buildMetadata({
 
 export default function MobileProcessPage() {
   return (
-    <div className="px-4 py-10">
-      <SectionHeading as="h1" eyebrow={processHero.kicker} title={processHero.h1} lede={processHero.sub} />
+    <div>
+      <section className="px-4 pb-8 pt-10">
+        <SectionHeading as="h1" eyebrow={processHero.kicker} title={processHero.h1} lede={processHero.sub} />
 
-      <section className="mt-8">
-        <AbstractScene
-          variant="process"
-          compact
-          figNumber="01"
-          figLabel="process · execution lifecycle"
-        />
+        <div className="mt-8">
+          <AbstractScene
+            variant="process"
+            compact
+            figNumber="01"
+            figLabel="process · execution lifecycle"
+          />
+        </div>
+
+        <div className="mt-8">
+          <InfographicRail
+            compact
+            items={[
+              { label: "01", value: "Audit", icon: "chart" },
+              { label: "02", value: "Blueprint", icon: "flow" },
+              { label: "03", value: "Build", icon: "spark" },
+              { label: "04", value: "Evolve", icon: "shield" },
+            ]}
+          />
+        </div>
       </section>
 
-      <section className="mt-8">
-        <InfographicRail
-          compact
-          items={[
-            { label: "01", value: "Audit", icon: "chart" },
-            { label: "02", value: "Blueprint", icon: "flow" },
-            { label: "03", value: "Build", icon: "spark" },
-            { label: "04", value: "Evolve", icon: "shield" },
-          ]}
-        />
-      </section>
-
-      <div className="mt-10 border-t border-ink">
+      {/* the phase sequence: the page's spine, put on ink */}
+      <section className="ink-band rule-t px-4 py-10">
         <h2 className="sr-only">Process steps</h2>
         {processSteps.map((step) => (
           <article key={step.id} className="spec-row py-8">
@@ -57,9 +60,10 @@ export default function MobileProcessPage() {
             {step.note && <p className="mt-2 text-sm leading-relaxed text-muted">{step.note}</p>}
           </article>
         ))}
-      </div>
+      </section>
 
-      <section className="rule-t mt-10 pt-8">
+      {/* guarantee: stepped onto ground-alt to keep the rhythm moving */}
+      <section className="bg-ground-alt rule-t px-4 py-10">
         <Eyebrow>{processGuarantee.kicker}</Eyebrow>
         <div className="margin-note mt-5">
           <h2 className="text-base font-bold text-ink">{processGuarantee.heading}</h2>
@@ -71,7 +75,7 @@ export default function MobileProcessPage() {
         </div>
       </section>
 
-      <section className="rule-t mt-10 pt-8">
+      <section className="rule-t px-4 py-10">
         <SectionHeading eyebrow={processCannotFix.kicker} title={processCannotFix.heading} lede={processCannotFix.intro} />
         <div className="margin-note mt-6 space-y-4">
           {processCannotFix.items.slice(0, 2).map((item) => (
@@ -83,14 +87,16 @@ export default function MobileProcessPage() {
         </div>
       </section>
 
-      <div className="hairline-t mt-10 space-y-2.5 pt-8">
-        <Button href={processCta.primaryCta.href} className="min-h-11 w-full">
+      {/* close: the brand pack's full-bleed Signal Blue band */}
+      <section className="brand-band rule-t px-4 py-10">
+        <h2 className="text-[2.125rem] font-extrabold leading-none tracking-display text-ground">
+          {processCta.heading}
+        </h2>
+        <p className="mt-5 leading-relaxed text-ground/85">{processCta.body}</p>
+        <Button href={processCta.primaryCta.href} variant="on-brand" className="mt-8 min-h-11 w-full">
           {processCta.primaryCta.label}
         </Button>
-        <Button href={processCta.secondaryCta.href} variant="ghost" className="min-h-11 w-full">
-          {processCta.secondaryCta.label}
-        </Button>
-      </div>
+      </section>
     </div>
   );
 }
