@@ -20,9 +20,11 @@
   --color-ink-soft: #4a4744; /* body copy */
   /* AA fix round 1: handoff specifies #8A8681 (3.24:1 on ground — fails WCAG
      AA 4.5:1 for the 11-13px text that uses it). Owner-approved deviation:
-     #6f6c68 measures 4.67:1 on --color-ground #F3F2F2. Same warm-grey family
-     as the delivered token — do not "correct" this back to #8A8681. */
-  --color-muted: #6f6c68; /* labels, meta, secondary */
+     #67645f measures 5.27:1 on --color-ground #F3F2F2 AND 4.64:1 on
+     --color-ground-alt #E6E4E2 — the first fix only checked `ground`, and
+     labels on the tinted ground were still failing at 4.12:1. Same warm-grey
+     family as the delivered token — do not "correct" this back to #8A8681. */
+  --color-muted: #67645f; /* labels, meta, secondary */
 
   /* rules */
   --color-line: #d6d4d2; /* 1px hairline BETWEEN ROWS INSIDE a card */
@@ -313,6 +315,23 @@ body {
 .ink-band .rule-t,
 .ink-band .rule-b {
   border-color: var(--color-brand-light);
+}
+
+/**
+ * Button's `ghost` variant hovers to a light `ground-alt` fill, which collides
+ * with the light text this band forces. Escaped utility selectors are ugly but
+ * they keep the fix in one place — the alternative is every author remembering
+ * that ghost buttons are unsafe on ink.
+ */
+.ink-band .border-line {
+  border-color: color-mix(in srgb, var(--color-ground) 42%, transparent);
+}
+.ink-band .hover\:bg-ground-alt:hover,
+.ink-band .active\:bg-ground-alt:active {
+  background-color: color-mix(in srgb, var(--color-ground) 12%, transparent);
+}
+.ink-band .hover\:border-ink:hover {
+  border-color: var(--color-ground);
 }
 
 /* the same, for the full-bleed Signal Blue band */
