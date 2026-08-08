@@ -341,7 +341,7 @@ export default function AgentsAnimation({
 
   return (
     <AnimFrame
-      label={`Demo: ${cfg.agents} AI agents work a shared task queue in parallel. Task cards fly from the queue to an agent, a progress ring fills while the agent executes, and finished tasks land in a done stack with green ticks as the done counter increases. The pricing-exception task routes to an amber human-review slot instead of an agent — human-in-the-loop by design.`}
+      label={`Demo: ${cfg.agents} AI agents work a shared task queue in parallel. Task cards fly from the queue to an agent, a progress ring fills while the agent executes, and finished tasks land in a done stack with ticks as the done counter increases. The pricing-exception task routes to an amber human-review slot instead of an agent — human-in-the-loop by design.`}
       title="agents · task-queue.live"
       className={className}
     >

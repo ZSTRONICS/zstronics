@@ -161,7 +161,7 @@ export function HomeAnimationScrollShowcase({
   };
 
   const stepButton =
-    "min-h-9 cursor-pointer border border-line px-2.5 py-1 text-xs text-ink-soft " +
+    "min-h-11 cursor-pointer border border-line px-2.5 py-1 text-xs text-ink-soft " +
     "transition-colors duration-150 hover:border-ink hover:text-ink active:bg-ground-alt " +
     "disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line";
 

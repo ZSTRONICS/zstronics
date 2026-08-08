@@ -58,7 +58,7 @@ export default function ProcessPage() {
               <p className="label tnum mt-2 text-muted">{step.week}</p>
             </div>
             <div>
-              <h2 className="text-h2 font-bold tracking-h2 text-ink">{step.name}</h2>
+              <h3 className="text-h2 font-bold tracking-h2 text-ink">{step.name}</h3>
               <p className="mt-2 font-medium text-ink">{step.headline}</p>
               <p className="mt-4 leading-relaxed text-ink-soft">{step.description}</p>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">

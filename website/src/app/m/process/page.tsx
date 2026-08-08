@@ -40,12 +40,13 @@ export default function MobileProcessPage() {
       </section>
 
       <div className="mt-10 border-t border-ink">
+        <h2 className="sr-only">Process steps</h2>
         {processSteps.map((step) => (
           <article key={step.id} className="spec-row py-8">
             <p className="label tnum text-muted">
               {step.index} · {step.week}
             </p>
-            <h2 className="mt-3 text-h2 font-bold tracking-h2 text-ink">{step.name}</h2>
+            <h3 className="mt-3 text-h2 font-bold tracking-h2 text-ink">{step.name}</h3>
             <p className="mt-2 font-medium text-ink">{step.headline}</p>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{step.description}</p>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">

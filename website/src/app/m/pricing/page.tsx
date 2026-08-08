@@ -40,13 +40,14 @@ export default function MobilePricingPage() {
       </section>
 
       <div className="mt-10 border-t border-ink">
+        <h2 className="sr-only">Pricing bands</h2>
         {pricingBands.map((band) => (
           <article
             key={band.id}
             className={`spec-row border-l-2 py-8 pl-6 ${band.featured ? "border-l-brand" : "border-l-transparent"}`}
           >
             <p className="label tnum text-muted">{band.timeline}</p>
-            <h2 className="mt-3 text-base font-bold text-ink">{band.name}</h2>
+            <h3 className="mt-3 text-base font-bold text-ink">{band.name}</h3>
             <p className="tnum mt-2 text-2xl font-bold tracking-h1 text-ink">{band.price}</p>
             {band.priceNote && <p className="mt-2 text-xs text-muted">{band.priceNote}</p>}
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">{band.summary}</p>

@@ -226,7 +226,7 @@ export default function WorkflowAnimation({
 
   return (
     <AnimFrame
-      label="Animated n8n-style automation workflow executing: a new-lead webhook trigger fires, data flows through Claude qualification and a score branch into CRM upsert, reply drafting and a WhatsApp notification — each step completing with a green check."
+      label="Animated n8n-style automation workflow executing: a new-lead webhook trigger fires, data flows through Claude qualification and a score branch into CRM upsert, reply drafting and a WhatsApp notification — each step completing with a check mark."
       title="workflow · lead-intake.json"
       className={className}
     >

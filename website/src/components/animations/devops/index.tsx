@@ -344,7 +344,7 @@ export default function DevopsPipeline({
 
   return (
     <AnimFrame
-      label="CI/CD deploy pipeline demo: a commit travels through build, test, deploy and production stages, each completing with a green check while a terminal prints the deploy log. On some runs a flaky test fails and automatically retries before version 2.4.1 goes live."
+      label="CI/CD deploy pipeline demo: a commit travels through build, test, deploy and production stages, each completing with a check mark while a terminal prints the deploy log. On some runs a flaky test fails and automatically retries before version 2.4.1 goes live."
       title="ci · deploy-pipeline.yml"
       tone="surface"
       className={className}

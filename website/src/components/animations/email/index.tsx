@@ -406,7 +406,7 @@ export default function EmailPipeline({
 
   return (
     <AnimFrame
-      label="Email automation pipeline diagram: an incoming email lands in the inbox at t plus 0 seconds, is classified as a quote request at t plus 4 seconds, a reply is drafted at t plus 9 seconds, and the reply is sent with a green confirmation tick at t plus 30 seconds — first response in 30 seconds."
+      label="Email automation pipeline diagram: an incoming email lands in the inbox at t plus 0 seconds, is classified as a quote request at t plus 4 seconds, a reply is drafted at t plus 9 seconds, and the reply is sent with a confirmation tick at t plus 30 seconds — first response in 30 seconds."
       title="pipeline · email-triage"
       className={className}
     >
