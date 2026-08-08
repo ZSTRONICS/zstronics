@@ -285,7 +285,7 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: DUR.base, ease: EASE.out }}
-            className="fixed inset-0 z-[84] flex h-dvh flex-col bg-ground md:inset-auto md:bottom-24 md:right-6 md:h-[560px] md:max-h-[calc(100dvh-8rem)] md:w-[380px] md:md:border md:border-ink overscroll-contain"
+            className="fixed inset-0 z-[84] flex h-dvh flex-col bg-ground md:inset-auto md:bottom-24 md:right-6 md:h-[560px] md:max-h-[calc(100dvh-8rem)] md:w-[380px] md:border md:border-ink overscroll-contain"
           >
             {/* header */}
             <div className="hairline-b flex items-center gap-2.5 px-4 py-3">
@@ -334,7 +334,7 @@ export default function ChatWidget() {
                 </div>
               ))}
               {showLeadForm && (
-                <div className="border border-ink bg-ground">
+                <div className="bg-ground-alt">
                   <InlineLeadForm
                     onDone={(ok) => {
                       if (ok) {

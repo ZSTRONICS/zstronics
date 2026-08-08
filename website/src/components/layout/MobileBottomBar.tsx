@@ -17,7 +17,7 @@ export function MobileBottomBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ground/[0.98] px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3">
       <div className="flex gap-3">
-        <Button href="/audit" className="min-h-11 flex-1">
+        <Button variant="ghost" href="/audit" className="min-h-11 flex-1">
           Free audit
         </Button>
         <Button

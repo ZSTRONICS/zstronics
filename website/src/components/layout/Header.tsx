@@ -185,7 +185,11 @@ export function Header() {
           >
             WhatsApp
           </Button>
-          <Button href="/audit" className="px-4 py-2 text-sm md:px-5 md:py-2.5 md:text-[0.9375rem]">
+          <Button
+            variant="ghost"
+            href="/audit"
+            className="px-4 py-2 text-sm md:px-5 md:py-2.5 md:text-[0.9375rem]"
+          >
             Free automation audit
           </Button>
         </div>
