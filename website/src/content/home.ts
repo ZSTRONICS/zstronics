@@ -243,7 +243,7 @@ export const homeServicesIntro: HomeServicesIntro = {
   kicker: "Service-level delivery",
   heading: "Each service has scope, stack, and handover.",
   intro: "Every service page shows what we build, which tools we use, and what your team owns at handover.",
-  link: { label: "See all 14 services", href: "/services" },
+  link: { label: "See all 15 services", href: "/services" },
 };
 
 export const homeProofStrip: HomeProofStrip = {
@@ -277,7 +277,7 @@ export const homeProofStrip: HomeProofStrip = {
 };
 
 export const homeStats: StatItem[] = [
-  { value: "14", label: "services, each priced on this site" },
+  { value: "15", label: "services, each priced on this site" },
   { value: "100%", label: "of quotes fixed and in writing" },
   { value: "30 days", label: "target to first live production automation" },
   { value: "n8n", label: "self-hosted — no per-task fees" },
@@ -400,7 +400,7 @@ export const homeHonesty: HomeHonesty = {
 export const homeFaq: FaqItem[] = [
   {
     q: "What do you actually build?",
-    a: "14 services across operations automation, customer response, knowledge systems, and custom builds. Each service page shows scope, stack, and a working demo.",
+    a: "15 services across operations automation, customer response, knowledge systems, and custom builds. Each service page shows scope, stack, and a working demo.",
   },
   {
     q: "What does it cost?",

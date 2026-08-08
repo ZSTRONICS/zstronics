@@ -147,6 +147,16 @@ body {
   outline-color: var(--color-ground);
 }
 
+/**
+ * `.ink-grid` clips with `overflow: hidden`, so an outward ring on a cell is
+ * cut off on its outward-facing sides. This must live here, unlayered: a
+ * Tailwind `-outline-offset-2` utility sits inside `@layer utilities` and
+ * cannot beat the unlayered `:focus-visible` above, whatever its specificity.
+ */
+.ink-grid :focus-visible {
+  outline-offset: -2px;
+}
+
 /* ─── structural primitives ─────────────────────────────────────────────── */
 
 /* 2px ink rules: between major sections and around framed regions */
