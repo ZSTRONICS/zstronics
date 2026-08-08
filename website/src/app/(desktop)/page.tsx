@@ -12,6 +12,7 @@ import {
 import { servicesByCluster } from "@/content/services";
 import { serviceClusters } from "@/config/site";
 import { HomeAnimationScrollShowcase } from "@/components/pages/HomeAnimationScrollShowcase";
+import { ServiceAnimation } from "@/components/animations/registry";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FaqItem } from "@/components/ui/FaqItem";
@@ -35,10 +36,21 @@ export default function Home() {
     { label: "Execution window", value: "First production run in 30 days", icon: "clock" as const },
     { label: "Core stack", value: "n8n + Claude + your systems", icon: "flow" as const },
   ];
-  const executionSignals = [
-    { step: "Scope locked", detail: "Quote fixed and approved" },
-    { step: "Build in progress", detail: "Workflows + guardrails wired" },
-    { step: "Go-live target", detail: "First production run in 30 days" },
+  /* "Service row" idiom (brand pack §2): a 26px solid marker ahead of the
+     title, first cell Signal Blue, the rest ink — one blue square per row. */
+  const teamGets = [
+    {
+      title: "Fixed quote + acceptance criteria",
+      body: "Scope, outputs, and success checks are written before build starts.",
+    },
+    {
+      title: "Change control + approval gates",
+      body: "Refunds, deletes, and payouts require named approvers by design.",
+    },
+    {
+      title: "Handover runbook",
+      body: "Your team gets docs, walkthrough, and account ownership at go-live.",
+    },
   ];
 
   return (
@@ -63,20 +75,17 @@ export default function Home() {
             </div>
           </div>
 
-          {/* No frame, no nested grid: the brand pack puts a photograph here
-              and none has been supplied, so the column stays open and the
-              rules do the dividing. */}
-          <div className="lg:pt-2">
-            <p className="label text-muted">Execution signal</p>
-            <div className="mt-5 border-t border-line">
-              {executionSignals.map((item) => (
-                <div key={item.step} className="spec-row py-4">
-                  <p className="font-medium text-ink">{item.step}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* The brand pack puts a full-bleed black-and-white photograph in
+              this column; none exists and none is fabricated. The flagship
+              n8n demo takes the slot instead — "the demo is the case study"
+              is the site's own positioning line, and this is the one demo
+              that needs no scroll-gating to play on first paint. */}
+          <figure className="lg:pt-2">
+            <ServiceAnimation animation="workflow" className="w-full" />
+            <figcaption className="fig-label mt-4">
+              FIG. <b>01</b> — n8n workflow executing · lead intake
+            </figcaption>
+          </figure>
         </div>
 
         <div className="mt-14 grid gap-x-10 gap-y-8 border-t border-line pt-8 sm:grid-cols-3">
@@ -92,47 +101,49 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── stat row: 4 bare cells, no boxes (brand pack §2) ─────────────── */}
-      <section className={`rule-t ${BAND} py-16`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <p className="label text-muted">Trust snapshot</p>
-          <p className="text-sm text-ink-soft">
-            Commercial clarity + execution visibility from day one.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {homeStats.map((stat) => (
-            <div key={stat.label}>
-              <p className="tnum text-[2.125rem] font-extrabold leading-none tracking-h1 text-ink">
-                {stat.value}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{stat.label}</p>
-            </div>
-          ))}
+      {/* ── stat row: full-bleed ground-alt band (brand pack §2) ─────────────
+          `text-muted` is tuned to 4.67:1 on `--color-ground`; on the slightly
+          darker `--color-ground-alt` it drops to 4.12:1 and fails AA at this
+          weight/size, so labels and captions here use `text-ink-soft`
+          (7.28:1) instead of the site-wide `text-muted` convention. */}
+      <section className="rule-t bg-ground-alt">
+        <div className={`${BAND} py-16`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <p className="label text-ink-soft">Trust snapshot</p>
+            <p className="text-sm text-ink-soft">
+              Commercial clarity + execution visibility from day one.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {homeStats.map((stat) => (
+              <div key={stat.label}>
+                <p
+                  className={`tnum text-[2.125rem] font-extrabold leading-none tracking-h1 ${
+                    stat.value === "100%" ? "text-brand" : "text-ink"
+                  }`}
+                >
+                  {stat.value}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className={`hairline-t ${BAND} py-16`}>
         <p className="label text-muted">What your team gets before build starts</p>
         <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
-          <div>
-            <p className="font-medium text-ink">Fixed quote + acceptance criteria</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              Scope, outputs, and success checks are written before build starts.
-            </p>
-          </div>
-          <div>
-            <p className="font-medium text-ink">Change control + approval gates</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              Refunds, deletes, and payouts require named approvers by design.
-            </p>
-          </div>
-          <div>
-            <p className="font-medium text-ink">Handover runbook</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              Your team gets docs, walkthrough, and account ownership at go-live.
-            </p>
-          </div>
+          {teamGets.map((item, i) => (
+            <div key={item.title}>
+              <span
+                aria-hidden
+                className={`mb-4 block size-[26px] ${i === 0 ? "bg-brand" : "bg-ink"}`}
+              />
+              <p className="font-medium text-ink">{item.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -169,16 +180,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`rule-t ${BAND} py-16`}>
-        <SectionHeading
-          eyebrow="Live proof"
-          title="See the systems execute"
-          lede="Swipe through live demos. No fake screenshots, no mock outcomes."
-        />
-        <figure className="mt-10">
+      {/* ── live proof: full-bleed ink band introduces the section, then the
+             carousel sits on the page ground directly beneath it. The
+             carousel's demos render through AnimFrame's light `panel` tone
+             (mono header + hairline on `bg-ground-alt`) — nesting that inside
+             `.ink-band` would let the band's descendant colour remap turn the
+             panel header's own text near-white on its own near-white panel,
+             which is invisible. Keeping the demo out of the `.ink-band`
+             subtree avoids that collision; see report for detail. ────────── */}
+      <section className="ink-band rule-t">
+        <div className={`${BAND} py-16`}>
+          <SectionHeading
+            eyebrow="Live proof"
+            title="See the systems execute"
+            lede="Swipe through live demos. No fake screenshots, no mock outcomes."
+          />
+        </div>
+      </section>
+
+      <section className={`${BAND} py-16`}>
+        <figure>
           <HomeAnimationScrollShowcase />
           <figcaption className="fig-label mt-4">
-            FIG. <b>01</b> — live demo showcase · systems executing
+            FIG. <b>02</b> — live demo showcase · systems executing
           </figcaption>
         </figure>
       </section>

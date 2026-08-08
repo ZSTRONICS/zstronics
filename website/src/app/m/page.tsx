@@ -7,6 +7,7 @@ import { FaqItem } from "@/components/ui/FaqItem";
 import { InfographicRail } from "@/components/ui/InfographicRail";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HomeAnimationScrollShowcase } from "@/components/pages/HomeAnimationScrollShowcase";
+import { ServiceAnimation } from "@/components/animations/registry";
 import {
   homeMeta,
   homeHero,
@@ -39,29 +40,47 @@ export default function MobileHome() {
             {homeHero.secondaryCta.label}
           </Button>
         </div>
+
+        {/* The brand pack's photograph slot doesn't exist on phones either;
+            the flagship n8n demo goes full width below the hero copy instead
+            of beside it. */}
+        <figure className="mt-8">
+          <ServiceAnimation animation="workflow" variant="compact" className="w-full" />
+          <figcaption className="fig-label mt-4">
+            FIG. <b>01</b> — n8n workflow executing · lead intake
+          </figcaption>
+        </figure>
       </section>
 
-      {/* stat row: bare cells, 34/800 figure over a muted caption. No box. */}
-      <section className="rule-t px-4 py-10">
-        <p className="label text-muted">Trust snapshot</p>
+      {/* stat row: full-bleed ground-alt band. `text-muted` (4.67:1 on
+          `--color-ground`) drops to 4.12:1 on the slightly darker
+          `--color-ground-alt` and fails AA at this size, so labels and
+          captions here use `text-ink-soft` (7.28:1) instead. */}
+      <section className="rule-t bg-ground-alt px-4 py-10">
+        <p className="label text-ink-soft">Trust snapshot</p>
         <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8">
           {homeStats.map((stat) => (
             <div key={stat.label}>
-              <p className="tnum text-[2.125rem] font-extrabold leading-none tracking-h1 text-ink">
+              <p
+                className={`tnum text-[2.125rem] font-extrabold leading-none tracking-h1 ${
+                  stat.value === "100%" ? "text-brand" : "text-ink"
+                }`}
+              >
                 {stat.value}
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">{stat.label}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{stat.label}</p>
             </div>
           ))}
         </div>
-        <div className="mt-8 border-t border-line pt-6">
-          <p className="label text-muted">Before build starts</p>
-          <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
-            <li>• fixed quote + acceptance checks</li>
-            <li>• approval gates for risky actions</li>
-            <li>• handover runbook for your team</li>
-          </ul>
-        </div>
+      </section>
+
+      <section className="rule-t px-4 py-10">
+        <p className="label text-muted">Before build starts</p>
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
+          <li>• fixed quote + acceptance checks</li>
+          <li>• approval gates for risky actions</li>
+          <li>• handover runbook for your team</li>
+        </ul>
       </section>
 
       <section className="rule-t px-4 py-10">
@@ -106,16 +125,24 @@ export default function MobileHome() {
         <p className="mt-6 text-sm leading-relaxed text-muted">{homePricingTeaser.deRisk}</p>
       </section>
 
-      <section className="rule-t px-4 py-10">
-        <SectionHeading
-          eyebrow="Live proof"
-          title="See each build execute"
-          lede="Swipe through live demos — no fake screenshots."
-        />
-        <figure className="mt-6">
+      {/* live proof: full-bleed ink band introduces the section, then the
+          carousel sits on the page ground directly beneath it — see the
+          desktop page for why the demo itself stays out of `.ink-band`. */}
+      <section className="ink-band rule-t">
+        <div className="px-4 py-10">
+          <SectionHeading
+            eyebrow="Live proof"
+            title="See each build execute"
+            lede="Swipe through live demos — no fake screenshots."
+          />
+        </div>
+      </section>
+
+      <section className="px-4 py-10">
+        <figure>
           <HomeAnimationScrollShowcase variant="compact" />
           <figcaption className="fig-label mt-4">
-            FIG. <b>01</b> — live demo showcase · systems executing
+            FIG. <b>02</b> — live demo showcase · systems executing
           </figcaption>
         </figure>
       </section>
