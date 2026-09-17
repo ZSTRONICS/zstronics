@@ -66,7 +66,7 @@ describe("orgGraph", () => {
   it("carries org identity from site config", () => {
     expect(org.name).toBe(site.name);
     expect(org.legalName).toBe(site.legalName);
-    expect(org.logo).toBe(`${site.url}/opengraph-image`);
+    expect(org.logo).toBe(`${site.url}/logo.svg`);
     expect(org.sameAs).toEqual(Object.values(site.social));
   });
 });

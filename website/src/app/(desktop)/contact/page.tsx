@@ -52,9 +52,14 @@ export default function ContactPage() {
               FIG. <b>02</b> — pipeline · lead capture fail-safe
             </figcaption>
           </figure>
-          <p className="text-xs leading-relaxed text-muted">
-            Prefer email? <a className="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>
-          </p>
+          <div className="space-y-2 text-xs leading-relaxed text-muted">
+            <p>
+              Email: <a className="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
+            <p>
+              WhatsApp: <a className="underline underline-offset-2" href={`https://wa.me/${site.whatsappNumber}`}>{site.whatsappDisplay}</a>
+            </p>
+          </div>
         </aside>
       </div>
     </div>

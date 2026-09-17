@@ -13,8 +13,9 @@ export const site = {
   description:
     "ZSTronics builds AI automations for $1M–$50M businesses: n8n workflows, AI agents, chatbots, voice agents, Company Brain knowledge systems, and finance automation — fixed prices published, first automation live in 30 days.",
 
-  email: "bills@midconstruction.com", // CONFIRM: replace with hello@zstronics.com when mailbox exists
-  whatsappNumber: "15551234567", // CONFIRM: E.164 without plus, e.g. "14155551234"
+  email: "info@zstronics.com",
+  whatsappNumber: "923310079999", // E.164 digits for wa.me links
+  whatsappDisplay: "+92 331 007 9999",
   phone: null as string | null, // CONFIRM: publish only when a real line exists (affects JSON-LD)
 
   founder: {

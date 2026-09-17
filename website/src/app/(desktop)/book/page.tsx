@@ -69,6 +69,7 @@ export default function BookPage() {
             <a className="underline underline-offset-2" href={`mailto:${site.email}`}>
               {site.email}
             </a>
+            {" "}or WhatsApp at {site.whatsappDisplay}.
           </p>
         </aside>
       </div>

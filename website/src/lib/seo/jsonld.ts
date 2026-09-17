@@ -44,7 +44,7 @@ export function orgGraph(): JsonLdGraph {
         name: site.name,
         legalName: site.legalName,
         url: site.url,
-        logo: `${site.url}/opengraph-image`,
+        logo: `${site.url}/logo.svg`,
         email: site.email,
         // sameAs links drive entity reconciliation in Google + AI search.
         sameAs: Object.values(site.social),
